@@ -5,5 +5,7 @@ PASS 2:1 curve, soft knee, attack and programme release
 PASS exact linked antiphase symmetry / mono integrity
 PASS smoothing, silence and nonfinite recovery
 PASS learn statistics, short/silent/clipped/cancel/reset, calibration bounds
-BENCHMARK stereo 48k / 512: 1.98053 % of one core (includes signal generation)
-SUCCESS 2226588 checks
+PASS end-to-end 30s learning from generated audio, including quiet/medium/loud sections
+PASS block partition invariance (1 vs 512 samples)
+BENCHMARK stereo 48k / 512: 2.79293 % of one core (includes signal generation)
+SUCCESS 2247073 checks

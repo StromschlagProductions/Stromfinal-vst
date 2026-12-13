@@ -18,6 +18,8 @@ Das goldene Symbol folgt exakt den Pfaden der mitgelieferten `sliders-horizontal
 
 **Finalisierte Produktschrift übernommen:** Selawik Bold 1.01, unveränderte vollständige TTF aus `v1.0`, echter Bold-Schnitt, deaktivierter OS-Fallback. SHA256: `f0db5e174a90e0956ad7d2844bdca1d5e6da92ec65b2c04e57ba9b180668c904`. OFL-1.1-Lizenz, Copyright und Herkunft sind in beiden Distributionspaketen enthalten. Die Entscheidung der Referenz ist in `PRODUKTTYPOGRAFIE.md` dokumentiert. Funktionale native Schriften können sich zwischen Windows und Linux unterscheiden; der Produkttitel besitzt diese OS-Abhängigkeit nicht.
 
+Verbindlicher Nachtrag des Auftraggebers: Versionsnummern in der unteren GUI-Fußzeile immer mit kleinem vorangestellten `v`. Stromfinal zeigt entsprechend **LIVE SERIES · v0.1 DEV · VST3**. Die übernommenen Referenzdokumente beschreiben den unveränderten veröffentlichten Stromclip-Stand; dieser wurde einschließlich seiner Binärdateien nicht verändert. Für Stromfinal hat der Nachtrag Vorrang.
+
 ## Öffentlich dokumentierte Kompressor-Eigenschaften
 
 Tatsächlich gelesene Herstellerquelle:
