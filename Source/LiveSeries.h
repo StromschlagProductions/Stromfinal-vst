@@ -1,18 +1,27 @@
 #pragma once
 #include <juce_gui_basics/juce_gui_basics.h>
 #include <array>
+#include "ProductTypography.h"
 // Shared LIVE SERIES reference: Stromclip, Stromvoice, Stromspacer, Stromfinal.
 namespace live {
 inline juce::Font font(float size,bool bold=false) {
     return juce::Font(juce::FontOptions(juce::Font::getDefaultSansSerifFontName(),size,bold?juce::Font::bold:juce::Font::plain));
 }
+enum class FontRole { functional, productTitle };
 struct Caption {
     juce::String text; juce::Rectangle<int> bounds; float size; juce::Colour colour; int align; bool bold;
-    Caption(juce::String t,juce::Rectangle<int> r,float h,juce::Colour c,int a=juce::Justification::centredLeft,bool b=false)
-        :text(std::move(t)),bounds(r),size(h),colour(c),align(a),bold(b) {}
-    Caption(const char* t,juce::Rectangle<int> r,float h,juce::Colour c,int a=juce::Justification::centredLeft,bool b=false)
-        :Caption(juce::String::fromUTF8(t),r,h,c,a,b) {}
+    FontRole role;
+    Caption(juce::String t,juce::Rectangle<int> r,float h,juce::Colour c,int a=juce::Justification::centredLeft,bool b=false,FontRole f=FontRole::functional)
+        :text(std::move(t)),bounds(r),size(h),colour(c),align(a),bold(b),role(f) {}
+    Caption(const char* t,juce::Rectangle<int> r,float h,juce::Colour c,int a=juce::Justification::centredLeft,bool b=false,FontRole f=FontRole::functional)
+        :Caption(juce::String::fromUTF8(t),r,h,c,a,b,f) {}
 };
+inline juce::Font captionFont(const Caption& c) {
+    return c.role==FontRole::productTitle?productFont(c.size):font(c.size,c.bold);
+}
+inline void label(juce::Graphics& g,const Caption& c) {
+    g.setColour(c.colour);g.setFont(captionFont(c));g.drawText(c.text,c.bounds,c.align);
+}
 inline const juce::Colour chassis{0xff15191e},display{0xff090d11},control{0xff272d34},gold{0xffe0aa5a},
     selected{0xff76542c},signal{0xff77c4a2},status{0xff79d5a0},activity{0xffd6a057},
     secondary{0xffaab4be},text{0xffeeeeee},line{0xff39434d},ivory{0xffc6b99b},input{0xff8296a8};

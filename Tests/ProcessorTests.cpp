@@ -1,17 +1,139 @@
-#include "PluginProcessor.h"
 #include "PluginEditor.h"
+#include "PluginProcessor.h"
 #include "Test.h"
-void set(StromfinalProcessor& p,const char* id,float v){auto* parameter=p.parameters.getParameter(id);parameter->setValueNotifyingHost(parameter->convertTo0to1(v));}
-int main(){juce::ScopedJuceInitialiser_GUI gui;
- StromfinalProcessor p;CHECK(p.getName()=="Stromfinal");CHECK(p.getParameters().size()==4);CHECK(p.getBypassParameter()!=nullptr);
- juce::MidiBuffer midi;for(double sr:{44100.,48000.,96000.,192000.})for(int size:{1,7,64,512,1024}){set(p,"sf_enhance",0);set(p,"sf_warmth",0);set(p,"sf_output",0);p.prepareToPlay(sr,size);CHECK(p.getLatencySamples()==0);juce::AudioBuffer<float> b(2,size);for(int i=0;i<size;++i){b.setSample(0,i,0.25f);b.setSample(1,i,-0.25f);}p.processBlock(b,midi);for(int i=0;i<size;++i){CHECK(b.getSample(0,i)==0.25f);CHECK(b.getSample(1,i)==-0.25f);}}
- set(p,"sf_enhance",100);set(p,"sf_warmth",100);set(p,"sf_output",24);set(p,"sf_bypass",1);p.prepareToPlay(48000,64);juce::AudioBuffer<double> d(2,64);d.clear();d.setSample(0,0,0.5);p.processBlock(d,midi);CHECK(d.getSample(0,0)==0.5);for(int i=1;i<64;++i)CHECK(d.getSample(0,i)==0);
- juce::AudioProcessor::BusesLayout mono;mono.inputBuses.add(juce::AudioChannelSet::mono());mono.outputBuses.add(juce::AudioChannelSet::mono());CHECK(p.isBusesLayoutSupported(mono));mono.outputBuses.set(0,juce::AudioChannelSet::stereo());CHECK(!p.isBusesLayoutSupported(mono));
- set(p,"sf_bypass",0);set(p,"sf_output",-4);set(p,"sf_enhance",42);p.rememberEditorWidth(825);juce::MemoryBlock state;p.getStateInformation(state);StromfinalProcessor q;q.setStateInformation(state.getData(),int(state.getSize()));NEAR(q.parameters.getRawParameterValue("sf_output")->load(),-4,0.001f);NEAR(q.parameters.getRawParameterValue("sf_enhance")->load(),42,0.001f);CHECK(q.editorWidth()==825);CHECK(q.calibration().valid());
- auto broken=state;broken[0]=0;q.setStateInformation(broken.getData(),int(broken.getSize()));NEAR(q.parameters.getRawParameterValue("sf_output")->load(),-4,0.001f);
- q.command(StromfinalProcessor::start);q.serviceAnalysis();CHECK(q.learnStatus()==stromfinal::LearnStatus::learning);q.command(StromfinalProcessor::cancel);q.serviceAnalysis();CHECK(q.learnStatus()==stromfinal::LearnStatus::cancelled);q.command(StromfinalProcessor::reset);q.serviceAnalysis();CHECK(q.learnStatus()==stromfinal::LearnStatus::ready);
- std::unique_ptr<juce::AudioProcessorEditor> editor(q.createEditor());auto* actual=static_cast<StromfinalEditor*>(editor.get());for(int percent:{75,100,125,150,200}){int w=660*percent/100;editor->setSize(w,live::EditorGeometry::heightFor(w));auto issues=actual->layoutProblems();if(!issues.isEmpty())std::cerr<<issues.joinIntoString("\n")<<'\n';CHECK(issues.isEmpty());NEAR(actual->contentScale(),float(percent)/100,0.002f);}
- editor->setSize(825,1075);editor.reset();CHECK(q.editorWidth()==825);editor.reset(q.createEditor());CHECK(editor->getWidth()<=825);CHECK(editor->getWidth()>=240);
- CHECK(live::EditorGeometry::fitToScreen(1320,800,600)<495);CHECK(live::EditorGeometry::heightFor(live::EditorGeometry::fitToScreen(1320,800,600))<=600-64);
- std::cout<<"SUCCESS processor "<<checks<<" checks; zero host latency, state, bypass, layout, recall\n";return 0;
+void set(StromfinalProcessor &p, const char *id, float v) {
+    auto *parameter = p.parameters.getParameter(id);
+    parameter->setValueNotifyingHost(parameter->convertTo0to1(v));
+}
+int main() {
+    juce::ScopedJuceInitialiser_GUI gui;
+    CHECK(live::productFont().getTypefaceName() == "Selawik");
+    StromfinalProcessor p;
+    CHECK(p.getName() == "Stromfinal");
+    CHECK(p.getParameters().size() == 4);
+    CHECK(p.getBypassParameter() != nullptr);
+    juce::MidiBuffer midi;
+    for (double sr : {44100., 48000., 96000., 192000.})
+        for (int size : {1, 7, 64, 512, 1024}) {
+            set(p, "sf_enhance", 0);
+            set(p, "sf_warmth", 0);
+            set(p, "sf_output", 0);
+            p.prepareToPlay(sr, size);
+            CHECK(p.getLatencySamples() == 0);
+            juce::AudioBuffer<float> b(2, size);
+            for (int i = 0; i < size; ++i) {
+                b.setSample(0, i, 0.25f);
+                b.setSample(1, i, -0.25f);
+            }
+            p.processBlock(b, midi);
+            for (int i = 0; i < size; ++i) {
+                CHECK(b.getSample(0, i) == 0.25f);
+                CHECK(b.getSample(1, i) == -0.25f);
+            }
+        }
+    set(p, "sf_enhance", 100);
+    set(p, "sf_warmth", 100);
+    set(p, "sf_output", 24);
+    set(p, "sf_bypass", 1);
+    p.prepareToPlay(48000, 64);
+    juce::AudioBuffer<double> d(2, 64);
+    d.clear();
+    d.setSample(0, 0, 0.5);
+    p.processBlock(d, midi);
+    CHECK(d.getSample(0, 0) == 0.5);
+    for (int i = 1; i < 64; ++i)
+        CHECK(d.getSample(0, i) == 0);
+    juce::AudioProcessor::BusesLayout mono;
+    mono.inputBuses.add(juce::AudioChannelSet::mono());
+    mono.outputBuses.add(juce::AudioChannelSet::mono());
+    CHECK(p.isBusesLayoutSupported(mono));
+    mono.outputBuses.set(0, juce::AudioChannelSet::stereo());
+    CHECK(!p.isBusesLayoutSupported(mono));
+    set(p, "sf_bypass", 0);
+    set(p, "sf_output", 0);
+    set(p, "sf_enhance", 50);
+    set(p, "sf_warmth", 20);
+    p.prepareToPlay(48000, 512);
+    p.command(StromfinalProcessor::start);
+    p.serviceAnalysis();
+    juce::AudioBuffer<float> music(2, 512);
+    for (int block = 0; block < 2814; ++block) {
+        for (int i = 0; i < 512; ++i) {
+            double t = double(block * 512 + i) / 48000, amp = t < 10 ? 0.02 : (t < 20 ? 0.1 : 0.28);
+            float v = float(amp * (std::sin(2 * stromfinal::pi * 110 * t) +
+                                   0.4 * std::sin(2 * stromfinal::pi * 831 * t) +
+                                   0.2 * std::sin(2 * stromfinal::pi * 3400 * t)));
+            music.setSample(0, i, v);
+            music.setSample(1, i, v * 0.8f);
+        }
+        p.processBlock(music, midi);
+        if (block % 16 == 0)
+            p.serviceAnalysis();
+    }
+    p.serviceAnalysis();
+    CHECK(p.learnStatus() == stromfinal::LearnStatus::calibrated);
+    CHECK(p.calibration().learned);
+    set(p, "sf_output", -4);
+    set(p, "sf_enhance", 42);
+    p.rememberEditorWidth(825);
+    juce::MemoryBlock state;
+    p.getStateInformation(state);
+    StromfinalProcessor q;
+    q.setStateInformation(state.getData(), int(state.getSize()));
+    NEAR(q.parameters.getRawParameterValue("sf_output")->load(), -4, 0.001f);
+    NEAR(q.parameters.getRawParameterValue("sf_enhance")->load(), 42, 0.001f);
+    CHECK(q.editorWidth() == 825);
+    CHECK(q.calibration().valid());
+    CHECK(q.calibration().learned);
+    NEAR(q.calibration().threshold, p.calibration().threshold, 1e-10);
+    for (std::size_t j = 0; j < 4; ++j)
+        NEAR(q.calibration().eq[j], p.calibration().eq[j], 1e-10);
+    auto broken = state;
+    broken[0] = 0;
+    q.setStateInformation(broken.getData(), int(broken.getSize()));
+    NEAR(q.parameters.getRawParameterValue("sf_output")->load(), -4, 0.001f);
+    for (const char *invalid : {"nan", "inf", "garbage", "1.5 trailing", "3.5"}) {
+        auto xml = juce::AudioProcessor::getXmlFromBinary(state.getData(), int(state.getSize()));
+        CHECK(xml != nullptr);
+        auto badTree = juce::ValueTree::fromXml(*xml);
+        badTree.getChildWithName("CALIBRATION").setProperty("eq0", invalid, nullptr);
+        badTree.getChild(0).setProperty("value", 90, nullptr);
+        auto badXml = badTree.createXml();
+        juce::MemoryBlock badState;
+        juce::AudioProcessor::copyXmlToBinary(*badXml, badState);
+        q.setStateInformation(badState.getData(), int(badState.getSize()));
+        NEAR(q.parameters.getRawParameterValue("sf_enhance")->load(), 42, 0.001f);
+        NEAR(q.calibration().eq[0], p.calibration().eq[0], 1e-10);
+    }
+    q.command(StromfinalProcessor::start);
+    q.serviceAnalysis();
+    CHECK(q.learnStatus() == stromfinal::LearnStatus::learning);
+    q.command(StromfinalProcessor::cancel);
+    q.serviceAnalysis();
+    CHECK(q.learnStatus() == stromfinal::LearnStatus::cancelled);
+    q.command(StromfinalProcessor::reset);
+    q.serviceAnalysis();
+    CHECK(q.learnStatus() == stromfinal::LearnStatus::ready);
+    std::unique_ptr<juce::AudioProcessorEditor> editor(q.createEditor());
+    auto *actual = static_cast<StromfinalEditor *>(editor.get());
+    for (int percent : {75, 100, 125, 150, 200}) {
+        int w = 660 * percent / 100;
+        editor->setSize(w, live::EditorGeometry::heightFor(w));
+        auto issues = actual->layoutProblems();
+        if (!issues.isEmpty())
+            std::cerr << issues.joinIntoString("\n") << '\n';
+        CHECK(issues.isEmpty());
+        NEAR(actual->contentScale(), float(percent) / 100, 0.002f);
+    }
+    editor->setSize(825, 1075);
+    editor.reset();
+    CHECK(q.editorWidth() == 825);
+    editor.reset(q.createEditor());
+    CHECK(editor->getWidth() <= 825);
+    CHECK(editor->getWidth() >= 240);
+    CHECK(live::EditorGeometry::fitToScreen(1320, 800, 600) < 495);
+    CHECK(live::EditorGeometry::heightFor(live::EditorGeometry::fitToScreen(1320, 800, 600)) <= 600 - 64);
+    std::cout << "SUCCESS processor " << checks
+              << " checks; zero host latency, state, bypass, layout, recall\n";
+    return 0;
 }

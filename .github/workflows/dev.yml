@@ -52,7 +52,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y libx11-dev libxext-dev libxinerama-dev libxrandr-dev libxcursor-dev libfreetype6-dev libfontconfig1-dev libasound2-dev libgl1-mesa-dev xvfb
-      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DSTROMFINAL_PROCESSOR_SANITIZERS=ON
       - run: cmake --build build --parallel 2
       - run: xvfb-run -a ctest --test-dir build --output-on-failure -V --output-log linux-tests.txt
       - name: Native Linux pluginval strictness 8

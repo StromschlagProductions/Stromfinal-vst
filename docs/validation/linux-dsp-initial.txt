@@ -1,9 +1,0 @@
-PASS exact neutral float/double; mono/stereo; six rates; five block sizes; no allocations
-PASS impulse begins on sample zero; bypass exact
-PASS SVF frequency response and stable bounded coefficients
-PASS 2:1 curve, soft knee, attack and programme release
-PASS exact linked antiphase symmetry / mono integrity
-PASS smoothing, silence and nonfinite recovery
-PASS learn statistics, short/silent/clipped/cancel/reset, calibration bounds
-BENCHMARK stereo 48k / 512: 0.843571 % of one core (includes signal generation)
-SUCCESS 2226588 checks

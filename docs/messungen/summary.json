@@ -1,0 +1,105 @@
+{
+  "method": "65536 coherent samples after 65536-sample warmup; no window. Unity Enhance=0, Warmth=100%, Output=0. Other bins include aliasing and numerical leakage, not a global alias guarantee. Values below -140 dBFS are treated as numerical floor.",
+  "nonlinear": [
+    {
+      "sample_rate": 44100,
+      "frequency_hz": 100.26397705078125,
+      "second_frequency_hz": 0.0,
+      "thd_db": -48.31171770859709,
+      "other_dbfs": -261.49181087874626
+    },
+    {
+      "sample_rate": 44100,
+      "frequency_hz": 999.9481201171875,
+      "second_frequency_hz": 0.0,
+      "thd_db": -106.33675151113536,
+      "other_dbfs": -241.13029027503333
+    },
+    {
+      "sample_rate": 44100,
+      "frequency_hz": 4999.7406005859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -285.7425577600425,
+      "other_dbfs": -227.09419726379895
+    },
+    {
+      "sample_rate": 44100,
+      "frequency_hz": 10000.154113769531,
+      "second_frequency_hz": 0.0,
+      "thd_db": -291.80620123841754,
+      "other_dbfs": -221.06305979553895
+    },
+    {
+      "sample_rate": 44100,
+      "frequency_hz": 14999.894714355469,
+      "second_frequency_hz": 0.0,
+      "thd_db": -360.0,
+      "other_dbfs": -217.81813776373878
+    },
+    {
+      "sample_rate": 44100,
+      "frequency_hz": 18999.68719482422,
+      "second_frequency_hz": 0.0,
+      "thd_db": -360.0,
+      "other_dbfs": -215.45096872345727
+    },
+    {
+      "sample_rate": 44100,
+      "frequency_hz": 899.6841430664062,
+      "second_frequency_hz": 1100.2120971679688,
+      "imd_db": -97.28433104346301
+    },
+    {
+      "sample_rate": 48000,
+      "frequency_hz": 100.341796875,
+      "second_frequency_hz": 0.0,
+      "thd_db": -48.31182005719558,
+      "other_dbfs": -262.0359462158229
+    },
+    {
+      "sample_rate": 48000,
+      "frequency_hz": 999.755859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -106.28392078849906,
+      "other_dbfs": -242.16837718763773
+    },
+    {
+      "sample_rate": 48000,
+      "frequency_hz": 5000.244140625,
+      "second_frequency_hz": 0.0,
+      "thd_db": -281.6742751678369,
+      "other_dbfs": -227.76832111522106
+    },
+    {
+      "sample_rate": 48000,
+      "frequency_hz": 9999.755859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -284.8235004822204,
+      "other_dbfs": -221.74691935071723
+    },
+    {
+      "sample_rate": 48000,
+      "frequency_hz": 15000.0,
+      "second_frequency_hz": 0.0,
+      "thd_db": -360.0,
+      "other_dbfs": -218.70277210666933
+    },
+    {
+      "sample_rate": 48000,
+      "frequency_hz": 18999.755859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -360.0,
+      "other_dbfs": -216.18039231534297
+    },
+    {
+      "sample_rate": 48000,
+      "frequency_hz": 900.146484375,
+      "second_frequency_hz": 1100.09765625,
+      "imd_db": -97.29470303107284
+    }
+  ],
+  "combined_static_eq_min_db": -1.97589,
+  "neutral_first_sample": 0,
+  "active_first_sample": 0,
+  "neutral_error": 0.0
+}
