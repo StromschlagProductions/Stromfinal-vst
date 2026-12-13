@@ -42,8 +42,16 @@ int main(){
  learner.start();for(int i=0;i<601;++i){auto f=fixture(learner.session,(i+1)*0.1,0);learner.accept(f);}CHECK(learner.status==LearnStatus::insufficient);
  learner.start();learner.cancel();CHECK(learner.status==LearnStatus::cancelled);NEAR(learner.calibration.threshold,saved.threshold,0);learner.reset();CHECK(!learner.calibration.learned);
  learner.start();for(int i=0;i<100;++i)learner.accept(fixture(learner.session,(i+1)*0.1));CHECK(learner.finish());CHECK(learner.calibration.valid());
- for(auto q:learner.calibration.eq)CHECK(q<=0&&q>=-1.5);Calibration bad;bad.eq[0]=2;CHECK(!bad.valid());bad={};bad.threshold=std::numeric_limits<double>::quiet_NaN();CHECK(!bad.valid());
+ for(auto q:learner.calibration.eq){CHECK(q<=0&&q>=-1.5);}
+ Calibration bad;bad.eq[0]=2;CHECK(!bad.valid());bad={};bad.threshold=std::numeric_limits<double>::quiet_NaN();CHECK(!bad.valid());
  std::cout<<"PASS learn statistics, short/silent/clipped/cancel/reset, calibration bounds\n";
+ {Engine e;Learner learner;e.prepare(48000,0.5,0.2);learner.start();Target t;t.learning=true;t.session=learner.session;t.revision=1;CHECK(e.targets.push(t));double l[512]{},r[512]{};double* p[]{l,r};
+  for(int block=0;block<2814;++block){for(int i=0;i<512;++i){double time=double(block*512+i)/48000,amp=time<10?0.02:(time<20?0.1:0.28);l[i]=amp*(std::sin(2*pi*110*time)+0.4*std::sin(2*pi*831*time)+0.2*std::sin(2*pi*3400*time));r[i]=l[i]*0.8;}watch=true;e.process(p,2,512);watch=false;Feature f;while(e.features.pop(f))learner.accept(f);}
+  CHECK(learner.status==LearnStatus::calibrated);CHECK(learner.calibration.valid());CHECK(learner.calibration.dynamicRange>20);CHECK(allocations==0);
+ }
+ std::cout<<"PASS end-to-end 30s learning from generated audio, including quiet/medium/loud sections\n";
+ {Engine small,large;small.prepare(48000,0.72,0.4);large.prepare(48000,0.72,0.4);double l[512],r[512],x[512],y[512];double* p[]{l,r};double* q[]{x,y};for(int b=0;b<20;++b){for(int i=0;i<512;++i)l[i]=r[i]=x[i]=y[i]=0.3*std::sin((b*512+i)*0.03);large.process(p,2,512);for(int i=0;i<512;++i){double* one[]{x+i,y+i};small.process(one,2,1);}for(int i=0;i<512;++i){NEAR(l[i],x[i],1e-14);NEAR(r[i],y[i],1e-14);}}}
+ std::cout<<"PASS block partition invariance (1 vs 512 samples)\n";
  {Queue<int,4> q;CHECK(q.push(1));CHECK(q.push(2));CHECK(q.push(3));CHECK(!q.push(4));int v;CHECK(q.pop(v)&&v==1);CHECK(q.pop(v)&&v==2);CHECK(q.pop(v)&&v==3);CHECK(!q.pop(v));}
  {Engine e;e.prepare(48000,1,1);std::array<double,512> l{},r{};double* p[]{l.data(),r.data()};std::mt19937 random(17);auto start=std::chrono::steady_clock::now();for(int b=0;b<940;++b){for(int i=0;i<512;++i)l[std::size_t(i)]=r[std::size_t(i)]=double(int(random()%1000)-500)/1000;e.process(p,2,512);}double seconds=std::chrono::duration<double>(std::chrono::steady_clock::now()-start).count();std::cout<<"BENCHMARK stereo 48k / 512: "<<seconds/10.0267*100<<" % of one core (includes signal generation)\n";}
  std::cout<<"SUCCESS "<<checks<<" checks\n";

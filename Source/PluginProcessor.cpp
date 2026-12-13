@@ -44,7 +44,8 @@ void StromfinalProcessor::getStateInformation(juce::MemoryBlock& b){
     if(auto xml=state.createXml())copyXmlToBinary(*xml,b);
 }
 void StromfinalProcessor::setStateInformation(const void* bytes,int count){
-    if(bytes==nullptr||count<=0||count>1048576)return;auto xml=getXmlFromBinary(bytes,count);
+    if(bytes==nullptr||count<=0||count>1048576)return;
+    auto xml=getXmlFromBinary(bytes,count);
     if(!xml||!xml->hasTagName("STROMFINAL_STATE")||xml->getIntAttribute("schema",0)!=1)return;
     auto state=juce::ValueTree::fromXml(*xml);std::array<bool,4> found{};
     constexpr std::array<const char*,4> ids{"sf_enhance","sf_warmth","sf_output","sf_bypass"};

@@ -23,7 +23,7 @@ StromfinalEditor::StromfinalEditor(StromfinalProcessor& p):AudioProcessorEditor(
     cancel.setTooltip(juce::String::fromUTF8("Analyse abbrechen; letzte gültige Kalibrierung bleibt erhalten."));
     reset.setTooltip(juce::String::fromUTF8("Kalibrierung auf Werkseinstellungen zurücksetzen. Die drei Regler bleiben unverändert."));
     compare.setTooltip(juce::String::fromUTF8("Vollständiger neutraler Bypass einschließlich OUTPUT. Keine automatische Pegelnachführung; beim Vergleich den Lautheitseindruck beachten."));
-    setResizable(true,true);setResizeLimits(240,live::EditorGeometry::heightFor(240),1320,1720);getConstrainer()->setFixedAspectRatio(660.0/860);
+    setResizable(true,true);const int minWidth=std::min(495,fit(495));setResizeLimits(minWidth,live::EditorGeometry::heightFor(minWidth),1320,1720);getConstrainer()->setFixedAspectRatio(660.0/860);
     int width=fit(p.editorWidth());setSize(width,live::EditorGeometry::heightFor(width));sizeReady=true;processor.rememberEditorWidth(width);startTimerHz(30);
 }
 StromfinalEditor::~StromfinalEditor(){stopTimer();setLookAndFeel(nullptr);}
@@ -48,12 +48,12 @@ void StromfinalEditor::drawTonal(juce::Graphics& g){
     live::panel(g,tonalBox);g.setColour(live::line.withAlpha(0.55f));
     for(double h:{20.,100.,1000.,10000.,20000.})g.drawVerticalLine(int(fx(h)),plot.getY(),plot.getBottom());
     for(int d:{0,-24,-48,-72}){float y=plot.getY()+float(-d)/72*plot.getHeight();g.drawHorizontalLine(int(y),plot.getX(),plot.getRight());live::label(g,juce::String(d),{29,int(y)-9,31,18},12.5f,live::input,juce::Justification::centredRight);}
-    for(int d:{3,0,-3}){float y=plot.getCentreY()-float(d)/3*plot.getHeight()/2;live::label(g,juce::String(d>0?"+":"")+juce::String(d),{586,int(y)-9,35,18},12.5f,live::gold);}
+    for(int d:{6,0,-6}){float y=plot.getCentreY()-float(d)/6*plot.getHeight()/2;live::label(g,juce::String(d>0?"+":"")+juce::String(d),{586,int(y)-9,35,18},12.5f,live::gold);}
     g.saveState();g.reduceClipRegion(plot.toNearestInt());
     if(hasSpectrum){juce::Path p;for(std::size_t j=0;j<6;++j){float x=fx(stromfinal::bandHz[j]),y=plot.getBottom()-std::clamp(meter.spectrum[j]+72,0.f,72.f)/72*plot.getHeight();if(j==0)p.startNewSubPath(x,y);else p.lineTo(x,y);}g.setColour(live::input);g.strokePath(p,juce::PathStrokeType(1.7f));p.lineTo(fx(14000),plot.getBottom());p.lineTo(fx(80),plot.getBottom());p.closeSubPath();g.setColour(live::input.withAlpha(0.12f));g.fillPath(p);}
     std::array<stromfinal::SVF,4> filters;double rate=processor.getSampleRate();if(rate<8000)rate=48000;
     for(std::size_t j=0;j<4;++j){filters[j].prepare(rate,stromfinal::eqHz[j],j==0||j==3?0.55:0.7);filters[j].bell(meter.eq[j],j==0||j==3?0.55:0.7);}
-    juce::Path correction;for(int x=0;x<=510;++x){double hz=20*std::pow(1000.,double(x)/510),mag=1;for(auto& f:filters)mag*=f.magnitude(rate,std::min(hz,rate*0.49));float y=plot.getCentreY()-float(stromfinal::db(mag))/3*plot.getHeight()/2;if(x==0)correction.startNewSubPath(plot.getX(),y);else correction.lineTo(plot.getX()+float(x),y);}g.setColour(live::gold);g.strokePath(correction,juce::PathStrokeType(1.8f));g.restoreState();
+    juce::Path correction;for(int x=0;x<=510;++x){double hz=20*std::pow(1000.,double(x)/510),mag=1;for(auto& f:filters)mag*=f.magnitude(rate,std::min(hz,rate*0.49));float y=plot.getCentreY()-float(stromfinal::db(mag))/6*plot.getHeight()/2;if(x==0)correction.startNewSubPath(plot.getX(),y);else correction.lineTo(plot.getX()+float(x),y);}g.setColour(live::gold);g.strokePath(correction,juce::PathStrokeType(1.8f));g.restoreState();
     float progress=processor.learnProgress();if(processor.learnStatus()==stromfinal::LearnStatus::learning){g.setColour(live::control);g.fillRoundedRectangle(42,350,576,3,1.5f);g.setColour(live::gold);g.fillRoundedRectangle(42,350,576*std::max(progress,0.001f),3,1.5f);}
 }
 void StromfinalEditor::drawGlue(juce::Graphics& g){
@@ -91,7 +91,7 @@ std::vector<live::Caption> StromfinalEditor::captions() const {
 void StromfinalEditor::paintContent(juce::Graphics& g){
     g.fillAll(live::chassis);g.setGradientFill(juce::ColourGradient(juce::Colour(0xff222830),0,0,live::chassis,0,132,false));g.fillRect(0,0,660,132);g.setColour(live::line);g.drawHorizontalLine(131,24,636);g.drawImageWithin(logo,24,25,85,85,juce::RectanglePlacement::centred);
     // Lucide sliders-horizontal: gold product icon, separate from the original brand logo.
-    g.setColour(live::gold);for(auto triple:{std::array<float,3>{6,8,2},std::array<float,3>{12,16,2},std::array<float,3>{18,10,2}}){float y=52.5f+triple[0]*1.25f,x=126+triple[1]*1.25f;g.drawLine(128,y,x-3,y,2);g.drawLine(x+3,y,154,y,2);g.drawLine(x,y-4,x,y+4,2);}
+    juce::Path icon;icon.startNewSubPath(10,5);icon.lineTo(3,5);icon.startNewSubPath(12,19);icon.lineTo(3,19);icon.startNewSubPath(14,3);icon.lineTo(14,7);icon.startNewSubPath(16,17);icon.lineTo(16,21);icon.startNewSubPath(21,12);icon.lineTo(12,12);icon.startNewSubPath(21,19);icon.lineTo(16,19);icon.startNewSubPath(21,5);icon.lineTo(14,5);icon.startNewSubPath(8,10);icon.lineTo(8,14);icon.startNewSubPath(8,12);icon.lineTo(3,12);icon.applyTransform(juce::AffineTransform::scale(1.25f).translated(126,52.5f));g.setColour(live::gold);g.strokePath(icon,juce::PathStrokeType(2.5f,juce::PathStrokeType::curved,juce::PathStrokeType::rounded));
     live::ZeroLatencyBadge::paintFrame(g,latencyBadge);drawTonal(g);drawGlue(g);drawMeters(g);
     for(const auto& c:captions())live::label(g,c.text,c.bounds,c.size,c.colour,c.align,c.bold);
 }

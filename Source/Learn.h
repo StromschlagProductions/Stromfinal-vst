@@ -15,7 +15,15 @@ public:
     bool isActive() const noexcept {return active;}
     double progress() const noexcept {return std::min(1.,double(frames.size())/300.);}
     double validSeconds() const noexcept {return double(frames.size())*0.1;}
-    bool accept(const Feature& f){if(!active||f.session!=session)return false;elapsed=f.seconds;clipped+=f.clipped;invalid+=f.invalid;if(f.energy>1e-9&&f.invalid==0&&frames.size()<610)frames.push_back(f);if(frames.size()>=300||elapsed>=60)return finish();return false;}
+    bool accept(const Feature& f){
+        if(!active||f.session!=session)return false;
+        elapsed=f.seconds;clipped+=f.clipped;invalid+=f.invalid;
+        double bandEnergy=0;for(double b:f.bands)bandEnergy+=b;
+        // Reject DC/subsonic-only material and invalid windows; do not infer direct/reverb separation.
+        if(f.energy>1e-9&&bandEnergy>f.energy*0.002&&f.invalid==0&&frames.size()<610)frames.push_back(f);
+        if(frames.size()>=300||elapsed>=60)return finish();
+        return false;
+    }
     bool finish(){
         if(!active)return false;
         active=false;

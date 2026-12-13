@@ -34,7 +34,7 @@ public:
     stromfinal::LearnStatus learnStatus() const noexcept {return stromfinal::LearnStatus(status.load());}
     float learnProgress() const noexcept {return progress.load();}
     int editorWidth() const noexcept {return uiWidth.load();}
-    void rememberEditorWidth(int w) noexcept {uiWidth.store(std::clamp(w,495,1320));}
+    void rememberEditorWidth(int w) noexcept {uiWidth.store(std::clamp(w,240,1320));}
     // Deterministic non-audio pump for offline tests/screenshots; worker shares the same lock.
     void serviceAnalysis();
 private:

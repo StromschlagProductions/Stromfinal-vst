@@ -101,7 +101,7 @@ class Engine {
     std::array<std::array<SVF,4>,2> eq{};
     std::array<std::array<SVF,4>,2> colour{};
     std::array<Smooth,4> eqGain{};std::array<double,6> recentBands{};
-    Smooth enhance,warmth,output,bypass,threshold,makeup,match;
+    Smooth enhance,warmth,output,bypass,threshold,makeup;
     Calibration current{}; Feature feature{};double clarityLow=0,clarityHigh=0;
     BritishGlue glue; std::array<double,2> peak{};
 public:
@@ -113,7 +113,7 @@ public:
         for(auto& channel:eq)for(std::size_t i=0;i<4;++i)channel[i].prepare(sr,eqHz[i],i==0||i==3?0.55:0.7);
         for(auto& c:colour){c[0].prepare(sr,650);c[1].prepare(sr,650);c[2].prepare(sr,2500);c[3].prepare(sr,2500);}
         enhance.prepare(sr,40,e);warmth.prepare(sr,40,w);output.prepare(sr,40,o);bypass.prepare(sr,10,by?1:0);
-        threshold.prepare(sr,800,current.threshold);makeup.prepare(sr,800,current.makeup);match.prepare(sr,800,current.match);
+        threshold.prepare(sr,800,current.threshold);makeup.prepare(sr,800,current.makeup);
         for(std::size_t i=0;i<4;++i)eqGain[i].prepare(sr,800,current.eq[i]);
         glue.prepare(sr);
     }
@@ -121,7 +121,7 @@ public:
     double reduction() const noexcept {return glue.gr();}
     template<class T> void process(T* const* channels,int count,int samples) noexcept {
         Target t;while(targets.pop(t)){
-            if(t.calibration.valid()&&t.revision!=revision){current=t.calibration;revision=t.revision;for(std::size_t j=0;j<4;++j)eqGain[j].set(current.eq[j]);threshold.set(current.threshold);makeup.set(current.makeup);match.set(current.match);}
+            if(t.calibration.valid()&&t.revision!=revision){current=t.calibration;revision=t.revision;for(std::size_t j=0;j<4;++j)eqGain[j].set(current.eq[j]);threshold.set(current.threshold);makeup.set(current.makeup);}
             if(t.session!=session||t.learning!=learning){session=t.session;learning=t.learning;elapsed=0;feature={};frameCount=0;}
         }
         if(count<1||count>2)return;
@@ -134,7 +134,7 @@ public:
             feature.left+=l*l;feature.right+=r*r;feature.cross+=l*r;feature.side+=(l-r)*(l-r)*0.25;
             feature.clipped+=unsigned(std::max(std::abs(l),std::abs(r))>=1);feature.invalid+=unsigned(bad);
             for(std::size_t b=0;b<6;++b){auto al=analysis[0][b].tick(l)[1],ar=analysis[1][b].tick(r)[1];feature.bands[b]+=0.5*(al*al+ar*ar);}
-            const double e=enhance.next(),w=warmth.next(),o=output.next(),by=bypass.next(),th=threshold.next(),mk=makeup.next(),mt=match.next();
+            const double e=enhance.next(),w=warmth.next(),o=output.next(),by=bypass.next(),th=threshold.next(),mk=makeup.next();
             const double amount=e*(0.6+0.4*e);std::array<double,4> correction{};
             for(std::size_t j=0;j<4;++j){correction[j]=eqGain[j].next()*amount;}
             // Slow, bounded, cut-only clarity; no narrow resonances or moving centre frequencies.
@@ -150,8 +150,7 @@ public:
             yl=warm(yl,0);yr=warm(yr,1);
             // HF exciter deliberately disabled in 0.1: no justified alias-safe enhancement yet.
             double out=gain(o);yl*=out;yr*=out;
-            const double compare=1; // Full neutral bypass; never applies loudness tracking.
-            yl=yl*(1-by)+l*by*compare;yr=yr*(1-by)+r*by*compare;(void)mt;
+            yl=yl*(1-by)+l*by;yr=yr*(1-by)+r*by;
             if((e==0&&w==0&&o==0)||by==1){yl=l;yr=r;}
             channels[0][i]=T(yl);if(count==2)channels[1][i]=T(yr);
             peak[0]=std::max(peak[0],std::abs(yl));peak[1]=std::max(peak[1],std::abs(yr));
