@@ -1,6 +1,6 @@
-UpdateCTestConfiguration  from :/workspace/work/build-linux/DartConfiguration.tcl
-Parse Config file:/workspace/work/build-linux/DartConfiguration.tcl
-Test project /workspace/work/build-linux
+UpdateCTestConfiguration  from :/home/runner/work/Stromfinal-vst/Stromfinal-vst/build/DartConfiguration.tcl
+Parse Config file:/home/runner/work/Stromfinal-vst/Stromfinal-vst/build/DartConfiguration.tcl
+Test project /home/runner/work/Stromfinal-vst/Stromfinal-vst/build
 Constructing a list of tests
 Done constructing a list of tests
 Updating test list for fixtures
@@ -10,8 +10,8 @@ Checking test dependency graph end
 test 1
     Start 1: DSP
 
-1: Test command: /workspace/work/build-linux/DSPTests
-1: Working Directory: /workspace/work/build-linux
+1: Test command: /home/runner/work/Stromfinal-vst/Stromfinal-vst/build/DSPTests
+1: Working Directory: /home/runner/work/Stromfinal-vst/Stromfinal-vst/build
 1: Test timeout computed to be: 1500
 1: PASS exact neutral float/double; mono/stereo; six rates; five block sizes; no allocations
 1: PASS impulse begins on sample zero; bypass exact
@@ -22,26 +22,26 @@ test 1
 1: PASS learn statistics, short/silent/clipped/cancel/reset, calibration bounds
 1: PASS end-to-end 30s learning from generated audio, including quiet/medium/loud sections
 1: PASS block partition invariance (1 vs 512 samples)
-1: BENCHMARK stereo 48k / 512: 0.807792 % of one core (includes signal generation)
+1: BENCHMARK stereo 48k / 512: 0.970551 % of one core (includes signal generation)
 1: SUCCESS 2247073 checks
-1/3 Test #1: DSP ..............................   Passed    0.42 sec
+1/3 Test #1: DSP ..............................   Passed    0.48 sec
 test 2
     Start 2: Processor
 
-2: Test command: /workspace/work/build-linux/ProcessorTests_artefacts/Release/ProcessorTests
-2: Working Directory: /workspace/work/build-linux
+2: Test command: /home/runner/work/Stromfinal-vst/Stromfinal-vst/build/ProcessorTests_artefacts/Release/ProcessorTests
+2: Working Directory: /home/runner/work/Stromfinal-vst/Stromfinal-vst/build
 2: Test timeout computed to be: 1500
 2: SUCCESS processor 13000 checks; zero host latency, state, bypass, layout, recall
-2/3 Test #2: Processor ........................   Passed    0.46 sec
+2/3 Test #2: Processor ........................   Passed    0.90 sec
 test 3
     Start 3: ProcessorSanitizers
 
-3: Test command: /workspace/work/build-linux/ProcessorSanitizers_artefacts/Release/ProcessorSanitizers
-3: Working Directory: /workspace/work/build-linux
+3: Test command: /home/runner/work/Stromfinal-vst/Stromfinal-vst/build/ProcessorSanitizers_artefacts/Release/ProcessorSanitizers
+3: Working Directory: /home/runner/work/Stromfinal-vst/Stromfinal-vst/build
 3: Test timeout computed to be: 1500
 3: SUCCESS processor 13000 checks; zero host latency, state, bypass, layout, recall
-3/3 Test #3: ProcessorSanitizers ..............   Passed    0.87 sec
+3/3 Test #3: ProcessorSanitizers ..............   Passed    0.77 sec
 
 100% tests passed out of 3
 
-Total Test time (real) =   1.74 sec
+Total Test time (real) =   2.21 sec

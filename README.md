@@ -4,6 +4,14 @@
 
 Eigenständiges JUCE-VST3 für Mono- und Stereo-Musikbusse. Drei Regler, lokale Kalibrierung, kausale Minimum-Phase-Filter und eigenständige stereo-gekoppelte VCA-Kompression. Keine offizielle Veröffentlichung. Die musikalische Abnahme in Studio One Pro 8 steht aus.
 
+## DEV-Downloads
+
+- [Windows x64 VST3](https://github.com/StromschlagProductions/Stromfinal-vst/raw/refs/heads/dev/0.1/downloads/Stromfinal-0.1-DEV-Windows-x64-VST3.zip)
+- [Vollständiger Quellcode einschließlich JUCE](https://github.com/StromschlagProductions/Stromfinal-vst/raw/refs/heads/dev/0.1/downloads/Stromfinal-0.1-DEV-Source.zip)
+- [SHA256-Prüfsummen](downloads/SHA256SUMS.txt) · [Testprotokoll](docs/TESTPROTOKOLL.md) · [Installationsanleitung](docs/INSTALLATION.md)
+
+Die GUI-Fußzeile zeigt verbindlich **LIVE SERIES · v0.1 DEV · VST3**. Verwendete Designreferenz: offizielles Stromclip `v1.0`, Commit `1dbd5a908664a2178f76e49331c991c08dc03e85`, einschließlich unveränderter eingebetteter Selawik Bold und Lizenzhinweise. Stromclip selbst wurde nicht verändert.
+
 ## Bedienung und Installation
 
 Windows x64: DAW schließen, das vollständige Verzeichnis `Stromfinal.vst3` aus dem DEV-Paket nach `C:\Program Files\Common Files\VST3\` kopieren. Keine bestehende Installation anderer Plugins ersetzen. Studio One neu starten und Plugins suchen lassen. Das Plugin heißt **Stromfinal**. Zum Entfernen ausschließlich dieses Verzeichnis löschen.

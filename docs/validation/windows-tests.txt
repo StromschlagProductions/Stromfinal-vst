@@ -1,0 +1,39 @@
+UpdateCTestConfiguration  from :D:/a/Stromfinal-vst/Stromfinal-vst/build/DartConfiguration.tcl
+Parse Config file:D:/a/Stromfinal-vst/Stromfinal-vst/build/DartConfiguration.tcl
+Test project D:/a/Stromfinal-vst/Stromfinal-vst/build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: DSP
+
+1: Test command: D:\a\Stromfinal-vst\Stromfinal-vst\build\Release\DSPTests.exe
+1: Working Directory: D:/a/Stromfinal-vst/Stromfinal-vst/build
+1: Test timeout computed to be: 1500
+1: PASS exact neutral float/double; mono/stereo; six rates; five block sizes; no allocations
+1: PASS impulse begins on sample zero; bypass exact
+1: PASS SVF frequency response and stable bounded coefficients
+1: PASS 2:1 curve, soft knee, attack and programme release
+1: PASS exact linked antiphase symmetry / mono integrity
+1: PASS smoothing, silence and nonfinite recovery
+1: PASS learn statistics, short/silent/clipped/cancel/reset, calibration bounds
+1: PASS end-to-end 30s learning from generated audio, including quiet/medium/loud sections
+1: PASS block partition invariance (1 vs 512 samples)
+1: BENCHMARK stereo 48k / 512: 0.823617 % of one core (includes signal generation)
+1: SUCCESS 2247073 checks
+1/2 Test #1: DSP ..............................   Passed    0.42 sec
+test 2
+    Start 2: Processor
+
+2: Test command: D:\a\Stromfinal-vst\Stromfinal-vst\build\ProcessorTests_artefacts\Release\ProcessorTests.exe
+2: Working Directory: D:/a/Stromfinal-vst/Stromfinal-vst/build
+2: Test timeout computed to be: 1500
+2: SUCCESS processor 13000 checks; zero host latency, state, bypass, layout, recall
+2/2 Test #2: Processor ........................   Passed    0.36 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =   0.81 sec

@@ -2,6 +2,8 @@
 
 Stand: 13.12.2026. Nur tatsächlich ausgeführte automatisierte Prüfungen und synthetische Messungen. Keine subjektive Studio-/Hörabnahme.
 
+Die DSP-Messdatensätze und Diagramme wurden auf dem lokalen Linux-System erzeugt. Die native Windows-Validierung und ihre tatsächlichen GUI-Screenshots stammen aus dem dokumentierten Windows-CI-Job.
+
 ## Prüfumfang
 
 Die portable DSP-Suite umfasst 2.247.073 Einzelprüfungen: Float32/64, Mono/Stereo, 32/44,1/48/88,2/96/192 kHz, Blockgrößen 1/7/64/512/1024, exakter neutraler Durchgang, Bypass, erster Impulssample, Frequenzgänge, Filterstabilität, Kompressorkennlinie/Knee, Attack/Release, Gegenphasensymmetrie, Parametersmoothing, Stille und NaN/Inf-Erholung. Mit instrumentiertem `operator new` wurden während der DSP-Callbacks keine Allokationen beobachtet.
@@ -12,7 +14,7 @@ Für ASan/UBSan werden sowohl der vollständige portable DSP-Test als auch die e
 
 ## Ergebnisse
 
-Lokaler nativer Linux-Release-Build und DSP-/Prozessor-/GUI-Tests bestanden. Der zusätzliche native Prozessor-/Editor-ASan/UBSan-Test bestand ohne gemeldeten Fehler. pluginval 1.0.4 Strictness 8 unter Linux wurde mit Exitcode 0 und `SUCCESS` abgeschlossen. Die abschließenden nativen Windows-/Linux-CI-Ergebnisse und der konkrete Auslieferungscommit werden nach Abschluss unter `validation/` und `BUILDINFO.json` beigefügt.
+Lokaler nativer Linux-Release-Build und DSP-/Prozessor-/GUI-Tests bestanden. Der zusätzliche native Prozessor-/Editor-ASan/UBSan-Test bestand ohne gemeldeten Fehler. pluginval 1.0.4 Strictness 8 unter Linux wurde mit Exitcode 0 und `SUCCESS` abgeschlossen. Der abschließende native CI-Durchlauf [49156562084](https://github.com/StromschlagProductions/Stromfinal-vst/actions/runs/49156562084) ist für **Windows, Linux und Sanitizer vollständig erfolgreich**. Auslieferungs-Codecommit: `40e84128d05969d021064bd9a86d4d4da755ca2f`. Beide Plattformen bestehen pluginval Strictness 8 mit `SUCCESS`; unter Linux bestehen zusätzlich die eigenen Prozessor-/Editor-ASan/UBSan-Prüfungen. Rohprotokolle unter `validation/`, Buildherkunft unter `BUILDINFO.json`.
 
 Ein früher Linux-CI-Durchlauf deckte eine Rundungsabweichung beim JUCE-Parameter-Normalisieren mit FMA auf. Entsprechend Stromclip v1.0 verhindert `-ffp-contract=off` beziehungsweise `/fp:precise` eine Veränderung der exakt neutralen Reglerstellung. Ein früher Paketlauf deckte die von JUCE ausgegebenen nachgestellten JSON-Kommas in `moduleinfo.json` auf; der Paketparser unterstützt diese dokumentierte Ausgabe. Frühere Fehlversuche werden nicht als erfolgreiche finale Prüfungen gewertet.
 

@@ -1,14 +1,14 @@
-Started validating: /workspace/work/build-linux/Stromfinal_artefacts/Release/VST3/Stromfinal.vst3
-Random seed: 0x5bf30c7
+Started validating: /home/runner/work/Stromfinal-vst/Stromfinal-vst/build/Stromfinal_artefacts/Release/VST3/Stromfinal.vst3
+Random seed: 0x22399f5
 Validation started
 Strictness level: 8
 -----------------------------------------------------------------
-Starting tests in: pluginval / Scan for plugins located in: /workspace/work/build-linux/Stromfinal_artefacts/Release/VST3/Stromfinal.vst3...
+Starting tests in: pluginval / Scan for plugins located in: /home/runner/work/Stromfinal-vst/Stromfinal-vst/build/Stromfinal_artefacts/Release/VST3/Stromfinal.vst3...
 Num plugins found: 1
 
-Testing plugin: VST3-Stromfinal-ff136ecb-bcf6532b
+Testing plugin: VST3-Stromfinal-a4c4be79-bcf6532b
 Stromschlag Audio: Stromfinal v0.1.0
-Completed tests in pluginval / Scan for plugins located in: /workspace/work/build-linux/Stromfinal_artefacts/Release/VST3/Stromfinal.vst3
+Completed tests in pluginval / Scan for plugins located in: /home/runner/work/Stromfinal-vst/Stromfinal-vst/build/Stromfinal_artefacts/Release/VST3/Stromfinal.vst3
 -----------------------------------------------------------------
 Starting tests in: pluginval / Open plugin (cold)...
 Completed tests in pluginval / Open plugin (cold)
@@ -98,35 +98,6 @@ Testing with sample rate [96000] and block size [1024] and sub-block size [32]
 Completed tests in pluginval / Automation
 -----------------------------------------------------------------
 Starting tests in: pluginval / Editor Automation...
-Fontconfig error: No writable cache directories
-Fontconfig error: No writable cache directories
-Fontconfig error: No writable cache directories
-Fontconfig error: No writable cache directories
-Fontconfig error: No writable cache directories
-Fontconfig error: No writable cache directories
-Fontconfig error: No writable cache directories
-Fontconfig error: No writable cache directories
-Fontconfig error: No writable cache directories
-Fontconfig error: No writable cache directories
-Fontconfig error: No writable cache directories
-Fontconfig error: No writable cache directories
-Fontconfig error: No writable cache directories
-Fontconfig error: No writable cache directories
-Fontconfig error: No writable cache directories
-Fontconfig error: No writable cache directories
-Fontconfig error: No writable cache directories
-Fontconfig error: No writable cache directories
-Fontconfig error: No writable cache directories
-Fontconfig error: No writable cache directories
-Fontconfig error: No writable cache directories
-Fontconfig error: No writable cache directories
-Fontconfig error: No writable cache directories
-Fontconfig error: No writable cache directories
-Fontconfig error: No writable cache directories
-Fontconfig error: No writable cache directories
-Fontconfig error: No writable cache directories
-Fontconfig error: No writable cache directories
-Fontconfig error: No writable cache directories
 Completed tests in pluginval / Editor Automation
 -----------------------------------------------------------------
 Starting tests in: pluginval / Automatable Parameters...

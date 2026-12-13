@@ -1,0 +1,28 @@
+{
+  "version": "0.1 DEV",
+  "numeric_version": "0.1.0",
+  "source_commit": "40e84128d05969d021064bd9a86d4d4da755ca2f",
+  "build_platform": "Windows-2025Server-10.0.26100-SP0",
+  "created_utc": "2026-12-13T20:03:46.050633+00:00",
+  "juce_commit": "f72bad64d29715216226685810c5196bd0d79d77",
+  "stromclip_initial_base": "512f9ade9d00251dc5214506bee32f968ddf3e37",
+  "stromclip_final_reference_tag": "v1.0",
+  "stromclip_final_reference_commit": "1dbd5a908664a2178f76e49331c991c08dc03e85",
+  "official_release": false,
+  "product_font_sha256": "f0db5e174a90e0956ad7d2844bdca1d5e6da92ec65b2c04e57ba9b180668c904",
+  "ci_run_url": "https://github.com/StromschlagProductions/Stromfinal-vst/actions/runs/49156562084",
+  "validation_jobs": {
+    "windows": "success",
+    "sanitizers": "success",
+    "linux": "success"
+  },
+  "native_binary_sha256": "305e9c590f9287aac18e570cf4183d027862fde27bcda3fab5fe876e078357eb",
+  "original_ci_archive_sha256": {
+    "Stromfinal-0.1-DEV-Windows-x64-VST3.zip": "97e132d02d83618a9f2a30b4c773692c89bbf3f74e17ad5c98d38a5bcd65d395",
+    "Stromfinal-0.1-DEV-Source.zip": "bb11284b1a1cf26717ec3d9d6f876f7d86ce4c94d9f44ede69f6ef1f0356772f"
+  },
+  "documentation_finalized_utc": "2026-12-13T20:08:01.400705+00:00",
+  "packaging_note": "Original native CI Windows VST3 bytes and build sources unchanged. Final evidence, documentation and package checksums consolidated after all jobs succeeded.",
+  "source_comparison": "Canonical text comparison accounts for Windows Git checkout CRLF; binary resources compared byte for byte. Original CI archive source bytes retained.",
+  "gui_footer": "LIVE SERIES \u00b7 v0.1 DEV \u00b7 VST3"
+}

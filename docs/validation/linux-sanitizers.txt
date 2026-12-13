@@ -1,11 +1,31 @@
-PASS exact neutral float/double; mono/stereo; six rates; five block sizes; no allocations
-PASS impulse begins on sample zero; bypass exact
-PASS SVF frequency response and stable bounded coefficients
-PASS 2:1 curve, soft knee, attack and programme release
-PASS exact linked antiphase symmetry / mono integrity
-PASS smoothing, silence and nonfinite recovery
-PASS learn statistics, short/silent/clipped/cancel/reset, calibration bounds
-PASS end-to-end 30s learning from generated audio, including quiet/medium/loud sections
-PASS block partition invariance (1 vs 512 samples)
-BENCHMARK stereo 48k / 512: 2.79293 % of one core (includes signal generation)
-SUCCESS 2247073 checks
+UpdateCTestConfiguration  from :/home/runner/work/Stromfinal-vst/Stromfinal-vst/build/DartConfiguration.tcl
+Parse Config file:/home/runner/work/Stromfinal-vst/Stromfinal-vst/build/DartConfiguration.tcl
+Test project /home/runner/work/Stromfinal-vst/Stromfinal-vst/build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: DSP
+
+1: Test command: /home/runner/work/Stromfinal-vst/Stromfinal-vst/build/DSPTests
+1: Working Directory: /home/runner/work/Stromfinal-vst/Stromfinal-vst/build
+1: Test timeout computed to be: 1500
+1: PASS exact neutral float/double; mono/stereo; six rates; five block sizes; no allocations
+1: PASS impulse begins on sample zero; bypass exact
+1: PASS SVF frequency response and stable bounded coefficients
+1: PASS 2:1 curve, soft knee, attack and programme release
+1: PASS exact linked antiphase symmetry / mono integrity
+1: PASS smoothing, silence and nonfinite recovery
+1: PASS learn statistics, short/silent/clipped/cancel/reset, calibration bounds
+1: PASS end-to-end 30s learning from generated audio, including quiet/medium/loud sections
+1: PASS block partition invariance (1 vs 512 samples)
+1: BENCHMARK stereo 48k / 512: 2.21876 % of one core (includes signal generation)
+1: SUCCESS 2247073 checks
+1/1 Test #1: DSP ..............................   Passed    1.19 sec
+
+100% tests passed out of 1
+
+Total Test time (real) =   1.25 sec
