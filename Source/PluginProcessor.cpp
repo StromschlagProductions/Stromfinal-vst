@@ -1,0 +1,62 @@
+#include "PluginProcessor.h"
+#include "PluginEditor.h"
+namespace {
+juce::AudioProcessorValueTreeState::ParameterLayout layout(){
+    juce::AudioProcessorValueTreeState::ParameterLayout p;
+    auto percent=juce::AudioParameterFloatAttributes().withLabel("%").withStringFromValueFunction([](float v,int){return juce::String(v,1);});
+    p.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID{"sf_enhance",1},"Enhance",juce::NormalisableRange<float>(0,100,0.01f),50,percent));
+    p.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID{"sf_warmth",1},"Warmth",juce::NormalisableRange<float>(0,100,0.01f),20,percent));
+    p.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID{"sf_output",1},"Output",juce::NormalisableRange<float>(-24,24,0.01f),0,juce::AudioParameterFloatAttributes().withLabel("dB")));
+    p.add(std::make_unique<juce::AudioParameterBool>(juce::ParameterID{"sf_bypass",1},"Bypass",false));return p;
+}
+}
+StromfinalProcessor::StromfinalProcessor():AudioProcessor(BusesProperties().withInput("Input",juce::AudioChannelSet::stereo(),true).withOutput("Output",juce::AudioChannelSet::stereo(),true)),Thread("Stromfinal analysis"),parameters(*this,nullptr,"STROMFINAL_STATE",layout()){
+    enhance=parameters.getRawParameterValue("sf_enhance");warmth=parameters.getRawParameterValue("sf_warmth");output=parameters.getRawParameterValue("sf_output");bypass=parameters.getRawParameterValue("sf_bypass");setLatencySamples(0);startThread();
+}
+StromfinalProcessor::~StromfinalProcessor(){stopThread(2000);}
+void StromfinalProcessor::prepareToPlay(double sr,int){engine.prepare(sr,enhance->load()*0.01,warmth->load()*0.01,output->load(),bypass->load()>0.5f);setLatencySamples(0);}
+bool StromfinalProcessor::isBusesLayoutSupported(const BusesLayout& l) const {auto o=l.getMainOutputChannelSet();return (o==juce::AudioChannelSet::mono()||o==juce::AudioChannelSet::stereo())&&o==l.getMainInputChannelSet();}
+void StromfinalProcessor::processBlock(juce::AudioBuffer<float>& b,juce::MidiBuffer&){process(b);}
+void StromfinalProcessor::processBlock(juce::AudioBuffer<double>& b,juce::MidiBuffer&){process(b);}
+void StromfinalProcessor::processBlockBypassed(juce::AudioBuffer<float>& b,juce::MidiBuffer&){process(b,true);}
+void StromfinalProcessor::processBlockBypassed(juce::AudioBuffer<double>& b,juce::MidiBuffer&){process(b,true);}
+juce::AudioProcessorParameter* StromfinalProcessor::getBypassParameter() const {return parameters.getParameter("sf_bypass");}
+juce::AudioProcessorEditor* StromfinalProcessor::createEditor(){return new StromfinalEditor(*this);}
+void StromfinalProcessor::run(){while(!threadShouldExit()){serviceAnalysis();wait(20);}}
+void StromfinalProcessor::serviceAnalysis(){
+    const juce::ScopedLock lock(analysisLock);int c=requested.exchange(0);
+    if(c==start){learner.start();pending=true;}
+    else if(c==cancel){learner.cancel();pending=true;}
+    else if(c==finish){if(learner.finish())++revision;pending=true;}
+    else if(c==reset){learner.reset();++revision;pending=true;}
+    stromfinal::Feature f;while(engine.features.pop(f)){bool before=learner.isActive();if(learner.accept(f)){++revision;pending=true;}if(before!=learner.isActive())pending=true;}
+    if(pending){stromfinal::Target t;t.calibration=learner.calibration;t.revision=revision;t.session=learner.session;t.learning=learner.isActive();if(engine.targets.push(t))pending=false;}
+    status.store(int(learner.status));progress.store(float(learner.progress()));
+}
+stromfinal::Calibration StromfinalProcessor::calibration() const {const juce::ScopedLock lock(analysisLock);return learner.calibration;}
+void StromfinalProcessor::getStateInformation(juce::MemoryBlock& b){
+    auto state=parameters.copyState();state.setProperty("schema",1,nullptr);state.setProperty("uiW",editorWidth(),nullptr);
+    auto c=calibration();juce::ValueTree data("CALIBRATION");data.setProperty("learned",c.learned,nullptr);
+    for(int j=0;j<4;++j)data.setProperty("eq"+juce::String(j),c.eq[std::size_t(j)],nullptr);
+    for(int j=0;j<6;++j)data.setProperty("band"+juce::String(j),c.bandReference[std::size_t(j)],nullptr);
+    data.setProperty("threshold",c.threshold,nullptr);data.setProperty("makeup",c.makeup,nullptr);data.setProperty("match",c.match,nullptr);data.setProperty("crest",c.crest,nullptr);data.setProperty("dynamicRange",c.dynamicRange,nullptr);data.setProperty("correlation",c.correlation,nullptr);data.setProperty("sideRatio",c.sideRatio,nullptr);data.setProperty("seconds",c.validSeconds,nullptr);
+    auto old=state.getChildWithName("CALIBRATION");if(old.isValid())state.removeChild(old,nullptr);state.addChild(data,-1,nullptr);
+    if(auto xml=state.createXml())copyXmlToBinary(*xml,b);
+}
+void StromfinalProcessor::setStateInformation(const void* bytes,int count){
+    if(bytes==nullptr||count<=0||count>1048576)return;auto xml=getXmlFromBinary(bytes,count);
+    if(!xml||!xml->hasTagName("STROMFINAL_STATE")||xml->getIntAttribute("schema",0)!=1)return;
+    auto state=juce::ValueTree::fromXml(*xml);std::array<bool,4> found{};
+    constexpr std::array<const char*,4> ids{"sf_enhance","sf_warmth","sf_output","sf_bypass"};
+    for(auto child:state){if(child.hasType("CALIBRATION"))continue;auto id=child["id"].toString();bool known=false;for(std::size_t j=0;j<4;++j)if(id==ids[j]){known=true;double v=double(child["value"]);if(found[j]||!std::isfinite(v))return;if((j<2&&(v<0||v>100))||(j==2&&(v< -24||v>24))||(j==3&&(v!=0&&v!=1)))return;found[j]=true;}if(!known)return;}
+    for(bool f:found)if(!f)return;
+    auto data=state.getChildWithName("CALIBRATION");if(!data.isValid())return;stromfinal::Calibration c;
+    c.learned=bool(data["learned"]);
+    auto number=[&](const juce::Identifier& key){return data.hasProperty(key)?double(data[key]):std::numeric_limits<double>::quiet_NaN();};
+    for(int j=0;j<4;++j)c.eq[std::size_t(j)]=number("eq"+juce::String(j));
+    for(int j=0;j<6;++j)c.bandReference[std::size_t(j)]=number("band"+juce::String(j));
+    c.threshold=number("threshold");c.makeup=number("makeup");c.match=number("match");c.crest=number("crest");c.dynamicRange=number("dynamicRange");c.correlation=number("correlation");c.sideRatio=number("sideRatio");c.validSeconds=number("seconds");if(!c.valid())return;
+    {const juce::ScopedLock lock(analysisLock);learner.cancel();learner.calibration=c;learner.status=c.learned?stromfinal::LearnStatus::calibrated:stromfinal::LearnStatus::ready;++revision;pending=true;}
+    parameters.replaceState(state);rememberEditorWidth(int(state.getProperty("uiW",660)));
+}
+juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter(){return new StromfinalProcessor();}
