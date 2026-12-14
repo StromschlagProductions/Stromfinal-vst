@@ -1,0 +1,20 @@
+{
+  "dsp_source_commit": "c3f97883eab8c97e3fa5a625a3f76be9fde68707",
+  "legacy_branch_head": "5c66f15e620af4ba1ede67d6bfaeab5c822c8981",
+  "legacy_archives_sha256": {
+    "Stromfinal-0.1-DEV-Source.zip": "51db584689a987a8c5b2aabb00e607d000bb266cc19be66a8d327f521cbe70c0",
+    "Stromfinal-0.1-DEV-Windows-x64-VST3.zip": "7984ee47a74ac5c1cfa5a4ec3c5e38bd3bca2d1e43159dc5b226c5a175b6e2b8"
+  },
+  "historical_document_files_preserved_verbatim": 53,
+  "shared_files_sha256": {
+    "Source/LiveSeries.h": "a0e4128cc45106920d07adc5f2b45e6c6cecef511db9ff03451eb1db59f7a299",
+    "Source/ProductTypography.h": "4a70264ac964a7c563ee1ee413565b5a5dec3945b08360ebaaeee34a6a2fdacc",
+    "Source/ProductTypography.cpp": "7d285aa831895e8897647c36c251333a94737364a5a76bc008ee588dc9aa2cc8",
+    "Assets/fonts/selawkb.ttf": "f0db5e174a90e0956ad7d2844bdca1d5e6da92ec65b2c04e57ba9b180668c904",
+    "Assets/stromschlag-logo.png": "612dd08abdb094faf7b3d4118f51420f148d6028f78a69a5dbd5bc5c512bc016"
+  },
+  "audio_archive_sha256": "f40edb0d7cea1821d3144e805d1826a752743971372f667da1d68b4a39654b64",
+  "audio_flac_files": 12,
+  "other_repositories_modified": false,
+  "official_release": false
+}

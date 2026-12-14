@@ -1,4 +1,4 @@
-## Quantitative Ergebnisse des freigegebenen DSP-Stands
+# Stromfinal v0.2 DEV · Quantitative Ergebnisse
 
 RMS-angepasster Differenzpegel relativ zum Eingang; weniger negative Werte bedeuten stärkere Formänderung. Synthetisches Diagnosemodell: Auswertung der dichten Passage. Orchester: voller 36-s-Verlauf. Alle Werte nach eigener Kalibrierung, hier −35 dBFS RMS.
 
@@ -53,6 +53,35 @@ Orchester bei ENHANCE/WARMTH 50/50, jeweils nach den ersten zwei Sekunden jeder 
 | 2 | 0.097 | 0.817 |
 | 3 | 2.594 | 5.006 |
 
-Nominale kombinierte EQ-Kurve der geprüften Profile: -2.294…+3.995 dB. Schlechtester unerklärter Einzelton-Spektralanteil nominal: -129.32 dBc; einschließlich +12-dB-Überlast: -81.66 dBc (Prüfgrenze −80 dBc). 192 Nichtlinearitätsfälle insgesamt. Vollständige THD-/IMD-Werte einschließlich absichtlich starker Maximalfärbung in `messungen/summary.json`.
+Nominale kombinierte EQ-Kurve der geprüften Profile: -2.294…+3.995 dB. Schlechtester unerklärter Einzelton-Spektralanteil nominal: -129.32 dBc; einschließlich +12-dB-Überlast: -81.66 dBc (Prüfgrenze −80 dBc). 224 Nichtlinearitätsfälle insgesamt. Vollständige THD-/IMD-Werte einschließlich absichtlich starker Maximalfärbung in `messungen/summary.json`.
 
 LUFS-Ziel der 24-s-Hörvergleiche: -30.107 LUFS, fester Originalpegel-Dateigain 0.000 dB. 12 FLACs, sechs Varianten jeweils original und angepasst. Keine Online-Nachführung.
+
+### Obertonentwicklung der beiden unabhängigen Module
+
+1-kHz-Sinus, −25 dBFS RMS, nominale interne Referenz +13 dB. Harmonic Polish wird mit der ENHANCE-Kennlinie dosiert; diese Tabelle isoliert dessen nichtlinearen Anteil, während ENHANCE im Plugin zusätzlich EQ, Clarity und Kompression steuert. Werte unter −140 dB sind numerischer Boden.
+
+| Modul | Sample Rate | Makro | THD dB |
+|---|---:|---:|---:|
+| warmth | 44100 | 0 % | -287.64 |
+| warmth | 44100 | 25 % | -43.24 |
+| warmth | 44100 | 50 % | -32.02 |
+| warmth | 44100 | 75 % | -26.97 |
+| warmth | 44100 | 100 % | -24.39 |
+| harmonic | 44100 | 0 % | -287.64 |
+| harmonic | 44100 | 25 % | -59.97 |
+| harmonic | 44100 | 50 % | -53.42 |
+| harmonic | 44100 | 75 % | -49.39 |
+| harmonic | 44100 | 100 % | -46.40 |
+| warmth | 48000 | 0 % | -285.63 |
+| warmth | 48000 | 25 % | -43.22 |
+| warmth | 48000 | 50 % | -32.01 |
+| warmth | 48000 | 75 % | -26.96 |
+| warmth | 48000 | 100 % | -24.37 |
+| harmonic | 48000 | 0 % | -285.63 |
+| harmonic | 48000 | 25 % | -59.96 |
+| harmonic | 48000 | 50 % | -53.41 |
+| harmonic | 48000 | 75 % | -49.38 |
+| harmonic | 48000 | 100 % | -46.39 |
+
+Die tatsächlichen mittleren EQ-Koeffizienten wurden für alle 60 Makro-/Material-/Pegelvarianten erfasst. Ihre kombinierten Kurven stehen in `messungen/applied-eq-matrix.csv` und als Rasterabbildung. Dies zeigt den EQ-Anteil einschließlich signalabhängiger Freigabe und Clarity; es ist keine lineare Übertragungsfunktion des gesamten dynamischen/nichtlinearen Plugins.

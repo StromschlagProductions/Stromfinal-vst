@@ -16,7 +16,7 @@ Native CTest-Läufe prüfen Windows x64 und Linux, einschließlich nativer GUI. 
 
 ## Messverfahren
 
-`tools/measure.cpp` erzeugt kalibrierte Arbeitswerte, Makroraster, statische Kompressorkurve, 100-ms-/1,5-s-Bursts, Sidechain-Frequenzgewichtung, tatsächliche nominale EQ-Kurven, Sample-0-Impulse, angewandte EQ-/GR-Zeitverläufe und kohärente Nichtlinearitätsdaten. `tools/analyse_measurements.py` wertet sie aus und erzwingt quantitative Wirksamkeits- und Spektralgrenzen. CSV/JSON/SVG/PNG unter `messungen/`, große Rohdaten reproduzierbar aus Fixture und Werkzeug neu erzeugbar.
+`tools/measure.cpp` erzeugt kalibrierte Arbeitswerte, Makroraster, statische Kompressorkurve, 100-ms-/1,5-s-Bursts, Sidechain-Frequenzgewichtung, tatsächliche nominale EQ-Kurven, Sample-0-Impulse, angewandte EQ-/GR-Zeitverläufe und kohärente Nichtlinearitätsdaten. `tools/analyse_measurements.py` wertet sie aus und erzwingt quantitative Wirksamkeits- und Spektralgrenzen. Zusätzlich wurden die tatsächlich angewandten mittleren EQ-Koeffizienten aller 60 Makrovarianten sowie THD/IMD bei 0/25/50/75/100 % erfasst. CSV/JSON/SVG/PNG unter `messungen/`, große Rohdaten reproduzierbar aus Fixture und Werkzeug neu erzeugbar.
 
 Lautheitsangepasster Differenzpegel im Makroraster: Ausgang wird mit **einem konstanten Faktor auf dieselbe Stereo-RMS-Energie wie der Eingang** skaliert, anschließend Fehlerenergie relativ zur Eingangsenergie gemessen. −20 dB entsprechen 10 % RMS-Differenz, −6 dB ungefähr 50 %. Das Maß enthält EQ-Phase, Frequenzgang, Dynamik und Nichtlinearität; es ist **keine** alleinige Kennzahl für musikalische Qualität. Ein bloßer konstanter Gain erzeugt hier keine starke Verbesserung.
 
@@ -44,4 +44,4 @@ Keine Messung beweist universelle klangliche Überlegenheit. Die heuristische EQ
 
 0.1-Archive, bestehende Plugin-/Parameter-IDs und die unveränderten gemeinsamen LIVE-SERIES-Referenzdateien werden vor Auslieferung erneut verglichen. Stromclip, andere Plugins, Homepage und Bundle werden nicht geändert. **Keine offizielle Veröffentlichung. Entwicklungsstopp nach Auslieferung bis zur praktischen Abnahme.**
 
-Quantitative Ergebnistabellen und Buildzuordnung werden bei der Paketkonsolidierung ergänzt.
+Die vollständigen quantitativen Tabellen stehen in [ERGEBNISSE-0.2.md](ERGEBNISSE-0.2.md), Buildzuordnung in `BUILDINFO.json` und `validation/DELIVERY-CHECKS.json`.

@@ -3,6 +3,8 @@
 #include <fstream>
 #include <memory>
 #include <numeric>
+#include <stdexcept>
+#include <string>
 #include <vector>
 namespace fixture {
 struct Stereo {
@@ -87,6 +89,7 @@ inline stromfinal::Calibration learn(const Stereo &s, double e = 0.5, double w =
 struct Render {
     Stereo output;
     double meanGr = 0, maxGr = 0;
+    std::array<double, stromfinal::eqBands> meanEq{};
 };
 inline Render render(const Stereo &input, const stromfinal::Calibration &calibration, double enhance,
                      double warmth, bool settled = true) {
@@ -100,6 +103,7 @@ inline Render render(const Stereo &input, const stromfinal::Calibration &calibra
     result.output = input;
     double l[512]{}, r[512]{};
     double *p[]{l, r};
+    unsigned meterCount = 0;
     const std::size_t warmup = settled ? ((std::size_t(input.rate * 4) + 511) / 512) * 512 : 0;
     for (std::size_t index = 0; index < warmup + input.left.size(); index += 512) {
         int n = int(std::min(std::size_t(512), warmup + input.left.size() - index));
@@ -110,6 +114,14 @@ inline Render render(const Stereo &input, const stromfinal::Calibration &calibra
             r[i] = input.right[source];
         }
         engine->process(p, 2, n);
+        stromfinal::Meter meter;
+        while (engine->meters.pop(meter)) {
+            if (index >= warmup) {
+                ++meterCount;
+                for (std::size_t j = 0; j < result.meanEq.size(); ++j)
+                    result.meanEq[j] += meter.eq[j];
+            }
+        }
         if (index >= warmup) {
             std::size_t offset = index - warmup;
             for (int i = 0; i < n; ++i) {
@@ -121,6 +133,9 @@ inline Render render(const Stereo &input, const stromfinal::Calibration &calibra
         }
     }
     result.meanGr /= input.left.size();
+    if (meterCount)
+        for (auto &v : result.meanEq)
+            v /= meterCount;
     return result;
 }
 inline double matchedDifference(const Stereo &input, const Stereo &output) {

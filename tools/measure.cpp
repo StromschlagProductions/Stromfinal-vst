@@ -4,6 +4,7 @@
 #include <fstream>
 #include <iomanip>
 #include <iostream>
+#include <string>
 using namespace stromfinal;
 namespace fs = std::filesystem;
 void raw(const fs::path &path, const fixture::Stereo &s) {
@@ -75,6 +76,8 @@ int main(int argc, char **argv) {
     a->process(pa, 2, 64);
     for (int i = 0; i < 64; ++i)
         impulse << i << "," << (i == 0 ? .5 : 0) << "," << l[i] << "," << x[i] << "\n";
+    std::ofstream spectral(folder / "applied-eq-matrix.csv");
+    spectral << "material,input_rms,enhance,warmth,hz,mean_applied_eq_db\n";
     std::ofstream diag(folder / "calibrations.csv"), matrix(folder / "macro-matrix.csv"),
         response(folder / "tonal-response.csv"), trace(folder / "real-trace.csv");
     diag << std::setprecision(10)
@@ -118,6 +121,18 @@ int main(int argc, char **argv) {
                 for (double p : {0., .25, .5, .75, 1.}) {
                     double e = mode == 0 ? p : 0, w = mode == 1 ? p : 0;
                     auto result = fixture::render(test, c, e, w);
+                    std::array<ToneFilter, eqBands> applied;
+                    for (std::size_t j = 0; j < eqBands; ++j) {
+                        applied[j].prepare(48000, eqHz[j]);
+                        applied[j].set(result.meanEq[j], eqQ[j], shapeFor(j));
+                    }
+                    for (int j = 0; j <= 64; ++j) {
+                        double f = 20 * std::pow(1000., double(j) / 64), magnitude = 1;
+                        for (auto &filter : applied)
+                            magnitude *= filter.magnitude(48000, f);
+                        spectral << name << "," << level << "," << e * 100 << "," << w * 100 << "," << f
+                                 << "," << db(magnitude) << "\n";
+                    }
                     matrix << name << "," << level << "," << e * 100 << "," << w * 100 << "," << result.meanGr
                            << "," << result.maxGr << "," << fixture::matchedDifference(test, result.output)
                            << "," << db(fixture::rms(result.output)) << "," << db(peak(result.output))
@@ -173,37 +188,44 @@ int main(int argc, char **argv) {
     }
     // Coherent sustained tones. Each module tested independently at fixed calibrated work level.
     std::ofstream meta(folder / "renders.csv");
-    meta << "file,module,sample_rate,bin1,bin2,input_rms,work_gain_db\n";
+    meta << "file,module,sample_rate,bin1,bin2,input_rms,work_gain_db,amount\n";
     for (int sr : {44100, 48000})
         for (int module : {0, 1})
             for (double workDb : {13., 19., 25.})
-                for (int freq : {100, 500, 1000, 1500, 2000, 2500, 3000, 3500, 4000, 5000, 6000, 10000, 15000,
-                                 19000, -1, -2}) {
-                    constexpr int count = 65536;
-                    int k1 = int(std::round(double(freq == -1   ? 900
-                                                   : freq == -2 ? 7000
-                                                                : freq) *
-                                            count / sr)),
-                        k2 = freq < 0 ? int(std::round(double(freq == -1 ? 1100 : 9000) * count / sr)) : 0;
-                    std::string name = (module ? "harmonic" : "warmth") + std::string("-") +
-                                       std::to_string(sr) + "-" + std::to_string(freq) + "-work" +
-                                       std::to_string(int(workDb)) + ".f64";
-                    std::ofstream f(folder / name, std::ios::binary);
-                    WarmColour warm;
-                    HarmonicPolish polish;
-                    warm.prepare(sr);
-                    polish.prepare(sr);
-                    double rms = gain(-25), amplitude = rms * std::sqrt(k2 ? 1. : 2.), work = gain(workDb);
-                    for (int i = 0; i < count * 2; ++i) {
-                        double phase = 2 * pi * double(i) / count,
-                               v = amplitude * (std::sin(k1 * phase) + (k2 ? std::sin(k2 * phase) : 0));
-                        double z = module ? polish.tick(v, 1, work) : warm.tick(v, 1, work);
-                        if (i >= count)
-                            f.write(reinterpret_cast<char *>(&z), sizeof(z));
+                for (double macro : {0., .25, .5, .75, 1.})
+                    for (int freq : {100, 500, 1000, 1500, 2000, 2500, 3000, 3500, 4000, 5000, 6000, 10000,
+                                     15000, 19000, -1, -2}) {
+                        if (macro != 1 && !(workDb == 13 && (freq == 1000 || freq == -1)))
+                            continue;
+                        constexpr int count = 65536;
+                        int k1 = int(std::round(double(freq == -1   ? 900
+                                                       : freq == -2 ? 7000
+                                                                    : freq) *
+                                                count / sr)),
+                            k2 =
+                                freq < 0 ? int(std::round(double(freq == -1 ? 1100 : 9000) * count / sr)) : 0;
+                        std::string name = (module ? "harmonic" : "warmth") + std::string("-") +
+                                           std::to_string(sr) + "-" + std::to_string(freq) + "-work" +
+                                           std::to_string(int(workDb)) + "-macro" +
+                                           std::to_string(int(macro * 100)) + ".f64";
+                        std::ofstream f(folder / name, std::ios::binary);
+                        WarmColour warm;
+                        HarmonicPolish polish;
+                        warm.prepare(sr);
+                        polish.prepare(sr);
+                        double rms = gain(-25), amplitude = rms * std::sqrt(k2 ? 1. : 2.),
+                               work = gain(workDb);
+                        for (int i = 0; i < count * 2; ++i) {
+                            double phase = 2 * pi * double(i) / count,
+                                   v = amplitude * (std::sin(k1 * phase) + (k2 ? std::sin(k2 * phase) : 0));
+                            double z = module ? polish.tick(v, enhanceAmount(macro), work)
+                                              : warm.tick(v, macro, work);
+                            if (i >= count)
+                                f.write(reinterpret_cast<char *>(&z), sizeof(z));
+                        }
+                        meta << name << "," << (module ? "harmonic" : "warmth") << "," << sr << "," << k1
+                             << "," << k2 << ",-25," << workDb << "," << macro << "\n";
                     }
-                    meta << name << "," << (module ? "harmonic" : "warmth") << "," << sr << "," << k1 << ","
-                         << k2 << ",-25," << workDb << "\n";
-                }
     std::cout << "SUCCESS measurements: macro matrix, detector diagnostics, coherent spectra and real "
                  "orchestra renders\n";
 }
