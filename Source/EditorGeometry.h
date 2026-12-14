@@ -2,7 +2,7 @@
 #include <algorithm>
 namespace live {
 struct EditorGeometry {
-    static constexpr int width = 660, height = 860, minimum = 495, maximum = 1320;
+    static constexpr int width = 660, height = 804, minimum = 495, maximum = 1320;
     static int limit(int w) noexcept { return std::clamp(w, minimum, maximum); }
     static int heightFor(int w) noexcept { return int(double(w) * height / width + 0.5); }
     static int fitToScreen(int w, int sw, int sh) noexcept {

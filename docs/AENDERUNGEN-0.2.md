@@ -1,0 +1,15 @@
+# Stromfinal v0.2 DEV · Technischer Änderungsbericht
+
+Der erste Praxistest zeigte zu wenig klangliche Wirkung. Die Nachbesserung ersetzt daher zentrale DSP- und Lernkomponenten. 0.1 DEV bleibt im Branch `dev/0.1` und als unveränderte Downloadarchive erhalten.
+
+- **Tonal Balance:** 32 statt sechs Analysebänder; sechs breite EQ-Stufen mit positiven und negativen Korrekturen einschließlich Low-/High-Shelf. Bereits ohne LEARN hörbare Grundcharakteristik, signalabhängige Freigabe und sinnvoll begrenzte kombinierte Kurve. Instrumentationswechsel können die Bearbeitung nicht mehr auf nahezu null reduzieren.
+- **British Glue:** Lernstatistik aus dem tatsächlichen identischen Sidechain-/RMS-Detektor. Threshold bis −95 dBFS, an reale Detektorquantile angepasst und anschließend fest. P90-Schutz für hohe Dynamik, stärkere Makrodosierung, 25-ms-Attack und programmabhängiges Auto Release. Keine automatische Normalisierung des Hauptsignals.
+- **WARMTH:** feste kalibrierte Arbeitsreferenz mit inverser Rückskalierung, wirksamere Soft-Sättigung, ADAA und begrenzte Bandbreite. Reale Oberton- und lautheitsangepasste Differenzmessungen ersetzen den bloßen Nachweis irgendeiner Zahlenänderung.
+- **Harmonic Enhancement:** vorsichtig dosierter, kausaler nichtlinearer Präsenzpfad wieder aktiviert und getrennt auf THD/IMD/Aliasing untersucht. Unter 44,1 kHz bewusst deaktiviert; keine zusätzliche Transportlatenz.
+- **LEARN MIX:** 45 s gültiges Material statt 30 s, manuell ab 10 s abschließbar. Architektur/State 2; 0.1-Kalibrierungen fordern ausdrücklich neues Lernen, Regler und IDs bleiben erhalten. Tatsächliche Targetübernahme wird geprüft.
+- **GUI:** kompakteres dunkelblaues Instrument statt großer beiger Fläche, steigende GR links→rechts, reale numerische GR daneben. Eingangs-Peak-Anzeige ergänzt, nur drei große Regler, gespeicherte skalierbare Fenstergröße. Verbindliche Fußzeile **v0.2 DEV**.
+- **QA:** unabhängiger Host lädt das echte VST3, betätigt den realen LEARN-Knopf über Betriebssystem-Eingabe und untersucht tatsächliche Zustände und automatisierte Makros. Zusätzlich erhaltener 0.1-VST3-Vergleich, Makroraster, Pegelreihe, tatsächliches Orchesterfixture, Spektralmessungen, native GUI-/Prozessortests, ASan/UBSan und pluginval Strictness 8.
+
+Die Prüfung von 0.1 im tatsächlichen VST3 bestätigt funktionierende Parameter- und Kalibrierungsweitergabe; die niedrige DSP-Intensität und der unzureichende Threshold-Arbeitsbereich waren wesentliche Ursachen. Die unabhängige Prüfung liefert keinen Hinweis auf einen separaten inaktiven ENHANCE-/WARMTH-Parameterpfad. Die neue Version wird erneut durch den tatsächlichen ausgelieferten Prozessor geprüft.
+
+Vollständige Messmethoden und Grenzen im [Testprotokoll](TESTPROTOKOLL.md), Implementierung in [TECHNIK](TECHNIK.md). Die hörbare musikalische Qualität mit den konkreten STROMSCORE-Instrumenten bleibt durch den Auftraggeber abzunehmen. Keine erfundenen subjektiven Hörtests. Keine offizielle Veröffentlichung; keine Änderungen an Stromclip, Homepage oder Bundle. Nach Auslieferung gilt Entwicklungsstopp bis zur nächsten praktischen Abnahme.

@@ -1,26 +1,16 @@
-# Praktische Abnahme in Studio One Pro 8
+# Stromfinal v0.2 DEV · Praktische Abnahme in Studio One Pro 8
 
-Diese Prüfung wurde hier nicht durchgeführt. Sie dient der vorgesehenen Abnahme mit den tatsächlichen STROMSCORE-/Spitfire-Instrumenten des Auftraggebers. Nach DEV-Auslieferung ruht die Entwicklung bis zu dieser Rückmeldung.
+Die automatisierten Messungen belegen stärkere Bearbeitung und korrekte Signalwege. Sie ersetzen keine musikalische Bewertung des Auftraggebers mit STROMSCORE. Diese Bewertung wurde hier **nicht** als bestanden erklärt.
 
-## Vorbereitung
+1. Bisherige Stromfinal-Installation und Projektkopie sichern, ausschließlich Stromfinal austauschen. 0.1 bleibt zum getrennten Vergleich verfügbar. Stromclip bleibt unverändert.
+2. Dieselbe Orchestermischung mit ruhigen, mittleren und dichten Passagen abspielen. Input-Peak-Anzeige prüfen. OUTPUT zunächst 0 dB. Nach Laden eines 0.1-Projekts **RELEARN MIX** beachten.
+3. Mindestens 45 Sekunden repräsentatives Material mit LEARN MIX analysieren lassen; alternativ nach mindestens 10 Sekunden mit FINISH abschließen. Lautere repräsentative Stellen einbeziehen, nicht ausschließlich eine ruhige Einleitung. CALIBRATED muss erscheinen. Bei Übersteuerung oder unzureichendem Material wird kein neues erfolgreiches Ergebnis übernommen.
+4. WARMTH 0 %. ENHANCE 0/25/50/75/100 % vergleichen. Zusätzlich OUTPUT für einen möglichst gleichen Lautheitseindruck anpassen. Fundament, Mittenkontrolle, Natürlichkeit von Streichern/Flöten, Präsenz, Luft und Transientenerhalt bewerten.
+5. ENHANCE 0 %. WARMTH 0/25/50/75/100 % separat vergleichen, wiederum lautheitsangepasst. Bei 50 % soll Farbe deutlich nachvollziehbar sein, bei 100 % ausgeprägt, aber musikalisch kontrolliert. Auf Kratzen, Härte und störende Intermodulation achten.
+6. ENHANCE 50 %, WARMTH zunächst 20–50 %. In ausreichend dichten Passagen sollte moderate tatsächliche GR erreichbar sein, in ruhigen Passagen deutlich weniger. Nadel und Zahlenwert müssen mit tatsächlicher Aktivität zusammenpassen; 0 links, zunehmende Reduktion rechts.
+7. Dieselbe Mischung in getrennten Durchläufen beispielsweise 10 dB leiser einspeisen, jeweils neu lernen. Nach kompensiertem festen Ausgangspegel sollten Arbeitscharakter und Kompression vergleichbar bleiben. Relative Dynamik innerhalb der Mischung soll erhalten bleiben.
+8. Bypass/Neutralität, Automation, 75–200-%-Skalierung, Projekt speichern/schließen/öffnen, Fenstergröße und Kalibrierungsabruf prüfen. Kein Host-Latenzausgleich durch das Plugin.
 
-Ein Projektduplikat mit ausreichend Ausgangsreserve verwenden. Stromfinal auf den gemeinsamen Musikbus legen. Für die isolierte Beurteilung vorerst zusätzliche Summen-Maximizer oder Kompressoren umgehen. Soll Stromclip nachgeschaltet werden, beide Geräte getrennt beurteilen.
+Rückmeldung möglichst mit Sample Rate, Input-Peaks, getesteten Makrostufen, GR in ruhigen/dichten Stellen und zeitlicher Position einer auffälligen Passage. Vergleichs-FLACs sind eine rechtmäßig weitergebbare historische Orchesteraufnahme mit dokumentiertem Offline-LUFS-Abgleich; kein Ersatz für die konkrete STROMSCORE-Mischung.
 
-## Technischer Kurztest
-
-- Pluginname **Stromfinal**, Fußzeile **LIVE SERIES · v0.1 DEV · VST3**, Host-Latenz 0 Samples.
-- ENHANCE=0, WARMTH=0, OUTPUT=0 dB: nach 40 ms Glättung neutraler Durchgang. Vollständigen BYPASS einschließlich OUTPUT prüfen.
-- Fenster am sichtbaren Griff verkleinern/vergrößern. Projekt speichern, schließen und erneut öffnen: Größe und Einstellungen bleiben erhalten.
-- OUTPUT anheben und Übersteuerungswarnung beobachten. Es darf keine absolute Pegelbegrenzung erwartet werden.
-
-## Musikalischer Durchlauf
-
-Zunächst die Werkseinstellungen 50 % ENHANCE, 20 % WARMTH und 0 dB OUTPUT mit ruhigen Streicherflächen, Flöten/Celli, mittlerer Intensität und einer dichten dramatischen Passage hören. Auf Transienten, Raumtiefe, Streichercharakter, Flötenschärfe und Basskontrolle achten. Ruhige Passagen müssen ihren Abstand zu den dramatischen Abschnitten behalten.
-
-Danach LEARN MIX aktivieren und diese wechselnden Intensitäten zusammenhängend für mindestens 30 Sekunden gültiges Musiksignal abspielen. Der Status wechselt zu CALIBRATED. Bei ungeeignetem oder übersteuertem Material erneut mit gültigem Material beginnen; ein fehlgeschlagener Lauf darf die vorherige Kalibrierung nicht ersetzen. CANCEL und RESET bei Bedarf separat prüfen.
-
-Mit BYPASS vergleichen und OUTPUT für die bearbeitete Seite manuell auf möglichst gleichen Lautheitseindruck abstimmen. Eine bloße Pegelanhebung ist kein Qualitätsgewinn. Kleine ENHANCE-/WARMTH-Werte ebenfalls beurteilen; eine subtile Einstellung darf der hohen Intensität vorzuziehen sein. Der Höhen-Exciter ist bewusst deaktiviert.
-
-## Rückmeldung
-
-Für jede Auffälligkeit hilfreich: Windows-Version, Studio-One-Version, Samplerate, Audioblockgröße, Mono/Stereo, drei Reglerwerte, LEARN-Status, betroffene musikalische Passage und ein reproduzierbarer Ablauf. Klangurteil und technische Fehler getrennt notieren. Es wird keine exakte SSL-/Townhouse-Emulation versprochen.
+**Bis zu dieser Rückmeldung keine weitere Entwicklung oder offizielle Veröffentlichung.**

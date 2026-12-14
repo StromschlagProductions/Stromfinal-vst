@@ -3,3 +3,6 @@ third_party/
 downloads/
 *.user
 __pycache__/
+# Reproducible intermediate measurement waveforms; retain CSV/JSON/plots.
+/docs/messungen/*.f32
+/docs/messungen/*.f64

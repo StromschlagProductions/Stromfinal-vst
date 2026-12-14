@@ -1,0 +1,5 @@
+VST3 0.1.0 level -35 editor 25 25 660 860
+VST3 0.1.0 level -25 editor 25 25 660 860
+VST3 0.1.0 level -18 editor 25 25 660 860
+VST3 0.1.0 level -12 editor 25 25 660 860
+SUCCESS actual VST3 0.1.0; real editor LEARN input, actual state, all macro positions and four work levels; host latency 0

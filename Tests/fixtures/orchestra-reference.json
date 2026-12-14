@@ -1,0 +1,35 @@
+{
+  "sample_rate": 48000,
+  "channels": 2,
+  "format": "interleaved little-endian float32",
+  "frames": 1728000,
+  "seconds": 36.0,
+  "rms_dbfs": -27,
+  "normalization_db": -0.8973299441336167,
+  "peak_dbfs": -3.7077865600585938,
+  "sha256": "e89eba7c456dd64266ab18dc4f00c70b52a17358cfa9ee448954506ec5605d38",
+  "edits": "Three 12-second excerpts joined; 10-ms boundary fades; one fixed RMS scaling. No plugin processing in this input fixture.",
+  "segments": [
+    {
+      "file": "beethoven-2.ogg",
+      "start_seconds": 10,
+      "duration_seconds": 12
+    },
+    {
+      "file": "beethoven-2.ogg",
+      "start_seconds": 60,
+      "duration_seconds": 12
+    },
+    {
+      "file": "beethoven-1.ogg",
+      "start_seconds": 25,
+      "duration_seconds": 12
+    }
+  ],
+  "recording_license": "(O) EFF Open Audio License v1.0",
+  "recording_date": "2002-03-10",
+  "artist": "Fulda Symphonic Orchestra; conductor Simon Schindler",
+  "composer": "Ludwig van Beethoven",
+  "title": "Symphonie Nr. 5 c-moll, op. 67, excerpts from movements I and II",
+  "source_contact": "http://www-plan.cs.colorado.edu/henkel/fso/index-en.html"
+}

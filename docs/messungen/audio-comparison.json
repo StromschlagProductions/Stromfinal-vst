@@ -1,0 +1,107 @@
+{
+  "format": "FLAC PCM24, stereo, 48000 Hz, 24 seconds",
+  "plugin_input_rms_dbfs": -27,
+  "edits": "Engine renders full 36 s reference after full learning. Listening files take middle 8 s of each 12 s region, with 10 ms fades.",
+  "raw_common_file_gain_db": 0,
+  "matched_target_lufs": -30.106903535573462,
+  "matching": "One constant gain per file. ITU-R BS.1770 K-weighted integrated loudness using pyloudnorm. No real-time normalization, compression or limiting added offline. Sample peak guard -1 dBFS.",
+  "license": "(O) EFF Open Audio License v1.0; original attribution retained; full license enclosed.",
+  "files": {
+    "Originalpegel/01-Unbearbeitet.flac": {
+      "lufs_before_file_gain": -24.260253028522186,
+      "peak_dbfs_before_file_gain": -6.364427557580492,
+      "fixed_file_gain_db": 0,
+      "measured_lufs": -24.260253028522186,
+      "sample_peak_dbfs": -6.364427557580492,
+      "sha256": "166dbc9a8148e2a1e97852a3b67629019598b407ff8a3b75c54b28bccb3e0329"
+    },
+    "Originalpegel/02-Enhance-50.flac": {
+      "lufs_before_file_gain": -27.50091068105696,
+      "peak_dbfs_before_file_gain": -10.4532630285731,
+      "fixed_file_gain_db": 0,
+      "measured_lufs": -27.50091068105696,
+      "sample_peak_dbfs": -10.4532630285731,
+      "sha256": "36ca6fc1c6b3cb171dd807f28570a361ca85774c9fa6a4b7011917d77db5175c"
+    },
+    "Originalpegel/03-Enhance-100.flac": {
+      "lufs_before_file_gain": -30.106903535573462,
+      "peak_dbfs_before_file_gain": -15.273608843381872,
+      "fixed_file_gain_db": 0,
+      "measured_lufs": -30.106903535573462,
+      "sample_peak_dbfs": -15.273608843381872,
+      "sha256": "65db1e7b0e6c3210ddfb68b6f9baaa4ad776314af976c347ca01ed38ea39a288"
+    },
+    "Originalpegel/04-Warmth-50.flac": {
+      "lufs_before_file_gain": -25.339191282446627,
+      "peak_dbfs_before_file_gain": -7.713076760912603,
+      "fixed_file_gain_db": 0,
+      "measured_lufs": -25.339191282446627,
+      "sample_peak_dbfs": -7.713076760912603,
+      "sha256": "08b0247a8cf8358ede8c1fabfdd65525ebb2654b2256c5f316cd641657155ff9"
+    },
+    "Originalpegel/05-Warmth-100.flac": {
+      "lufs_before_file_gain": -26.478268245511853,
+      "peak_dbfs_before_file_gain": -8.558949394486357,
+      "fixed_file_gain_db": 0,
+      "measured_lufs": -26.478268245511853,
+      "sample_peak_dbfs": -8.558949394486357,
+      "sha256": "a8c640ea37599cb0f85fb40315e105030df2f71819cbf7e0e4f4db89a45b998e"
+    },
+    "Originalpegel/06-Enhance-50-Warmth-50.flac": {
+      "lufs_before_file_gain": -28.109260390819784,
+      "peak_dbfs_before_file_gain": -11.365207272535862,
+      "fixed_file_gain_db": 0,
+      "measured_lufs": -28.109260390819784,
+      "sample_peak_dbfs": -11.365207272535862,
+      "sha256": "86814a017b69fe2b59cd07c23e1f40ac153a230a9096d96175aeb36511075a2c"
+    },
+    "Lautheitsangepasst/01-Unbearbeitet.flac": {
+      "lufs_before_file_gain": -24.260253028522186,
+      "peak_dbfs_before_file_gain": -6.364427557580492,
+      "fixed_file_gain_db": -5.846650507051276,
+      "measured_lufs": -30.106903535573466,
+      "sample_peak_dbfs": -12.211078064631769,
+      "sha256": "34544737f3ef3661a819cb62e43a5ddea63f63b226d797536395e2c2010c7bd4"
+    },
+    "Lautheitsangepasst/02-Enhance-50.flac": {
+      "lufs_before_file_gain": -27.50091068105696,
+      "peak_dbfs_before_file_gain": -10.4532630285731,
+      "fixed_file_gain_db": -2.6059928545165008,
+      "measured_lufs": -30.106903535573466,
+      "sample_peak_dbfs": -13.0592558830896,
+      "sha256": "54c08a989edf488dd7be046dc4d0a423b66ffc351a05526409a7cbf09238baf2"
+    },
+    "Lautheitsangepasst/03-Enhance-100.flac": {
+      "lufs_before_file_gain": -30.106903535573462,
+      "peak_dbfs_before_file_gain": -15.273608843381872,
+      "fixed_file_gain_db": 0.0,
+      "measured_lufs": -30.106903535573462,
+      "sample_peak_dbfs": -15.273608843381872,
+      "sha256": "f60bcfc298f8125823c9edd05bd285d3b867c09a1d6af00d1bb623facfd79433"
+    },
+    "Lautheitsangepasst/04-Warmth-50.flac": {
+      "lufs_before_file_gain": -25.339191282446627,
+      "peak_dbfs_before_file_gain": -7.713076760912603,
+      "fixed_file_gain_db": -4.7677122531268346,
+      "measured_lufs": -30.106903535573462,
+      "sample_peak_dbfs": -12.480789014039438,
+      "sha256": "1047fb2cda76787bcbd1f8f5693b1086baeb28ec2937d6959c76a3a746f9cdbe"
+    },
+    "Lautheitsangepasst/05-Warmth-100.flac": {
+      "lufs_before_file_gain": -26.478268245511853,
+      "peak_dbfs_before_file_gain": -8.558949394486357,
+      "fixed_file_gain_db": -3.6286352900616095,
+      "measured_lufs": -30.106903535573462,
+      "sample_peak_dbfs": -12.187584684547964,
+      "sha256": "acb1f037e3c17e1bf86a806b411d082fe7a222b0649d1135885e5bdded9cc825"
+    },
+    "Lautheitsangepasst/06-Enhance-50-Warmth-50.flac": {
+      "lufs_before_file_gain": -28.109260390819784,
+      "peak_dbfs_before_file_gain": -11.365207272535862,
+      "fixed_file_gain_db": -1.9976431447536775,
+      "measured_lufs": -30.106903535573462,
+      "sample_peak_dbfs": -13.362850417289538,
+      "sha256": "1a8af1a8544e52b14d70852d8d83ceabb8e82d37474b5177d0dc86b119e0a2cb"
+    }
+  }
+}

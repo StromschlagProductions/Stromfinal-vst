@@ -1,8 +1,10 @@
 #include "PluginEditor.h"
+#include "GlueGeometry.h"
 #include <BinaryData.h>
 namespace {
 const auto latencyBadge = live::ZeroLatencyBadge::alignedRight(636, 67.5f);
-const juce::Rectangle<float> tonalBox(24, 144, 612, 218), plot(68, 200, 510, 118), glueBox(24, 376, 612, 188);
+const juce::Rectangle<float> tonalBox(24, 144, 612, 196), plot(68, 196, 510, 108), glueBox(24, 354, 612, 136),
+    instrument(42, 391, 360, 90);
 float fx(double hz) {
     return plot.getX() + plot.getWidth() * float(std::log(hz / 20) / std::log(1000));
 }
@@ -27,7 +29,9 @@ StromfinalEditor::StromfinalEditor(StromfinalProcessor &p) : AudioProcessorEdito
     setup(enhance, "Enhance",
           "Tonkorrektur, Clarity und VCA-Kompression. Keine Lautheitsnormalisierung. Doppelklick: 50 %.", 50,
           " %");
-    setup(warmth, "Warmth", "Dezente, bandbegrenzte harmonische Wärme. Doppelklick: 20 %.", 20, " %");
+    setup(warmth, "Warmth",
+          "Kalibrierte analoge Klangfärbung; LEARN MIX passt den festen Arbeitspegel an. Doppelklick: 20 %.",
+          20, " %");
     setup(output, "Output", "Ausgangsverstärkung −24 bis +24 dB. Keine Spitzenbegrenzung. Doppelklick: 0 dB.",
           0, " dB");
     attachments[0] = std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(
@@ -51,7 +55,7 @@ StromfinalEditor::StromfinalEditor(StromfinalProcessor &p) : AudioProcessorEdito
     bypassAttachment = std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment>(
         p.parameters, "sf_bypass", compare);
     learn.setTooltip(
-        juce::String::fromUTF8("30 Sekunden repräsentative Musik analysieren. Stille verlängert die Analyse "
+        juce::String::fromUTF8("45 Sekunden repräsentative Musik analysieren. Stille verlängert die Analyse "
                                "bis 60 Sekunden. FINISH beendet nach mindestens 10 Sekunden Nutzsignal."));
     cancel.setTooltip(
         juce::String::fromUTF8("Analyse abbrechen; letzte gültige Kalibrierung bleibt erhalten."));
@@ -62,8 +66,8 @@ StromfinalEditor::StromfinalEditor(StromfinalProcessor &p) : AudioProcessorEdito
                                "Pegelnachführung; beim Vergleich den Lautheitseindruck beachten."));
     setResizable(true, true);
     const int minWidth = std::min(495, fit(495));
-    setResizeLimits(minWidth, live::EditorGeometry::heightFor(minWidth), 1320, 1720);
-    getConstrainer()->setFixedAspectRatio(660.0 / 860);
+    setResizeLimits(minWidth, live::EditorGeometry::heightFor(minWidth), 1320, 1608);
+    getConstrainer()->setFixedAspectRatio(660.0 / 804);
     int width = fit(p.editorWidth());
     setSize(width, live::EditorGeometry::heightFor(width));
     sizeReady = true;
@@ -81,17 +85,17 @@ int StromfinalEditor::fit(int w) const {
     return live::EditorGeometry::limit(w);
 }
 void StromfinalEditor::resized() {
-    scale = std::min(float(getWidth()) / 660, float(getHeight()) / 860);
-    content.setBounds(0, 0, 660, 860);
+    scale = std::min(float(getWidth()) / 660, float(getHeight()) / 804);
+    content.setBounds(0, 0, 660, 804);
     content.setTransform(juce::AffineTransform::scale(scale).translated(
-        (float(getWidth()) - 660 * scale) * 0.5f, (float(getHeight()) - 860 * scale) * 0.5f));
-    enhance.setBounds(34, 606, 184, 132);
-    warmth.setBounds(238, 606, 184, 132);
-    output.setBounds(442, 606, 184, 132);
-    learn.setBounds(24, 801, 186, 34);
-    cancel.setBounds(222, 801, 116, 34);
-    reset.setBounds(350, 801, 112, 34);
-    compare.setBounds(474, 801, 162, 34);
+        (float(getWidth()) - 660 * scale) * 0.5f, (float(getHeight()) - 804 * scale) * 0.5f));
+    enhance.setBounds(34, 530, 184, 132);
+    warmth.setBounds(238, 530, 184, 132);
+    output.setBounds(442, 530, 184, 132);
+    learn.setBounds(24, 746, 186, 34);
+    cancel.setBounds(222, 746, 116, 34);
+    reset.setBounds(350, 746, 112, 34);
+    compare.setBounds(474, 746, 162, 34);
     if (sizeReady)
         processor.rememberEditorWidth(getWidth());
 }
@@ -126,6 +130,8 @@ void StromfinalEditor::timerCallback() {
         for (auto &v : meter.peak)
             v *= 0.85f;
         meter.gr *= 0.9f;
+        for (auto &v : meter.inputPeak)
+            v *= 0.85f;
         for (auto &v : meter.spectrum)
             v = std::max(-120.f, v - 1.5f);
     }
@@ -160,7 +166,7 @@ void StromfinalEditor::drawTonal(juce::Graphics &g) {
     g.reduceClipRegion(plot.toNearestInt());
     if (hasSpectrum) {
         juce::Path p;
-        for (std::size_t j = 0; j < 6; ++j) {
+        for (std::size_t j = 0; j < stromfinal::spectrumBands; ++j) {
             float x = fx(stromfinal::bandHz[j]),
                   y = plot.getBottom() -
                       std::clamp(meter.spectrum[j] + 72, 0.f, 72.f) / 72 * plot.getHeight();
@@ -171,25 +177,25 @@ void StromfinalEditor::drawTonal(juce::Graphics &g) {
         }
         g.setColour(live::input);
         g.strokePath(p, juce::PathStrokeType(1.7f));
-        p.lineTo(fx(14000), plot.getBottom());
-        p.lineTo(fx(80), plot.getBottom());
+        p.lineTo(fx(stromfinal::bandHz.back()), plot.getBottom());
+        p.lineTo(fx(stromfinal::bandHz.front()), plot.getBottom());
         p.closeSubPath();
         g.setColour(live::input.withAlpha(0.12f));
         g.fillPath(p);
     }
-    std::array<stromfinal::SVF, 4> filters;
+    std::array<stromfinal::ToneFilter, stromfinal::eqBands> filters;
     double rate = processor.getSampleRate();
     if (rate < 8000)
         rate = 48000;
-    for (std::size_t j = 0; j < 4; ++j) {
-        filters[j].prepare(rate, stromfinal::eqHz[j], j == 0 || j == 3 ? 0.55 : 0.7);
-        filters[j].bell(meter.eq[j], j == 0 || j == 3 ? 0.55 : 0.7);
+    for (std::size_t j = 0; j < filters.size(); ++j) {
+        filters[j].prepare(rate, stromfinal::eqHz[j]);
+        filters[j].set(meter.eq[j], stromfinal::eqQ[j], stromfinal::shapeFor(j));
     }
     juce::Path correction;
     for (int x = 0; x <= 510; ++x) {
         double hz = 20 * std::pow(1000., double(x) / 510), mag = 1;
         for (auto &f : filters)
-            mag *= f.magnitude(rate, std::min(hz, rate * 0.49));
+            mag *= f.magnitude(rate, hz);
         float y = plot.getCentreY() - float(stromfinal::db(mag)) / 6 * plot.getHeight() / 2;
         if (x == 0)
             correction.startNewSubPath(plot.getX(), y);
@@ -199,68 +205,83 @@ void StromfinalEditor::drawTonal(juce::Graphics &g) {
     g.setColour(live::gold);
     g.strokePath(correction, juce::PathStrokeType(1.8f));
     g.restoreState();
-    float progress = processor.learnProgress();
     if (processor.learnStatus() == stromfinal::LearnStatus::learning) {
         g.setColour(live::control);
-        g.fillRoundedRectangle(42, 350, 576, 3, 1.5f);
+        g.fillRoundedRectangle(42, 332, 576, 3, 1.5f);
         g.setColour(live::gold);
-        g.fillRoundedRectangle(42, 350, 576 * std::max(progress, 0.001f), 3, 1.5f);
+        g.fillRoundedRectangle(42, 332, 576 * std::max(processor.learnProgress(), 0.001f), 3, 1.5f);
     }
 }
 void StromfinalEditor::drawGlue(juce::Graphics &g) {
-    live::panel(g, glueBox, live::ivory);
+    live::panel(g, glueBox);
+    live::panel(g, instrument, juce::Colour(0xff172732));
     g.saveState();
-    g.reduceClipRegion(glueBox.reduced(3).toNearestInt());
-    const juce::Colour ink(0xff35332d);
-    const float cx = 312, cy = 566, radius = 137;
+    g.reduceClipRegion(instrument.reduced(2).toNearestInt());
+    g.setGradientFill(
+        juce::ColourGradient(juce::Colour(0xff254755), 222, 395, juce::Colour(0xff111c25), 222, 486, false));
+    g.fillRect(instrument.reduced(1));
+    const float cx = 222, cy = 496, radius = 80;
     auto point = [&](double angle, float rad) {
         return juce::Point<float>(cx + float(std::sin(angle)) * rad, cy - float(std::cos(angle)) * rad);
     };
     juce::Path arc;
-    arc.addCentredArc(cx, cy, radius, radius, 0, float(-stromfinal::pi / 3), float(stromfinal::pi / 3), true);
-    g.setColour(ink.withAlpha(0.7f));
-    g.strokePath(arc, juce::PathStrokeType(1.2f));
-    for (int value = 0; value <= 12; ++value) {
-        double angle = (60 - value * 10) * stromfinal::pi / 180;
-        auto a = point(angle, radius), b = point(angle, radius - (value % 3 == 0 ? 13.f : 7.f));
-        g.drawLine({a, b}, value % 3 == 0 ? 1.5f : 1.f);
-        if (value % 3 == 0) {
-            auto c = point(angle, radius + 16);
-            live::label(g, juce::String(value), {int(c.x) - 14, int(c.y) - 9, 28, 20}, 14, ink,
+    arc.addCentredArc(cx, cy, radius, radius, 0, float(live::GlueGeometry::angle(0)),
+                      float(live::GlueGeometry::angle(20)), true);
+    g.setColour(juce::Colour(0xffc7dae3));
+    g.strokePath(arc, juce::PathStrokeType(1));
+    for (int value = 0; value <= 20; ++value) {
+        double angle = live::GlueGeometry::angle(value);
+        auto a = point(angle, radius), b = point(angle, radius - (value % 4 == 0 ? 10.f : 5.f));
+        g.drawLine({a, b}, value % 4 == 0 ? 1.3f : 0.8f);
+        if (value % 4 == 0) {
+            auto c = point(angle, 94);
+            live::label(g, juce::String(value), {int(c.x) - 14, int(c.y) - 9, 28, 20}, 14, live::text,
                         juce::Justification::centred, true);
         }
     }
-    double angle = (60 - std::clamp(double(needle), 0., 12.) * 10) * stromfinal::pi / 180;
-    auto tip = point(angle, 128);
-    g.setColour(juce::Colours::black.withAlpha(0.15f));
-    g.drawLine(cx + 2, cy + 2, tip.x + 2, tip.y + 2, 3);
-    g.setColour(juce::Colour(0xff733e30));
-    g.drawLine(cx, cy, tip.x, tip.y, 2.2f);
-    g.setColour(ink);
-    g.fillEllipse(cx - 7, cy - 7, 14, 14);
-    live::label(g, "BRITISH GLUE", {42, 386, 280, 29}, 21, ink, juce::Justification::centredLeft, true);
-    live::label(g, "AUTOMATIC VCA BUS COMPRESSION", {42, 535, 350, 22}, 12.5f, ink);
-    live::label(g, juce::String(meter.gr, 1), {490, 466, 122, 50}, 36, ink, juce::Justification::centredRight,
-                true);
-    live::label(g, "dB REDUCTION", {490, 517, 122, 24}, 13, ink, juce::Justification::centredRight);
+    auto tip =
+        juce::Point<float>(float(live::GlueGeometry::tipX(needle)), float(live::GlueGeometry::tipY(needle)));
+    g.setColour(juce::Colour(0xfff0f8ff));
+    g.drawLine(cx, cy, tip.x, tip.y, 1.5f);
     g.restoreState();
+    live::label(g, "BRITISH GLUE", {42, 362, 260, 25}, 18, live::text, juce::Justification::centredLeft,
+                true);
+    live::label(g, "AUTOMATIC VCA BUS COMPRESSION", {326, 364, 292, 22}, 12.5f, live::secondary,
+                juce::Justification::centredRight);
+    live::label(g, juce::String(meter.gr, 1), {434, 395, 178, 52}, 40, live::activity,
+                juce::Justification::centredRight, true);
+    live::label(g, "dB REDUCTION", {434, 451, 178, 24}, 14, live::secondary,
+                juce::Justification::centredRight);
 }
 void StromfinalEditor::drawMeters(juce::Graphics &g) {
-    for (int c = 0; c < 2; ++c) {
-        int y = 750 + c * 20;
-        live::label(g, c == 0 ? "L" : "R", {26, y - 2, 20, 19}, 13, live::secondary);
-        double d = stromfinal::db(meter.peak[std::size_t(c)]);
-        for (int j = 0; j < 60; ++j) {
-            g.setColour(d >= -60 + j ? (j >= 57 ? live::activity : live::signal) : live::control);
-            g.fillRoundedRectangle(52 + float(j) * 8.0f, float(y), 6, 11, 1);
+    for (int section = 0; section < 2; ++section) {
+        const int x = section == 0 ? 24 : 330;
+        const int width = section == 0 ? 294 : 306;
+        live::panel(g, {float(x), 670, float(width), 64});
+        live::label(g, section == 0 ? "INPUT PEAK dBFS" : "OUTPUT PEAK dBFS", {x + 12, 676, 198, 20}, 13,
+                    live::secondary, juce::Justification::centredLeft, true);
+        auto values = section == 0 ? meter.inputPeak : meter.peak;
+        double maximum = stromfinal::db(std::max(values[0], values[1]));
+        live::label(g, maximum < -100 ? juce::String::fromUTF8("−∞") : juce::String(maximum, 1),
+                    {x + 206, 676, width - 218, 20}, 14, section == 0 ? live::input : live::signal,
+                    juce::Justification::centredRight);
+        for (int channel = 0; channel < 2; ++channel) {
+            int y = 704 + channel * 16;
+            live::label(g, channel == 0 ? "L" : "R", {x + 12, y - 3, 15, 16}, 12.5f, live::secondary);
+            double d = stromfinal::db(values[std::size_t(channel)]);
+            for (int j = 0; j < 40; ++j) {
+                bool lit = d >= -60 + double(j) * 1.5;
+                g.setColour(lit ? (j >= 38 ? live::activity : (section == 0 ? live::input : live::signal))
+                                : live::control);
+                g.fillRoundedRectangle(float(x + 32) + float(j) * 6, float(y), 4, 7, 0.8f);
+            }
         }
-        live::label(g, d <= -100 ? juce::String::fromUTF8("−∞") : juce::String(d, 1), {542, y - 3, 56, 20},
-                    13, live::secondary, juce::Justification::centredRight);
     }
-    g.setColour(clipHold > 0 ? juce::Colour(0xffe87d72) : live::control);
-    g.fillRoundedRectangle(608, 748, 28, 35, 3);
-    live::label(g, "!", {608, 751, 28, 28}, 20, clipHold > 0 ? live::text : live::secondary,
-                juce::Justification::centred, true);
+    if (clipHold > 0) {
+        g.setColour(juce::Colour(0xffe87d72));
+        g.fillRoundedRectangle(610, 700, 17, 28, 2);
+        live::label(g, "!", {610, 701, 17, 26}, 17, live::text, juce::Justification::centred, true);
+    }
 }
 std::vector<live::Caption> StromfinalEditor::captions() const {
     using namespace live;
@@ -284,6 +305,9 @@ std::vector<live::Caption> StromfinalEditor::captions() const {
     case stromfinal::LearnStatus::cancelled:
         statusText = "CANCELLED";
         break;
+    case stromfinal::LearnStatus::relearn:
+        statusText = "RELEARN MIX";
+        break;
     }
     return {{"STROMFINAL",
              {163, 35, 285, 65},
@@ -295,21 +319,21 @@ std::vector<live::Caption> StromfinalEditor::captions() const {
             {"ZERO LATENCY MIX FINALIZER", {126, 101, 510, 24}, 14, gold},
             ZeroLatencyBadge::captions(latencyBadge)[0],
             ZeroLatencyBadge::captions(latencyBadge)[1],
-            {"TONAL BALANCE", {42, 154, 200, 25}, 14, secondary, juce::Justification::centredLeft, true},
-            {statusText, {268, 154, 350, 25}, 13, status, right, true},
-            {"INPUT · BAND ENERGY dBFS", {42, 180, 285, 18}, 12.5f, input},
-            {"APPLIED EQ dB", {407, 180, 211, 18}, 12.5f, gold, right},
-            {"20", {55, 320, 36, 19}, 12.5f, secondary, centre},
-            {"100", {int(fx(100)) - 20, 320, 40, 19}, 12.5f, secondary, centre},
-            {"1k", {int(fx(1000)) - 20, 320, 40, 19}, 12.5f, secondary, centre},
-            {"10k", {int(fx(10000)) - 20, 320, 40, 19}, 12.5f, secondary, centre},
-            {"20k Hz", {563, 320, 57, 19}, 12.5f, secondary, right},
-            {"ENHANCE", {34, 578, 184, 25}, 15, text, centre, true},
-            {"WARMTH", {238, 578, 184, 25}, 15, text, centre, true},
-            {"OUTPUT", {442, 578, 184, 25}, 15, text, centre, true},
-            {"LIVE SERIES", {24, 840, 170, 20}, 12.5f, gold, juce::Justification::centredLeft, true},
-            {"v0.1 DEV", {250, 840, 160, 20}, 12.5f, secondary, centre},
-            {"VST3", {520, 840, 105, 20}, 12.5f, secondary, right}};
+            {"TONAL BALANCE", {42, 152, 200, 24}, 14, secondary, juce::Justification::centredLeft, true},
+            {statusText, {268, 152, 350, 24}, 13, status, right, true},
+            {"INPUT · 32 BANDS / dBFS", {42, 178, 285, 17}, 12.5f, input},
+            {"APPLIED EQ dB", {407, 178, 211, 17}, 12.5f, gold, right},
+            {"20", {55, 306, 36, 19}, 12.5f, secondary, centre},
+            {"100", {int(fx(100)) - 20, 306, 40, 19}, 12.5f, secondary, centre},
+            {"1k", {int(fx(1000)) - 20, 306, 40, 19}, 12.5f, secondary, centre},
+            {"10k", {int(fx(10000)) - 20, 306, 40, 19}, 12.5f, secondary, centre},
+            {"20k Hz", {563, 306, 57, 19}, 12.5f, secondary, right},
+            {"ENHANCE", {34, 502, 184, 25}, 15, text, centre, true},
+            {"WARMTH", {238, 502, 184, 25}, 15, text, centre, true},
+            {"OUTPUT", {442, 502, 184, 25}, 15, text, centre, true},
+            {"LIVE SERIES", {24, 784, 170, 20}, 12.5f, gold, juce::Justification::centredLeft, true},
+            {"v0.2 DEV", {250, 784, 160, 20}, 12.5f, secondary, centre},
+            {"VST3", {520, 784, 105, 20}, 12.5f, secondary, right}};
 }
 void StromfinalEditor::paintContent(juce::Graphics &g) {
     g.fillAll(live::chassis);
@@ -318,7 +342,6 @@ void StromfinalEditor::paintContent(juce::Graphics &g) {
     g.setColour(live::line);
     g.drawHorizontalLine(131, 24, 636);
     g.drawImageWithin(logo, 24, 25, 85, 85, juce::RectanglePlacement::centred);
-    // Lucide sliders-horizontal: gold product icon, separate from the original brand logo.
     juce::Path icon;
     icon.startNewSubPath(10, 5);
     icon.lineTo(3, 5);

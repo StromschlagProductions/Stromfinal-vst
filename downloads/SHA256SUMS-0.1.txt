@@ -1,0 +1,2 @@
+7984ee47a74ac5c1cfa5a4ec3c5e38bd3bca2d1e43159dc5b226c5a175b6e2b8  Stromfinal-0.1-DEV-Windows-x64-VST3.zip
+51db584689a987a8c5b2aabb00e607d000bb266cc19be66a8d327f521cbe70c0  Stromfinal-0.1-DEV-Source.zip

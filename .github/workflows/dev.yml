@@ -8,12 +8,24 @@ concurrency:
 jobs:
   windows:
     runs-on: windows-latest
-    timeout-minutes: 40
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - run: cmake -S . -B build -A x64
       - run: cmake --build build --config Release --parallel 2
       - run: ctest --test-dir build -C Release --output-on-failure -V --output-log windows-tests.txt
+      - name: Preserved v0.1 Windows VST3 audit
+        shell: pwsh
+        run: |
+          Expand-Archive downloads/Stromfinal-0.1-DEV-Windows-x64-VST3.zip -DestinationPath baseline01
+          ./build/Vst3Integration_artefacts/Release/Vst3Integration.exe "$PWD/baseline01/Stromfinal.vst3" "$PWD/build/vst3-legacy-0.1"
+          if ($LASTEXITCODE -ne 0) { throw 'Legacy VST3 audit failed' }
+      - name: Collect actual processor diagnostics
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force docs/validation/windows | Out-Null
+          Copy-Item build/vst3-* docs/validation/windows -Recurse -Force
+          Copy-Item windows-tests.txt docs/validation/windows/
       - name: Real editor screenshots
         run: ./build/StromfinalScreenshot_artefacts/Release/StromfinalScreenshot.exe docs
       - name: Native Windows pluginval strictness 8
@@ -35,13 +47,15 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: Stromfinal-0.1-DEV-Windows-x64
+          name: Stromfinal-0.2-DEV-Windows-x64
           path: |
-            downloads/*
+            downloads/Stromfinal-0.2-DEV-*.zip
+            downloads/SHA256SUMS-0.2.txt
             windows-tests.txt
             docs/Stromfinal-*.png
             docs/screenshots.json
             docs/validation/windows-pluginval/
+            docs/validation/windows/
           if-no-files-found: warn
   linux:
     runs-on: ubuntu-latest
@@ -51,10 +65,15 @@ jobs:
       - name: Dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y libx11-dev libxext-dev libxinerama-dev libxrandr-dev libxcursor-dev libfreetype6-dev libfontconfig1-dev libasound2-dev libgl1-mesa-dev xvfb
+          sudo apt-get install -y libx11-dev libxext-dev libxinerama-dev libxrandr-dev libxcursor-dev libfreetype6-dev libfontconfig1-dev libasound2-dev libgl1-mesa-dev libxtst6 openbox xvfb
       - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DSTROMFINAL_PROCESSOR_SANITIZERS=ON
       - run: cmake --build build --parallel 2
-      - run: xvfb-run -a ctest --test-dir build --output-on-failure -V --output-log linux-tests.txt
+      - run: xvfb-run -a sh -c 'openbox >/tmp/openbox-stromfinal.log 2>&1 & ctest --test-dir build --output-on-failure -V --output-log linux-tests.txt'
+      - name: Collect actual processor diagnostics
+        run: |
+          mkdir -p docs/validation/linux
+          cp -r build/vst3-* docs/validation/linux/
+          cp linux-tests.txt docs/validation/linux/
       - name: Native Linux pluginval strictness 8
         timeout-minutes: 12
         run: |
@@ -68,10 +87,11 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: Stromfinal-0.1-DEV-Linux-validation
+          name: Stromfinal-0.2-DEV-Linux-validation
           path: |
             linux-tests.txt
             docs/validation/linux-pluginval/
+            docs/validation/linux/
   sanitizers:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -83,5 +103,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: Stromfinal-0.1-DEV-Sanitizers
+          name: Stromfinal-0.2-DEV-Sanitizers
           path: sanitizers.txt

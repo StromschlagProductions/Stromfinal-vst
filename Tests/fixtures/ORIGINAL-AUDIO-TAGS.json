@@ -1,0 +1,32 @@
+{
+  "1": {
+    "ARTIST": "Fulda Symphonic Orchestra, Conductor: Simon Schindler; Performer: Rebekka Herrmann (violine), Kristina Rill (viola)",
+    "ALBUM": "3. Benefiz Symphonie-Konzert",
+    "GENRE": "classical",
+    "ENSEMBLE": "Fulda Symphonic Orchestra",
+    "COMPOSER": "Ludwig van Beethoven",
+    "PART": "1. Allegro con brio",
+    "TITLE": "Symphonie Nr. 5 c-moll",
+    "OPUS": "Opus 67",
+    "LOCATION": "Grosser Saal der Orangerie Fulda",
+    "DATE": "2002-03-10 (recorded)",
+    "CONDUCTOR": "Simon Schindler",
+    "LICENSE": "EFF Open Audio License (http://www.eff.org/IP/Open_licenses/eff_oal.php)",
+    "track": "5"
+  },
+  "2": {
+    "ARTIST": "Fulda Symphonic Orchestra, Conductor: Simon Schindler; Performer: Rebekka Herrmann (violine), Kristina Rill (viola)",
+    "CONDUCTOR": "Simon Schindler",
+    "ENSEMBLE": "Fulda Symphonic Orchestra",
+    "LOCATION": "Grosser Saal der Orangerie Fulda",
+    "DATE": "2002-03-10 (recorded)",
+    "GENRE": "classical",
+    "LICENSE": "EFF Open Audio License (http://www.eff.org/IP/Open_licenses/eff_oal.php)",
+    "COMPOSER": "Ludwig van Beethoven",
+    "OPUS": "Opus 67",
+    "TITLE": "Symphonie Nr. 5 c-moll",
+    "ALBUM": "3. Benefiz Symphonie-Konzert",
+    "track": "6",
+    "PART": "2. Andante con moto"
+  }
+}

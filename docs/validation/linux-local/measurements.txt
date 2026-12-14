@@ -1,0 +1,8 @@
+SKIP real orchestra at -18 RMS: would clip, peak 5.29221 dBFS
+SKIP real orchestra at -12 RMS: would clip, peak 11.2922 dBFS
+e50-w0 real meanGR 0.829168 maxGR 5.03873 matched -13.5406 dB
+e100-w0 real meanGR 1.91346 maxGR 11.6278 matched -6.29466 dB
+e0-w50 real meanGR 0 maxGR 0 matched -15.5752 dB
+e0-w100 real meanGR 0 maxGR 0 matched -6.12798 dB
+e50-w50 real meanGR 0.829168 maxGR 5.03873 matched -9.90043 dB
+SUCCESS measurements: macro matrix, detector diagnostics, coherent spectra and real orchestra renders

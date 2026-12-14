@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<STROMFINAL_STATE schema="1" uiW="660">
+  <PARAM id="sf_bypass" value="0.0"/>
+  <PARAM id="sf_enhance" value="0.0"/>
+  <PARAM id="sf_output" value="0.0"/>
+  <PARAM id="sf_warmth" value="0.0"/>
+  <CALIBRATION learned="1" eq0="-0.2792233281988774" eq1="-0.03043698074684265"
+               eq2="-0.0" eq3="-0.0" band0="-3.729268667224448" band1="-5.861121070287131"
+               band2="-12.45230060280197" band3="-18.90939714264735" band4="-26.24081030593347"
+               band5="-34.69702330188861" threshold="-30.0" makeup="0.45" match="0.0"
+               crest="7.16252692816713" dynamicRange="13.40477840710093" correlation="0.9872457783554851"
+               sideRatio="0.008864068579696984" seconds="30.0"/>
+</STROMFINAL_STATE>

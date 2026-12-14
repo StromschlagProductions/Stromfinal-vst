@@ -1,62 +1,47 @@
-# Testprotokoll · Stromfinal 0.1 DEV
+# Stromfinal v0.2 DEV · Testprotokoll
 
-Stand: 13.12.2026. Nur tatsächlich ausgeführte automatisierte Prüfungen und synthetische Messungen. Keine subjektive Studio-/Hörabnahme.
+Die Ergebnisse belegen technische Funktion und quantitative Bearbeitungsstärke. Es wurden **keine subjektiven Hörtests erfunden**. Die musikalische Freigabe mit Studio One Pro 8 und den tatsächlichen STROMSCORE-Instrumenten bleibt beim Auftraggeber.
 
-Die DSP-Messdatensätze und Diagramme wurden auf dem lokalen Linux-System erzeugt. Die native Windows-Validierung und ihre tatsächlichen GUI-Screenshots stammen aus dem dokumentierten Windows-CI-Job.
+## Prüfumfang und Reproduzierbarkeit
 
-## Prüfumfang
+`Tests/DSPTests.cpp`: Neutralität, Bypass, tatsächliche Transportlatenz, mehrere Sample Rates/Blockgrößen, Blockpartitionsinvarianz, Filterstabilität, Kompressorkennlinie, Attack/Auto Release, Stereo-Link, Sidechain, Lernfehler/-abbruch/-kalibrierung, Stresswerte und Echtzeit-Benchmark. Über zwei Millionen Einzelprüfungen.
 
-Die portable DSP-Suite umfasst 2.247.073 Einzelprüfungen: Float32/64, Mono/Stereo, 32/44,1/48/88,2/96/192 kHz, Blockgrößen 1/7/64/512/1024, exakter neutraler Durchgang, Bypass, erster Impulssample, Frequenzgänge, Filterstabilität, Kompressorkennlinie/Knee, Attack/Release, Gegenphasensymmetrie, Parametersmoothing, Stille und NaN/Inf-Erholung. Mit instrumentiertem `operator new` wurden während der DSP-Callbacks keine Allokationen beobachtet.
+`Tests/EffectTests.cpp`: eigenständige ENHANCE-/WARMTH-Raster 0/25/50/75/100 %, jedes mit identischem synthetischem dynamischem Musikmodell bei −35/−25/−18/−12 dBFS RMS und jeweils neuer Kalibrierung. Referenz- und Alternativ-Makros beim Lernen müssen dieselben Arbeitswerte liefern. Moderate und maximale tatsächliche GR sowie erhebliche **RMS-angepasste** Differenzsignalpegel werden numerisch gefordert. Zusätzlich werkseitige Wirkung ohne LEARN und gemessene positive/negative Shelf-/Bell-Frequenzgänge. Über fünf Millionen Einzelprüfungen. Das synthetische Signal ist ein reproduzierbares mehrstimmiges Diagnosemodell, kein als reale Orchesteraufnahme ausgegebener Synthesizer.
 
-LEARN-Tests prüfen 30 Sekunden tatsächlich gerendertes synthetisches Material mit ruhigen, mittleren und lauten Abschnitten, außerdem kurze, stille, übersteuerte, abgebrochene und zurückgesetzte Durchläufe. Ein Sample-für-Sample-Render und ein 512er-Render liefern dasselbe Signal. Die Prozessor-Suite testet gemeldete Host-Latenz, VST-Parameter, Mono-/Stereo-Layouts, vollständigen Bypass, Projektzustand, kalibrierte Merkmale, Größen-Recall und die tatsächlichen GUI-Caption-Geometrien.
+`Tests/ProcessorTests.cpp`: tatsächlicher JUCE-Prozessor mit allen vier unveränderten Parametern, Float/Double, Mono/Stereo, Zustandsabruf, ungültige Daten, gespeicherte Größe, Layout 75–200 %, Bildschirm-Fitting, Selawik-Einbettung, dunkle Instrumentenfarbe, definierte GR-Zeigergeometrie 0/4/8/12/16/20 nach rechts. Tatsächlich angewandte Targetrevision, Threshold und WorkGain werden nach dem Einschwingen aus Engine-Telemetrie gegen gespeicherte Kalibrierung geprüft. Ein **aus dem echten 0.1-VST3 exportiertes XML** testet Migration und RELEARN MIX. Über 13.000 Einzelprüfungen.
 
-Für ASan/UBSan werden sowohl der vollständige portable DSP-Test als auch die eigenen Prozessor-/Editor-Quelldateien geprüft. Im separaten `ProcessorSanitizers`-Target ist der unveränderte JUCE-Framework-Code selbst nicht vollständig instrumentiert; die Grenze wird ausdrücklich festgehalten.
+`tools/vst_host.cpp`: unabhängiger JUCE-VST3-Host, der nicht mit der Stromfinal-Engine oder dem Prozessor verlinkt ist. Er lädt das gebaute VST3-Bundle, erstellt dessen wirklichen Editor und klickt LEARN MIX/FINISH über XTest bzw. Windows SendInput. Er liest den wirklichen Component-State, prüft Hostlatenz und Impulsbeginn, automatisiert sämtliche Makrostufen, rendert Audio über den **tatsächlichen VST3-Prozessor** und vergleicht RMS-angepasste Differenzen über die Pegelreihe. Separater Lauf mit realem Orchesterfixture. Die erhaltene 0.1-Windows-Binärdatei wird als eigene Instanz/Prozess erneut geprüft; keine gleichzeitige Ladung inkompatibler Versionsvarianten mit derselben Plugin-ID.
 
-## Ergebnisse
+Native CTest-Läufe prüfen Windows x64 und Linux, einschließlich nativer GUI. ASan/UBSan prüfen portable DSP-/Wirksamkeitstests und unter Linux zusätzlich den Projekt-Prozessor/Editor gegen natives JUCE. pluginval 1.0.4 Strictness **8** wird nativ unter Windows und Linux ausgeführt. Vollständige Protokolle, actual-processor-state-XMLs und VST3-CSV unter `validation/`. CI läuft ausschließlich als DEV-Build, ohne Release-/Installationsschritt.
 
-Lokaler nativer Linux-Release-Build und DSP-/Prozessor-/GUI-Tests bestanden. Der zusätzliche native Prozessor-/Editor-ASan/UBSan-Test bestand ohne gemeldeten Fehler. pluginval 1.0.4 Strictness 8 unter Linux wurde mit Exitcode 0 und `SUCCESS` abgeschlossen. Der abschließende native CI-Durchlauf [49156562084](https://github.com/StromschlagProductions/Stromfinal-vst/actions/runs/49156562084) ist für **Windows, Linux und Sanitizer vollständig erfolgreich**. Auslieferungs-Codecommit: `40e84128d05969d021064bd9a86d4d4da755ca2f`. Beide Plattformen bestehen pluginval Strictness 8 mit `SUCCESS`; unter Linux bestehen zusätzlich die eigenen Prozessor-/Editor-ASan/UBSan-Prüfungen. Rohprotokolle unter `validation/`, Buildherkunft unter `BUILDINFO.json`.
+## Messverfahren
 
-Ein früher Linux-CI-Durchlauf deckte eine Rundungsabweichung beim JUCE-Parameter-Normalisieren mit FMA auf. Entsprechend Stromclip v1.0 verhindert `-ffp-contract=off` beziehungsweise `/fp:precise` eine Veränderung der exakt neutralen Reglerstellung. Ein früher Paketlauf deckte die von JUCE ausgegebenen nachgestellten JSON-Kommas in `moduleinfo.json` auf; der Paketparser unterstützt diese dokumentierte Ausgabe. Frühere Fehlversuche werden nicht als erfolgreiche finale Prüfungen gewertet.
+`tools/measure.cpp` erzeugt kalibrierte Arbeitswerte, Makroraster, statische Kompressorkurve, 100-ms-/1,5-s-Bursts, Sidechain-Frequenzgewichtung, tatsächliche nominale EQ-Kurven, Sample-0-Impulse, angewandte EQ-/GR-Zeitverläufe und kohärente Nichtlinearitätsdaten. `tools/analyse_measurements.py` wertet sie aus und erzwingt quantitative Wirksamkeits- und Spektralgrenzen. CSV/JSON/SVG/PNG unter `messungen/`, große Rohdaten reproduzierbar aus Fixture und Werkzeug neu erzeugbar.
 
-## Latenznachweis
+Lautheitsangepasster Differenzpegel im Makroraster: Ausgang wird mit **einem konstanten Faktor auf dieselbe Stereo-RMS-Energie wie der Eingang** skaliert, anschließend Fehlerenergie relativ zur Eingangsenergie gemessen. −20 dB entsprechen 10 % RMS-Differenz, −6 dB ungefähr 50 %. Das Maß enthält EQ-Phase, Frequenzgang, Dynamik und Nichtlinearität; es ist **keine** alleinige Kennzahl für musikalische Qualität. Ein bloßer konstanter Gain erzeugt hier keine starke Verbesserung.
 
-- `getLatencySamples()` liefert in den Prozessorprüfungen bei allen geprüften Raten/Blockgrößen **0**.
-- Impulsantwort neutral: erster Ausgang bei Index **0**, maximaler Neutralfehler **0**.
-- Impulsantwort aktiv: erster Ausgang ebenfalls bei Index **0**.
-- Kein zusätzlicher Transportpuffer, kein Lookahead, kein FFT-Resyntheseweg. Kausale EQ-Phase bleibt frequenzabhängig.
+Die Hördateien erhalten separat einen **festen integrierten LUFS-Abgleich** gemäß BS.1770 K-Gewichtung mit pyloudnorm. Die Engine enthält keine LUFS-Normalisierung. Je Variante sind Dateigain, vorherige und nachherige Lautheit, Sample Peak und SHA256 in `messungen/audio-comparison.json` sowie im Audioarchiv enthalten.
 
-Rohdaten: `messungen/latency.csv`; Diagramm: `messungen/latency.png`/`.svg`.
+## Reales Orchester und Pegelreihe
 
-## Quantitative DSP-Eigenschaften
+Rechtmäßig weitergebbare Aufführung: Beethoven, Symphonie Nr. 5, Fulda Symphonic Orchestra, Simon Schindler, 10.03.2002. Originalautoren einschließlich der in den Original-Tags genannten Mitwirkenden, Quellen, unveränderte Original-Tags und vollständige **(O) EFF Open Audio License v1.0** in `Tests/fixtures/`. Aufnahme und abgeleitete Audiobeispiele bleiben OAL-lizenziert. Die Komposition ist gemeinfrei; die Aufnahme wird nicht fälschlich als gemeinfrei oder AGPL ausgegeben.
 
-Die eigenen `tools/measure.cpp` und `tools/analyse_measurements.py` erzeugen Rohdaten, Auswertung und Diagramme reproduzierbar. Messungen sind keine musikalische Qualitätsbewertung.
+36-s-Testfixture aus drei 12-s-Passagen mit unterschiedlichen Intensitäten, 48 kHz/Stereo, ein einziger fester Eingangs-RMS-Abgleich auf −27 dBFS, Peak −3,708 dBFS. Volle 36 s werden gelernt; FINISH schließt die kürzere Referenz vor dem automatischen 45-s-Ende ab. Die 24-s-Hörbeispiele enthalten die mittleren acht Sekunden jeder Passage mit 10-ms-Schnittfades. Varianten: unbearbeitet, ENHANCE 50/100 %, WARMTH 50/100 %, ENHANCE+WARMTH je 50 %, jeweils Originalpegel und zusätzlich LUFS-angepasst.
 
-| Prüfung | Beobachtung |
-|---|---|
-| Statische Glue-Kennlinie | Unter −21 dBFS keine GR, Knee von −21 bis −15 dBFS bei Threshold −18; darüber Ratio 2:1. Gemessene 1-kHz-Kennlinie ist als separate Kurve enthalten. |
-| Zeitverhalten, 1-kHz-Burst Peak 0,65 | Nach 100-ms-Burst: ca. 5,51 dB GR; Halbierung nach ca. 90 ms, 10 % Rest nach ca. 280 ms. Nach 1,5-s-Burst: ca. 5,67 dB; Halbierung nach ca. 520 ms, 10 % Rest nach ca. 920 ms. Zeiten sind aus 5-ms-Messpunkten abgelesen. |
-| Sidechain bei gleichem Peak 0,65 | 20 Hz: 0 dB GR; 40 Hz: ca. 0,40 dB; 80 Hz: ca. 4,60 dB; 1 kHz: ca. 5,67 dB. Bassempfindlichkeit wird konservativ reduziert. |
-| Stereo-Link | Identische gemeinsame Gain-Steuerung; gegenphasige Testkanäle behalten die Symmetrie bis 1e−12. Keine Seitenerweiterung. |
-| Tonal-Grenzen | Jede statische Bell maximal −1,5 dB. Die kombinierte Kurve inklusive überlappender Filterflanken ist vollständig dokumentiert; keine automatischen Anhebungen. |
-| Frequenzgang | Gemessener SVF-Sinus-Frequenzgang stimmt innerhalb 0,035 dB mit dem analytischen bilinearen Filtermodell überein. |
-| Wärme, 100 %; 100-Hz-Sinus Peak 0,9 | THD ca. −48,31 dB, also ca. 0,38 %; bewusst zurückhaltende harmonische Körperfärbung. |
-| Wärme, 100 %; 1-kHz-Sinus Peak 0,9 | THD ca. −106,3 dB; der stark bandbegrenzte Charakter ist messbar. |
-| Zweiton ca. 900/1100 Hz, Peak gesamt 0,9 | Intermodulations-/Restanteile ca. −97,3 dB relativ zu den beiden Grundtönen. |
-| Aliasing-Indikator bei 44,1/48 kHz | In den kohärenten Tests mit ca. 100/1000/5000/10000/15000/19000 Hz liegen nicht durch Grundton und legale Harmonische erklärte Bins unter der konservativen Auswertungsgrenze −140 dBFS. Keine allgemeine Garantie für beliebige Pegel/Signale; kein freigegebener Höhen-Exciter. |
-| CPU-Kurzbenchmark | Lokaler Linux-48-kHz-Stereo-Render mit 512 Samples: ungefähr 0,9 % eines Kerns einschließlich Testsignalerzeugung. Maschinen-/Build-abhängige Einzelmessung, keine Studio-One-CPU-Garantie. |
+Reales Material wird nach frischem LEARN bei −35 und −25 dBFS RMS untersucht. **−18 und −12 dBFS RMS werden dort ausdrücklich übersprungen**, weil der reale Crest-Faktor bereits vor dem Plugin Peaks +5,29 bzw. +11,29 dBFS erzeugen würde. Keine geclippten Referenzen werden als gültige Kalibrierung ausgegeben. Das synthetische Modell deckt alle vier geforderten Pegel ohne Clipping ab (−12 RMS: Peak −0,078 dBFS).
 
-`messungen/summary.json` enthält die numerischen Ergebnisse. Werte weit unter −140 dBFS werden als numerischer Messboden behandelt und nicht als reale 200-dB-Unterdrückung ausgegeben. Alle Sinusmessungen verwenden 65.536 kohärente Samples nach gleich langem Einschwingen, ohne Fensterung. Die `.f64`-Dateien enthalten ausschließlich synthetische Messsignale.
+Threshold-/WorkGain-Werte bleiben nach Lernen innerhalb der musikalischen Intensitätswechsel fest. Die Zeitreihe prüft ausdrücklich geringe Aktivität in ruhigen und moderate Aktivität in dichten Stellen. Keine erzwungene dauerhafte GR.
 
-## GUI-Nachweise
+## Nichtlinearitäten, Harmonik und Aliasing
 
-Echte JUCE-Editorbilder bei 495×645, 660×860, 825×1075, 990×1290 und 1320×1720 sowie ein 2×-HiDPI-Render. Kein Web-Mockup. Das sichtbare Spektrum und die GR stammen aus einem dokumentierten synthetischen Eingang mit 110/331/1900 Hz. Bildquelle steht in `screenshots.json`. Layoutprüfungen verwenden dieselben Caption-Rechtecke und tatsächlichen Fontmaße wie das Rendering. Produkttitel verwendet die unveränderte eingebettete Selawik Bold aus Stromclip v1.0.
+Beide Nichtlinearitätsmodule werden getrennt bei 44,1 und 48 kHz geprüft: 65.536 kohärente Samples nach gleich langer Einschwingphase, ohne Fenster. Einzeltonraster einschließlich 100 Hz, 500-Hz-Schritten im relevanten Mittenbereich und hohen Frequenzen bis 19 kHz; Zweiton 900/1100 Hz und 7/9 kHz. Eingang −25 dBFS RMS, interne Referenz nominal +13 dB und zusätzlich **+6/+12 dB Überlast**. Volle Maximalstellung. THD, sämtliche Nichtgrundtonanteile bei Zweiton (IMD) und unerklärte/Foldover-Bins werden getrennt dokumentiert.
 
-## Grenzen und praktische Abnahme
+Die Freigabegrenze für unerklärte Bins im definierten Einzeltonraster beträgt −80 dBc relativ zum jeweiligen Ausgangsgrundton. Diese Grenze ist keine pauschale Behauptung absoluter Aliasfreiheit bei beliebigem Signal. Werte unter −140 dBc werden als numerischer Boden behandelt. Beabsichtigte THD und musikalische IMD dürfen bei WARMTH 100 % deutlich sein; IMD wird nicht mit Aliasing verwechselt. Die begrenzte Bandbreite und ADAA wurden bewusst einer aggressiven breitbandigen Höhenverzerrung vorgezogen.
 
-- Keine Sitzung in Studio One Pro 8 durchgeführt. Die abschließende musikalische Abnahme mit den tatsächlichen STROMSCORE-/Spitfire-Instrumenten bleibt beim Auftraggeber.
-- Kein rechtmäßig bereitgestelltes reales Musikmaterial und keine kommerziellen Referenzplugins verfügbar; keine erfundenen Hörvergleiche.
-- Tonale Zielhülle heuristisch, sechs breite Analysebänder; keine statistisch belegte universelle Orchesterreferenz und keine beliebige schmale Resonanzentfernung.
-- Höhen-Exciter deaktiviert, keine automatische Stereokorrektur und keine behauptete Direktschall-/Raumtrennung.
-- Vollständiger neutraler Bypass statt automatischer Lautheitsnachführung. Für subjektive Vergleiche manuell pegelgleichen.
-- Kein Clipper, Limiter oder garantierter Ausgangs-Ceiling. Keine True-Peak-Garantie. Separate Spitzenbegrenzung bei Bedarf durch Stromclip.
-- Kein offizieller Release, keine Homepage-/Bundle-/Bestandsprojektänderung, keine Plugin-Installation. Nach DEV-Auslieferung Entwicklungsstopp bis zur praktischen Abnahme.
+## Grenzen und praktische Freigabe
+
+Keine Messung beweist universelle klangliche Überlegenheit. Die heuristische EQ-Hüllkurve und feste Kalibrierung können für einzelne Besetzungen unpassend sein; repräsentatives Lernen und Makrodosierung bleiben notwendig. Maximalstellungen sind absichtlich deutlich und können stärkere Kompression bzw. Farbe erzeugen. Das Plugin ist kein Limiter; Ausgangsübersteuerung bleibt zu beachten. Technische Diagnosen sind in Protokollen, nicht als zusätzliche Bedienelemente in der GUI.
+
+0.1-Archive, bestehende Plugin-/Parameter-IDs und die unveränderten gemeinsamen LIVE-SERIES-Referenzdateien werden vor Auslieferung erneut verglichen. Stromclip, andere Plugins, Homepage und Bundle werden nicht geändert. **Keine offizielle Veröffentlichung. Entwicklungsstopp nach Auslieferung bis zur praktischen Abnahme.**
+
+Quantitative Ergebnistabellen und Buildzuordnung werden bei der Paketkonsolidierung ergänzt.

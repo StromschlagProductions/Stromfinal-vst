@@ -36,7 +36,7 @@ int main(int argc, char **argv) {
             std::cerr << issues.joinIntoString("\n") << '\n';
             return 2;
         }
-        auto name = "Stromfinal-0.1-DEV-" + juce::String(pc) + ".png";
+        auto name = "Stromfinal-0.2-DEV-" + juce::String(pc) + ".png";
         auto f = folder.getChildFile(name);
         f.deleteFile();
         juce::FileOutputStream stream(f);
@@ -48,8 +48,8 @@ int main(int argc, char **argv) {
         std::cout << name << " " << w << "x" << editor->getHeight()
                   << " actual JUCE editor / synthetic test signal\n";
     }
-    editor->setSize(660, 860);
-    auto f = folder.getChildFile("Stromfinal-0.1-DEV-100-HiDPI.png");
+    editor->setSize(660, live::EditorGeometry::heightFor(660));
+    auto f = folder.getChildFile("Stromfinal-0.2-DEV-100-HiDPI.png");
     f.deleteFile();
     juce::FileOutputStream stream(f);
     if (!juce::PNGImageFormat().writeImageToStream(

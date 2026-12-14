@@ -65,7 +65,8 @@ Feature fixture(unsigned session, double seconds, double level = 0.1) {
     f.side = f.energy * 0.15;
     f.peak = level * 2;
     f.inputEnergy = f.outputEnergy = f.energy;
-    for (std::size_t b = 0; b < 6; ++b)
+    f.detectorPower = f.energy * 0.7;
+    for (std::size_t b = 0; b < spectrumBands; ++b)
         f.bands[b] = f.energy * gain(-12 - double(b) * 2);
     return f;
 }
@@ -192,10 +193,12 @@ int main() {
     learner.start();
     for (int i = 0; i < 300; ++i)
         learner.accept(fixture(learner.session, (i + 1) * 0.1, i < 100 ? 0.015 : (i < 200 ? 0.08 : 0.3)));
+    if (learner.isActive())
+        CHECK(learner.finish());
     CHECK(learner.status == LearnStatus::calibrated);
     CHECK(learner.calibration.valid());
     CHECK(learner.calibration.dynamicRange > 20);
-    CHECK(learner.calibration.threshold >= -30);
+    CHECK(learner.calibration.threshold >= -95);
     auto saved = learner.calibration;
     learner.start();
     for (int i = 0; i < 10; ++i)
@@ -209,6 +212,8 @@ int main() {
         f.clipped = 1;
         learner.accept(f);
     }
+    if (learner.isActive())
+        CHECK(!learner.finish());
     CHECK(learner.status == LearnStatus::clipped);
     NEAR(learner.calibration.threshold, saved.threshold, 0);
     learner.start();
@@ -229,10 +234,10 @@ int main() {
     CHECK(learner.finish());
     CHECK(learner.calibration.valid());
     for (auto q : learner.calibration.eq) {
-        CHECK(q <= 0 && q >= -1.5);
+        CHECK(std::abs(q) <= 3.5);
     }
     Calibration bad;
-    bad.eq[0] = 2;
+    bad.eq[0] = 5;
     CHECK(!bad.valid());
     bad = {};
     bad.threshold = std::numeric_limits<double>::quiet_NaN();
@@ -265,6 +270,8 @@ int main() {
             while (e.features.pop(f))
                 learner.accept(f);
         }
+        if (learner.isActive())
+            CHECK(learner.finish());
         CHECK(learner.status == LearnStatus::calibrated);
         CHECK(learner.calibration.valid());
         CHECK(learner.calibration.dynamicRange > 20);

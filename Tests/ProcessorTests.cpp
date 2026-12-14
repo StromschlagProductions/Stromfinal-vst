@@ -1,3 +1,4 @@
+#include "GlueGeometry.h"
 #include "PluginEditor.h"
 #include "PluginProcessor.h"
 #include "Test.h"
@@ -71,6 +72,8 @@ int main() {
             p.serviceAnalysis();
     }
     p.serviceAnalysis();
+    p.command(StromfinalProcessor::finish);
+    p.serviceAnalysis();
     CHECK(p.learnStatus() == stromfinal::LearnStatus::calibrated);
     CHECK(p.calibration().learned);
     set(p, "sf_output", -4);
@@ -86,13 +89,47 @@ int main() {
     CHECK(q.calibration().valid());
     CHECK(q.calibration().learned);
     NEAR(q.calibration().threshold, p.calibration().threshold, 1e-10);
-    for (std::size_t j = 0; j < 4; ++j)
+    for (std::size_t j = 0; j < stromfinal::eqBands; ++j)
         NEAR(q.calibration().eq[j], p.calibration().eq[j], 1e-10);
+    q.prepareToPlay(48000, 512);
+    q.serviceAnalysis();
+    stromfinal::Meter applied;
+    for (int i = 0; i < 220; ++i) {
+        juce::AudioBuffer<float> silent(2, 512);
+        silent.clear();
+        q.processBlock(silent, midi);
+        stromfinal::Meter next;
+        while (q.engine.meters.pop(next))
+            applied = next;
+    }
+    CHECK(applied.appliedRevision == q.engine.appliedRevision());
+    NEAR(applied.threshold, q.calibration().threshold, 0.0001);
+    NEAR(applied.workGainDb, q.calibration().workGainDb, 0.0001);
+    // Unmodified XML exported by an independently loaded REAL v0.1 VST3.
+    auto oldXml = juce::XmlDocument::parse(
+        juce::File(juce::String(TEST_FIXTURE_DIR)).getChildFile("actual-vst3-0.1-state.xml"));
+    CHECK(oldXml != nullptr);
+    juce::MemoryBlock oldState;
+    juce::AudioProcessor::copyXmlToBinary(*oldXml, oldState);
+    StromfinalProcessor migrated;
+    migrated.setStateInformation(oldState.getData(), int(oldState.getSize()));
+    migrated.serviceAnalysis();
+    CHECK(migrated.learnStatus() == stromfinal::LearnStatus::relearn);
+    CHECK(migrated.calibration().needsRelearn && !migrated.calibration().learned);
+    CHECK(migrated.editorWidth() == 660);
+    for (auto id : {"sf_enhance", "sf_warmth", "sf_output", "sf_bypass"})
+        NEAR(migrated.parameters.getRawParameterValue(id)->load(), 0, 0.000001);
+    juce::MemoryBlock migratedState;
+    migrated.getStateInformation(migratedState);
+    auto migrationXml =
+        juce::AudioProcessor::getXmlFromBinary(migratedState.getData(), int(migratedState.getSize()));
+    CHECK(migrationXml->getIntAttribute("schema") == 2);
+    CHECK(migrationXml->getChildByName("CALIBRATION")->getBoolAttribute("needsRelearn"));
     auto broken = state;
     broken[0] = 0;
     q.setStateInformation(broken.getData(), int(broken.getSize()));
     NEAR(q.parameters.getRawParameterValue("sf_output")->load(), -4, 0.001f);
-    for (const char *invalid : {"nan", "inf", "garbage", "1.5 trailing", "3.5"}) {
+    for (const char *invalid : {"nan", "inf", "garbage", "1.5 trailing", "5.5"}) {
         auto xml = juce::AudioProcessor::getXmlFromBinary(state.getData(), int(state.getSize()));
         CHECK(xml != nullptr);
         auto badTree = juce::ValueTree::fromXml(*xml);
@@ -125,14 +162,21 @@ int main() {
         CHECK(issues.isEmpty());
         NEAR(actual->contentScale(), float(percent) / 100, 0.002f);
     }
-    editor->setSize(825, 1075);
+    editor->setSize(825, live::EditorGeometry::heightFor(825));
     editor.reset();
     CHECK(q.editorWidth() == 825);
     editor.reset(q.createEditor());
+    actual = static_cast<StromfinalEditor *>(editor.get());
     CHECK(editor->getWidth() <= 825);
     CHECK(editor->getWidth() >= 240);
     CHECK(live::EditorGeometry::fitToScreen(1320, 800, 600) < 495);
     CHECK(live::EditorGeometry::heightFor(live::EditorGeometry::fitToScreen(1320, 800, 600)) <= 600 - 64);
+    for (double reduction : {0., 4., 8., 12., 16.})
+        CHECK(live::GlueGeometry::tipX(reduction) < live::GlueGeometry::tipX(reduction + 4));
+    CHECK(live::GlueGeometry::tipX(0) < 222 && live::GlueGeometry::tipX(20) > 222);
+    auto picture = editor->createComponentSnapshot(editor->getLocalBounds(), true, 1);
+    auto point = picture.getPixelAt(int(70 * actual->contentScale()), int(430 * actual->contentScale()));
+    CHECK(point.getBlue() > point.getRed());
     std::cout << "SUCCESS processor " << checks
               << " checks; zero host latency, state, bypass, layout, recall\n";
     return 0;
