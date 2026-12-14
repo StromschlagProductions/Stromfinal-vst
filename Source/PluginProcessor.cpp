@@ -129,6 +129,9 @@ stromfinal::Calibration StromfinalProcessor::calibration() const {
 void StromfinalProcessor::getStateInformation(juce::MemoryBlock &b) {
     auto state = parameters.copyState();
     state.setProperty("schema", 2, nullptr);
+    // Read-only diagnostics for native VST3 integration reports; ignored on restore.
+    state.setProperty("diagnosticLearnStatus", int(learnStatus()), nullptr);
+    state.setProperty("diagnosticLearnProgress", learnProgress(), nullptr);
     state.setProperty("uiW", editorWidth(), nullptr);
     auto c = calibration();
     juce::ValueTree data("CALIBRATION");

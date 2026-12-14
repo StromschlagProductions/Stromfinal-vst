@@ -54,11 +54,13 @@ void click(juce::Point<float> screen) {
     juce::Desktop::getInstance().getMainMouseSource().setScreenPosition(screen);
     pump(50);
 #if JUCE_WINDOWS
-    INPUT events[2]{};
-    events[0].type = events[1].type = INPUT_MOUSE;
-    events[0].mi.dwFlags = MOUSEEVENTF_LEFTDOWN;
-    events[1].mi.dwFlags = MOUSEEVENTF_LEFTUP;
-    require(SendInput(2, events, sizeof(INPUT)) == 2, "SendInput failed");
+    INPUT event{};
+    event.type = INPUT_MOUSE;
+    event.mi.dwFlags = MOUSEEVENTF_LEFTDOWN;
+    require(SendInput(1, &event, sizeof(INPUT)) == 1, "SendInput down failed");
+    pump(80);
+    event.mi.dwFlags = MOUSEEVENTF_LEFTUP;
+    require(SendInput(1, &event, sizeof(INPUT)) == 1, "SendInput up failed");
 #else
     auto *x11 = dlopen("libX11.so.6", RTLD_NOW);
     auto *xtst = dlopen("libXtst.so.6", RTLD_NOW);
@@ -72,6 +74,8 @@ void click(juce::Point<float> screen) {
     void *display = open(nullptr);
     require(display, "X11 unavailable");
     button(display, 1, 1, 0);
+    flush(display);
+    pump(80);
     button(display, 1, 0, 0);
     flush(display);
     close(display);
@@ -191,24 +195,69 @@ int auditMain(int argc, char **argv) {
             std::cout << "VST3 " << desc.version << " level " << level << " editor " << bounds.toString()
                       << std::endl;
             double baseHeight = legacy ? 860 : 804, buttonY = legacy ? 818 : 763;
-            click({float(bounds.getX() + bounds.getWidth() * 117.0 / 660),
-                   float(bounds.getY() + bounds.getHeight() * buttonY / baseHeight)});
             if (juce::SystemStats::getEnvironmentVariable("STROMFINAL_HOST_DEBUG_HOLD", {}) == "1")
                 pump(10000);
+            click({float(bounds.getX() + bounds.getWidth() * 117.0 / 660),
+                   float(bounds.getY() + bounds.getHeight() * buttonY / baseHeight)});
+            if (!legacy) {
+                auto started = processorState(*p);
+                for (int wait = 0; wait < 50 && started->getIntAttribute("diagnosticLearnStatus", -1) != 1;
+                     ++wait) {
+                    pump(20);
+                    started = processorState(*p);
+                }
+                if (started->getIntAttribute("diagnosticLearnStatus", -1) == 0) {
+                    std::cout << "Retrying OS LEARN input after desktop startup" << std::endl;
+                    focus(*editor);
+                    click({float(bounds.getX() + bounds.getWidth() * 117.0 / 660),
+                           float(bounds.getY() + bounds.getHeight() * buttonY / baseHeight)});
+                    for (int wait = 0; wait < 50; ++wait) {
+                        started = processorState(*p);
+                        if (started->getIntAttribute("diagnosticLearnStatus", -1) == 1)
+                            break;
+                        pump(20);
+                    }
+                }
+                started->writeTo(folder.getChildFile("learn-start-" + juce::String(int(level)) + ".xml"));
+                require(started->getIntAttribute("diagnosticLearnStatus", -1) == 1,
+                        "Real OS click did not start LEARN");
+            }
             process(*p, input, true);
             pump(250);
             auto actual = processorState(*p);
             require(actual->getChildByName("CALIBRATION"), "Calibration state missing");
+            actual->writeTo(folder.getChildFile("learn-analyzed-" + juce::String(int(level)) + ".xml"));
             if (!legacy && !actual->getChildByName("CALIBRATION")->getBoolAttribute("learned")) {
+                require(actual->getIntAttribute("diagnosticLearnStatus", -1) == 1,
+                        "LEARN stopped before FINISH; see analyzed state");
+                focus(*editor);
                 click({float(bounds.getX() + bounds.getWidth() * 117.0 / 660),
                        float(bounds.getY() + bounds.getHeight() * buttonY / baseHeight)});
-                pump(150);
                 actual = processorState(*p);
+                for (int wait = 0; wait < 50 && actual->getIntAttribute("diagnosticLearnStatus", -1) == 1;
+                     ++wait) {
+                    pump(20);
+                    actual = processorState(*p);
+                }
+                if (actual->getIntAttribute("diagnosticLearnStatus", -1) == 1) {
+                    std::cout << "Retrying OS FINISH input; analyzer still learning" << std::endl;
+                    focus(*editor);
+                    click({float(bounds.getX() + bounds.getWidth() * 117.0 / 660),
+                           float(bounds.getY() + bounds.getHeight() * buttonY / baseHeight)});
+                    for (int wait = 0; wait < 50; ++wait) {
+                        actual = processorState(*p);
+                        if (actual->getIntAttribute("diagnosticLearnStatus", -1) != 1)
+                            break;
+                        pump(20);
+                    }
+                }
             }
             actual->writeTo(
                 folder.getChildFile("actual-processor-state-" + juce::String(int(level)) + ".xml"));
             auto *cal = actual->getChildByName("CALIBRATION");
             require(cal && cal->getBoolAttribute("learned"), "Real LEARN click/analysis did not calibrate");
+            require(legacy || actual->getIntAttribute("diagnosticLearnStatus", -1) == 2,
+                    "Real LEARN did not reach calibrated state");
             actual->writeTo(
                 folder.getChildFile("actual-processor-state-" + juce::String(int(level)) + ".xml"));
             double threshold = cal->getDoubleAttribute("threshold"),
