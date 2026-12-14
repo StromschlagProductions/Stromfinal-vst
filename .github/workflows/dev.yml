@@ -21,11 +21,12 @@ jobs:
           ./build/Vst3Integration_artefacts/Release/Vst3Integration.exe "$PWD/baseline01/Stromfinal.vst3" "$PWD/build/vst3-legacy-0.1"
           if ($LASTEXITCODE -ne 0) { throw 'Legacy VST3 audit failed' }
       - name: Collect actual processor diagnostics
+        if: always()
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force docs/validation/windows | Out-Null
-          Copy-Item build/vst3-* docs/validation/windows -Recurse -Force
-          Copy-Item windows-tests.txt docs/validation/windows/
+          if (Test-Path build/vst3-*) { Copy-Item build/vst3-* docs/validation/windows -Recurse -Force }
+          if (Test-Path windows-tests.txt) { Copy-Item windows-tests.txt docs/validation/windows/ }
       - name: Real editor screenshots
         run: ./build/StromfinalScreenshot_artefacts/Release/StromfinalScreenshot.exe docs
       - name: Native Windows pluginval strictness 8
@@ -70,10 +71,11 @@ jobs:
       - run: cmake --build build --parallel 2
       - run: xvfb-run -a sh -c 'openbox >/tmp/openbox-stromfinal.log 2>&1 & ctest --test-dir build --output-on-failure -V --output-log linux-tests.txt'
       - name: Collect actual processor diagnostics
+        if: always()
         run: |
           mkdir -p docs/validation/linux
-          cp -r build/vst3-* docs/validation/linux/
-          cp linux-tests.txt docs/validation/linux/
+          for folder in build/vst3-*; do [ ! -d "$folder" ] || cp -r "$folder" docs/validation/linux/; done
+          if [ -f linux-tests.txt ]; then cp linux-tests.txt docs/validation/linux/; fi
       - name: Native Linux pluginval strictness 8
         timeout-minutes: 12
         run: |

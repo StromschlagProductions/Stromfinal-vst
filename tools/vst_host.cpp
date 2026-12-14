@@ -1,5 +1,8 @@
 // Offline integration host: loads the REAL VST3 bundle, clicks its real LEARN button,
 // exercises automation and saves actual processor state. Not part of the plugin.
+#if defined(_WIN32) && !defined(NOMINMAX)
+#define NOMINMAX
+#endif
 #include "SignalFixture.h"
 #include <fstream>
 #include <iostream>
@@ -16,6 +19,36 @@ void require(bool result, const char *text) {
 }
 void pump(int ms) {
     juce::MessageManager::getInstance()->runDispatchLoopUntil(ms);
+}
+void focus(juce::AudioProcessorEditor &editor) {
+    editor.toFront(true);
+    editor.grabKeyboardFocus();
+    pump(250);
+#if JUCE_WINDOWS
+    auto window = static_cast<HWND>(editor.getPeer()->getNativeHandle());
+    BringWindowToTop(window);
+    SetForegroundWindow(window);
+    SetFocus(window);
+#else
+    auto *lib = dlopen("libX11.so.6", RTLD_NOW);
+    require(lib, "X11 runtime missing");
+    auto open = reinterpret_cast<void *(*)(const char *)>(dlsym(lib, "XOpenDisplay"));
+    auto raise = reinterpret_cast<int (*)(void *, unsigned long)>(dlsym(lib, "XRaiseWindow"));
+    auto setFocus =
+        reinterpret_cast<int (*)(void *, unsigned long, int, unsigned long)>(dlsym(lib, "XSetInputFocus"));
+    auto sync = reinterpret_cast<int (*)(void *, int)>(dlsym(lib, "XSync"));
+    auto close = reinterpret_cast<int (*)(void *)>(dlsym(lib, "XCloseDisplay"));
+    require(open && raise && setFocus && sync && close, "X11 focus symbols missing");
+    void *display = open(nullptr);
+    require(display, "X11 display missing");
+    auto window = reinterpret_cast<std::uintptr_t>(editor.getPeer()->getNativeHandle());
+    raise(display, window);
+    setFocus(display, window, 2, 0);
+    sync(display, 0);
+    close(display);
+    dlclose(lib);
+#endif
+    pump(250);
 }
 void click(juce::Point<float> screen) {
     juce::Desktop::getInstance().getMainMouseSource().setScreenPosition(screen);
@@ -153,8 +186,7 @@ int auditMain(int argc, char **argv) {
             editor->addToDesktop(0);
             editor->setTopLeftPosition(25, 25);
             editor->setVisible(true);
-            editor->toFront(true);
-            pump(200);
+            focus(*editor);
             auto bounds = editor->getScreenBounds();
             std::cout << "VST3 " << desc.version << " level " << level << " editor " << bounds.toString()
                       << std::endl;
