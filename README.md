@@ -51,6 +51,6 @@ python tools/analyse_measurements.py docs/messungen
 python tools/audio_examples.py docs/messungen work/audio
 ```
 
-Die Offline-Auswertung benötigt NumPy/Matplotlib; Audioexport zusätzlich SoundFile, pyloudnorm und ffmpeg. Das Plugin benötigt diese Werkzeuge nicht. Große Rohmessdateien werden reproduzierbar neu erzeugt; CSV, JSON, Abbildungen und das rechtmäßig weitergebbare Audiofixture sind im Quellpaket enthalten. Lizenztrennung: Software AGPL-3.0, Orchesteraufnahme und abgeleitete Audiobeispiele **(O) EFF Open Audio License v1.0** mit vollständiger Attribution, siehe `Tests/fixtures/AUDIO-LICENSE.md`.
+Die Offline-Auswertung benötigt NumPy/Matplotlib; Audioexport zusätzlich SoundFile, pyloudnorm und ffmpeg. Das Plugin benötigt diese Werkzeuge nicht. Unter Windows liegt das Offline-Messprogramm bei diesem Generator unter `build/Release/Measurements.exe`. Große Rohmessdateien werden reproduzierbar neu erzeugt; CSV, JSON, Abbildungen und das rechtmäßig weitergebbare Audiofixture sind im Quellpaket enthalten. Lizenztrennung: Software AGPL-3.0, Orchesteraufnahme und abgeleitete Audiobeispiele **(O) EFF Open Audio License v1.0** mit vollständiger Attribution, siehe `Tests/fixtures/AUDIO-LICENSE.md`.
 
 Messwerte belegen technische Wirksamkeit, keine subjektive Qualitätsabnahme. Keine exakte SSL-Emulation oder universelle Orchester-Zielkurve behauptet. Details und Grenzen in [TECHNIK](docs/TECHNIK.md) und [STUDIO-ONE-ABNAHME](docs/STUDIO-ONE-ABNAHME.md).

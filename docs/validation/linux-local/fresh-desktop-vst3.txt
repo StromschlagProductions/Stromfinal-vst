@@ -1,0 +1,42 @@
+UpdateCTestConfiguration  from :/workspace/work/build02/DartConfiguration.tcl
+Parse Config file:/workspace/work/build02/DartConfiguration.tcl
+Test project /workspace/work/build02
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 4
+    Start 4: VST3Native
+
+4: Test command: /workspace/work/build02/Vst3Integration_artefacts/Release/Vst3Integration "/workspace/work/build02/Stromfinal_artefacts/Release/VST3/Stromfinal.vst3" "/workspace/work/build02/vst3-integration"
+4: Working Directory: /workspace/work/build02
+4: Test timeout computed to be: 240
+4: VST3 0.2.0 level -35 editor 25 25 660 804
+4: Retrying OS LEARN input after desktop startup
+4: VST3 0.2.0 level -25 editor 25 25 660 804
+4: VST3 0.2.0 level -18 editor 25 25 660 804
+4: VST3 0.2.0 level -12 editor 25 25 660 804
+4: SUCCESS actual VST3 0.2.0; real editor LEARN input, actual state, all macro positions and all non-clipping work levels; host latency 0
+1/2 Test #4: VST3Native .......................   Passed   22.69 sec
+test 5
+    Start 5: VST3Orchestra
+
+5: Test command: /workspace/work/build02/Vst3Integration_artefacts/Release/Vst3Integration "/workspace/work/build02/Stromfinal_artefacts/Release/VST3/Stromfinal.vst3" "/workspace/work/build02/vst3-orchestra" "/workspace/work/Stromfinal-vst/Tests/fixtures/orchestra-reference.f32"
+5: Working Directory: /workspace/work/build02
+5: Test timeout computed to be: 240
+5: VST3 0.2.0 level -35 editor 25 25 660 804
+5: VST3 0.2.0 level -25 editor 25 25 660 804
+5: SKIP real material at -18 dBFS RMS: would clip
+5: SKIP real material at -12 dBFS RMS: would clip
+5: SUCCESS actual VST3 0.2.0; real editor LEARN input, actual state, all macro positions and all non-clipping work levels; host latency 0
+2/2 Test #5: VST3Orchestra ....................   Passed   10.33 sec
+
+The following tests passed:
+	VST3Native
+	VST3Orchestra
+
+100% tests passed out of 2
+
+Total Test time (real) =  33.02 sec

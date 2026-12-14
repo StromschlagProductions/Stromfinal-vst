@@ -16,5 +16,23 @@
   "audio_archive_sha256": "f40edb0d7cea1821d3144e805d1826a752743971372f667da1d68b4a39654b64",
   "audio_flac_files": 12,
   "other_repositories_modified": false,
-  "official_release": false
+  "official_release": false,
+  "binary_source_commit": "16122915ec5dac506fb14f99545803257b07e620",
+  "read_only_state_diagnostics": true,
+  "fresh_1280_1024_native_vst3_test": "passed",
+  "native_validation_workflow_run": 49365362187,
+  "windows_pe_machine": "AMD64 / PE32+",
+  "windows_binary_sha256": "fa9648991eea6690ee4858c2b1335bf58302ce9ebc1063e4d78e1b8eee16eba9",
+  "bundle_files_sha256": {
+    "Stromfinal.vst3/Contents/Resources/moduleinfo.json": "2c99f70889020e5a45527379da164d3498902a5d69fae3182b19356f8d2de2e9",
+    "Stromfinal.vst3/Contents/x86_64-win/Stromfinal.vst3": "fa9648991eea6690ee4858c2b1335bf58302ce9ebc1063e4d78e1b8eee16eba9"
+  },
+  "complete_pinned_juce_files": 4258,
+  "complete_juce_bytes_match_preserved_0_1_dependency": true,
+  "compiled_source_matches_native_build_after_crlf_normalization": true,
+  "macro_spectral_cases": 224,
+  "source_archive_clean_dsp_build_passed": true,
+  "source_archive_tests_passed": 2,
+  "archive_crc_verified": true,
+  "external_msvc_runtime_dll_required": false
 }

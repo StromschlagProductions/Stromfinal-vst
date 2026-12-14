@@ -1,0 +1,675 @@
+﻿2026-12-14T18:51:49.2896287Z Current runner version: '2.338.2'
+2026-12-14T18:51:49.2932036Z ##[group]Runner Image Provisioner
+2026-12-14T18:51:49.2933805Z Hosted Compute Agent
+2026-12-14T18:51:49.2934588Z Version: 20261207.648
+2026-12-14T18:51:49.2935469Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-14T18:51:49.2936547Z Build Date: 2026-12-07T12:11:09Z
+2026-12-14T18:51:49.2937453Z Worker ID: {b92af38a-37c2-499d-9d7b-e073e8100dd6}
+2026-12-14T18:51:49.2938510Z Region: eastus2
+2026-12-14T18:51:49.2939251Z Cloud: Azure
+2026-12-14T18:51:49.2939957Z ##[endgroup]
+2026-12-14T18:51:49.2941935Z ##[group]Operating System
+2026-12-14T18:51:49.2942841Z Microsoft Windows Server 2025
+2026-12-14T18:51:49.2943663Z 10.0.26100
+2026-12-14T18:51:49.2944410Z Datacenter
+2026-12-14T18:51:49.2945113Z ##[endgroup]
+2026-12-14T18:51:49.2945833Z ##[group]Runner Image
+2026-12-14T18:51:49.2946735Z Image: windows-2025-vs2026
+2026-12-14T18:51:49.2947512Z Version: 20261207.335.1
+2026-12-14T18:51:49.2950295Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261207.335/images/windows/Windows2025-VS2026-Readme.md
+2026-12-14T18:51:49.2953238Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261207.335
+2026-12-14T18:51:49.2954660Z ##[endgroup]
+2026-12-14T18:51:49.2956114Z ##[group]GITHUB_TOKEN Permissions
+2026-12-14T18:51:49.2958762Z Contents: read
+2026-12-14T18:51:49.2959551Z Metadata: read
+2026-12-14T18:51:49.2960312Z ##[endgroup]
+2026-12-14T18:51:49.2963096Z Secret source: Actions
+2026-12-14T18:51:49.2964434Z Cache mode: write
+2026-12-14T18:51:49.2965358Z Prepare workflow directory
+2026-12-14T18:51:49.3347811Z Prepare all required actions
+2026-12-14T18:51:49.3416733Z Getting action download info
+2026-12-14T18:51:49.6011732Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-14T18:51:49.7280525Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-14T18:51:50.0282539Z Complete job name: windows
+2026-12-14T18:51:50.2116856Z ##[group]Run actions/checkout@v4
+2026-12-14T18:51:50.2118265Z with:
+2026-12-14T18:51:50.2118803Z   repository: StromschlagProductions/Stromfinal-vst
+2026-12-14T18:51:50.2123621Z   token: ***
+2026-12-14T18:51:50.2124147Z   ssh-strict: true
+2026-12-14T18:51:50.2124601Z   ssh-user: git
+2026-12-14T18:51:50.2125062Z   persist-credentials: true
+2026-12-14T18:51:50.2125560Z   clean: true
+2026-12-14T18:51:50.2125999Z   sparse-checkout-cone-mode: true
+2026-12-14T18:51:50.2126583Z   fetch-depth: 1
+2026-12-14T18:51:50.2127062Z   fetch-tags: false
+2026-12-14T18:51:50.2127513Z   show-progress: true
+2026-12-14T18:51:50.2128025Z   lfs: false
+2026-12-14T18:51:50.2128484Z   submodules: false
+2026-12-14T18:51:50.2128974Z   set-safe-directory: true
+2026-12-14T18:51:50.2129493Z   allow-unsafe-pr-checkout: false
+2026-12-14T18:51:50.2130337Z ##[endgroup]
+2026-12-14T18:51:50.3717738Z Syncing repository: StromschlagProductions/Stromfinal-vst
+2026-12-14T18:51:50.3720013Z ##[group]Getting Git version info
+2026-12-14T18:51:50.3720853Z Working directory is 'D:\a\Stromfinal-vst\Stromfinal-vst'
+2026-12-14T18:51:50.4518894Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-14T18:51:50.8773440Z git version 2.56.1.windows.2
+2026-12-14T18:51:50.8823431Z ##[endgroup]
+2026-12-14T18:51:50.8846660Z Temporarily overriding HOME='D:\a\_temp\27596300-54be-4b67-ae5c-126c5e674601' before making global git config changes
+2026-12-14T18:51:50.8849429Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T18:51:50.8861321Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Stromfinal-vst\Stromfinal-vst
+2026-12-14T18:51:50.9598179Z Deleting the contents of 'D:\a\Stromfinal-vst\Stromfinal-vst'
+2026-12-14T18:51:50.9604201Z ##[group]Initializing the repository
+2026-12-14T18:51:50.9613134Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\Stromfinal-vst\Stromfinal-vst
+2026-12-14T18:51:51.0529134Z Initialized empty Git repository in D:/a/Stromfinal-vst/Stromfinal-vst/.git/
+2026-12-14T18:51:51.0578580Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/StromschlagProductions/Stromfinal-vst
+2026-12-14T18:51:51.1269069Z ##[endgroup]
+2026-12-14T18:51:51.1270921Z ##[group]Disabling automatic garbage collection
+2026-12-14T18:51:51.1278580Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-14T18:51:51.1650194Z ##[endgroup]
+2026-12-14T18:51:51.1652046Z ##[group]Setting up auth
+2026-12-14T18:51:51.1662444Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T18:51:51.2033022Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-14T18:51:52.7176364Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T18:51:52.7547083Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-14T18:51:53.4197693Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T18:51:53.4577981Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-14T18:51:53.9874731Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-14T18:51:54.0264300Z ##[endgroup]
+2026-12-14T18:51:54.0265792Z ##[group]Fetching the repository
+2026-12-14T18:51:54.0282605Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +16122915ec5dac506fb14f99545803257b07e620:refs/remotes/origin/dev/0.2
+2026-12-14T18:51:56.8289032Z From https://github.com/StromschlagProductions/Stromfinal-vst
+2026-12-14T18:51:56.8290052Z  * [new ref]         16122915ec5dac506fb14f99545803257b07e620 -> origin/dev/0.2
+2026-12-14T18:51:56.8330915Z ##[endgroup]
+2026-12-14T18:51:56.8332117Z ##[group]Determining the checkout info
+2026-12-14T18:51:56.8333021Z ##[endgroup]
+2026-12-14T18:51:56.8343417Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-14T18:51:56.8918881Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-14T18:51:56.9284632Z ##[group]Checking out the ref
+2026-12-14T18:51:56.9294150Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B dev/0.2 refs/remotes/origin/dev/0.2
+2026-12-14T18:51:57.6918811Z Switched to a new branch 'dev/0.2'
+2026-12-14T18:51:57.7028213Z branch 'dev/0.2' set up to track 'origin/dev/0.2'.
+2026-12-14T18:51:57.7188939Z ##[endgroup]
+2026-12-14T18:51:57.8291666Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-14T18:51:57.8660696Z 16122915ec5dac506fb14f99545803257b07e620
+2026-12-14T18:51:57.9112383Z ##[group]Run cmake -S . -B build -A x64
+2026-12-14T18:51:57.9112969Z [36;1mcmake -S . -B build -A x64[0m
+2026-12-14T18:51:58.0226489Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-14T18:51:58.0226987Z ##[endgroup]
+2026-12-14T18:52:09.6254082Z -- Building for: Visual Studio 18 2026
+2026-12-14T18:52:09.6254996Z -- The C compiler identification is MSVC 19.52.37029.0
+2026-12-14T18:52:11.2402474Z -- The CXX compiler identification is MSVC 19.52.37029.0
+2026-12-14T18:52:11.3588018Z -- Detecting C compiler ABI info
+2026-12-14T18:52:12.4261349Z -- Detecting C compiler ABI info - done
+2026-12-14T18:52:12.4575868Z -- Check for working C compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe - skipped
+2026-12-14T18:52:12.4594458Z -- Detecting C compile features
+2026-12-14T18:52:12.4606391Z -- Detecting C compile features - done
+2026-12-14T18:52:12.5146365Z -- Detecting CXX compiler ABI info
+2026-12-14T18:52:13.1851078Z -- Detecting CXX compiler ABI info - done
+2026-12-14T18:52:13.2037890Z -- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe - skipped
+2026-12-14T18:52:13.2043553Z -- Detecting CXX compile features
+2026-12-14T18:52:13.2057353Z -- Detecting CXX compile features - done
+2026-12-14T18:52:13.3660196Z CMake Warning (author) at C:/Program Files/CMake/share/cmake-4.5/Modules/FetchContent.cmake:1386 (message):
+2026-12-14T18:52:13.3661406Z   The DOWNLOAD_EXTRACT_TIMESTAMP option was not given and policy CMP0135 is
+2026-12-14T18:52:13.3662363Z   not set.  The policy's OLD behavior will be used.  When using a URL
+2026-12-14T18:52:13.3663158Z   download, the timestamps of extracted files should preferably be that of
+2026-12-14T18:52:13.3664647Z   the time of extraction, otherwise code that depends on the extracted
+2026-12-14T18:52:13.3665269Z   contents might not be rebuilt if the URL changes.  The OLD behavior
+2026-12-14T18:52:13.3665787Z   preserves the timestamps from the archive instead, but this is usually not
+2026-12-14T18:52:13.3666325Z   what you want.  Update your project to the NEW behavior or specify the
+2026-12-14T18:52:13.3666835Z   DOWNLOAD_EXTRACT_TIMESTAMP option with a value of true to avoid this
+2026-12-14T18:52:13.3667693Z   robustness issue.
+2026-12-14T18:52:13.3668062Z Call Stack (most recent call first):
+2026-12-14T18:52:13.3668467Z   CMakeLists.txt:36 (FetchContent_Declare)
+2026-12-14T18:52:13.3669075Z This warning is for project developers.  Use -Wno-author to suppress it.
+2026-12-14T18:52:13.3669371Z 
+2026-12-14T18:52:17.5943741Z -- Configuring juceaide
+2026-12-14T18:52:21.3252867Z -- Building juceaide
+2026-12-14T18:54:02.3666569Z -- Exporting juceaide
+2026-12-14T18:54:02.3674563Z -- Testing juceaide
+2026-12-14T18:54:02.4105848Z -- Finished setting up juceaide
+2026-12-14T18:54:02.4491176Z -- Configuring done (123.5s)
+2026-12-14T18:54:02.6698938Z -- Generating done (0.2s)
+2026-12-14T18:54:02.6707967Z -- Build files have been written to: D:/a/Stromfinal-vst/Stromfinal-vst/build
+2026-12-14T18:54:02.8015874Z ##[group]Run cmake --build build --config Release --parallel 2
+2026-12-14T18:54:02.8016987Z [36;1mcmake --build build --config Release --parallel 2[0m
+2026-12-14T18:54:02.8089985Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-14T18:54:02.8090501Z ##[endgroup]
+2026-12-14T18:54:03.2182443Z MSBuild version 18.12.3-1.26559.12+8df097b6f for .NET Framework
+2026-12-14T18:54:03.2623140Z 
+2026-12-14T18:54:03.4697086Z   Checking File Globs
+2026-12-14T18:54:03.6672257Z   1>Checking Build System
+2026-12-14T18:54:03.8224015Z   Generating StromfinalScreenshot_artefacts/JuceLibraryCode/StromfinalScreenshot_resources.rc
+2026-12-14T18:54:03.8531916Z   Building Custom Rule D:/a/Stromfinal-vst/Stromfinal-vst/CMakeLists.txt
+2026-12-14T18:54:03.9368733Z   Generating ProcessorTests_artefacts/JuceLibraryCode/ProcessorTests_resources.rc
+2026-12-14T18:54:03.9473381Z   Building Custom Rule D:/a/Stromfinal-vst/Stromfinal-vst/CMakeLists.txt
+2026-12-14T18:54:04.1832058Z   StromfinalScreenshot_rc_lib.vcxproj -> D:\a\Stromfinal-vst\Stromfinal-vst\build\StromfinalScreenshot_rc_lib.dir\Release\StromfinalScreenshot_rc_lib.lib
+2026-12-14T18:54:04.1841932Z   ProcessorTests_rc_lib.vcxproj -> D:\a\Stromfinal-vst\Stromfinal-vst\build\ProcessorTests_rc_lib.dir\Release\ProcessorTests_rc_lib.lib
+2026-12-14T18:54:04.2995662Z   Generating Stromfinal_artefacts/JuceLibraryCode/Stromfinal_resources.rc
+2026-12-14T18:54:04.3073721Z   Generating Vst3Integration_artefacts/JuceLibraryCode/Vst3Integration_resources.rc
+2026-12-14T18:54:04.3293592Z   Building Custom Rule D:/a/Stromfinal-vst/Stromfinal-vst/CMakeLists.txt
+2026-12-14T18:54:04.3364278Z   Building Custom Rule D:/a/Stromfinal-vst/Stromfinal-vst/CMakeLists.txt
+2026-12-14T18:54:04.4940807Z   Stromfinal_rc_lib.vcxproj -> D:\a\Stromfinal-vst\Stromfinal-vst\build\Stromfinal_rc_lib.dir\Release\Stromfinal_rc_lib.lib
+2026-12-14T18:54:04.5362339Z   Vst3Integration_rc_lib.vcxproj -> D:\a\Stromfinal-vst\Stromfinal-vst\build\Vst3Integration_rc_lib.dir\Release\Vst3Integration_rc_lib.lib
+2026-12-14T18:54:04.6248900Z   Generating juce_binarydata_StromfinalAssets/JuceLibraryCode/BinaryData1.cpp, juce_binarydata_StromfinalAssets/JuceLibraryCode/BinaryData2.cpp, juce_binarydata_StromfinalAssets/JuceLibraryCode/BinaryData.h
+2026-12-14T18:54:04.6258572Z   Building Custom Rule D:/a/Stromfinal-vst/Stromfinal-vst/CMakeLists.txt
+2026-12-14T18:54:04.6598566Z   Building Custom Rule D:/a/Stromfinal-vst/Stromfinal-vst/CMakeLists.txt
+2026-12-14T18:54:04.7575582Z   juce_VST3ManifestHelper.cpp
+2026-12-14T18:54:04.7895605Z   BinaryData1.cpp
+2026-12-14T18:54:04.8346349Z   BinaryData2.cpp
+2026-12-14T18:54:04.8923356Z   Generating Code...
+2026-12-14T18:54:05.0126458Z   StromfinalAssets.vcxproj -> D:\a\Stromfinal-vst\Stromfinal-vst\build\Release\StromfinalAssets.lib
+2026-12-14T18:54:05.0724043Z   Building Custom Rule D:/a/Stromfinal-vst/Stromfinal-vst/CMakeLists.txt
+2026-12-14T18:54:05.1946743Z   PluginProcessor.cpp
+2026-12-14T18:54:05.2014010Z   PluginEditor.cpp
+2026-12-14T18:54:05.2017147Z   ProductTypography.cpp
+2026-12-14T18:54:05.2407565Z   juce_audio_processors.cpp
+2026-12-14T18:54:05.7516183Z D:\a\Stromfinal-vst\Stromfinal-vst\Source\DspBasics.h(25,5): warning C4324: 'stromfinal::Queue<stromfinal::Feature,1024>': structure was padded due to alignment specifier [D:\a\Stromfinal-vst\Stromfinal-vst\build\Stromfinal.vcxproj]
+2026-12-14T18:54:05.7630667Z   (compiling source file '../Source/PluginProcessor.cpp')
+2026-12-14T18:54:05.7850500Z       D:\a\Stromfinal-vst\Stromfinal-vst\Source\DspBasics.h(25,5):
+2026-12-14T18:54:05.7948583Z       the template instantiation context (the oldest one first) is
+2026-12-14T18:54:05.8186026Z           D:\a\Stromfinal-vst\Stromfinal-vst\Source\Dsp.h(242,26):
+2026-12-14T18:54:05.8269811Z           see reference to class template instantiation 'stromfinal::Queue<stromfinal::Feature,1024>' being compiled
+2026-12-14T18:54:05.8506807Z   
+2026-12-14T18:54:05.8609923Z D:\a\Stromfinal-vst\Stromfinal-vst\Source\DspBasics.h(25,5): warning C4324: 'stromfinal::Queue<stromfinal::Meter,64>': structure was padded due to alignment specifier [D:\a\Stromfinal-vst\Stromfinal-vst\build\Stromfinal.vcxproj]
+2026-12-14T18:54:05.8842786Z   (compiling source file '../Source/PluginProcessor.cpp')
+2026-12-14T18:54:05.8931913Z       D:\a\Stromfinal-vst\Stromfinal-vst\Source\DspBasics.h(25,5):
+2026-12-14T18:54:05.9176711Z       the template instantiation context (the oldest one first) is
+2026-12-14T18:54:05.9273640Z           D:\a\Stromfinal-vst\Stromfinal-vst\Source\Dsp.h(243,22):
+2026-12-14T18:54:05.9513304Z           see reference to class template instantiation 'stromfinal::Queue<stromfinal::Meter,64>' being compiled
+2026-12-14T18:54:05.9608147Z   
+2026-12-14T18:54:05.9876540Z D:\a\Stromfinal-vst\Stromfinal-vst\Source\DspBasics.h(25,5): warning C4324: 'stromfinal::Queue<stromfinal::Target,16>': structure was padded due to alignment specifier [D:\a\Stromfinal-vst\Stromfinal-vst\build\Stromfinal.vcxproj]
+2026-12-14T18:54:05.9984240Z   (compiling source file '../Source/PluginProcessor.cpp')
+2026-12-14T18:54:06.0198643Z       D:\a\Stromfinal-vst\Stromfinal-vst\Source\DspBasics.h(25,5):
+2026-12-14T18:54:06.0365465Z       the template instantiation context (the oldest one first) is
+2026-12-14T18:54:06.0553085Z           D:\a\Stromfinal-vst\Stromfinal-vst\Source\Dsp.h(244,23):
+2026-12-14T18:54:06.0692590Z           see reference to class template instantiation 'stromfinal::Queue<stromfinal::Target,16>' being compiled
+2026-12-14T18:54:06.0872925Z   
+2026-12-14T18:54:09.1173706Z D:\a\Stromfinal-vst\Stromfinal-vst\Source\DspBasics.h(25,5): warning C4324: 'stromfinal::Queue<stromfinal::Feature,1024>': structure was padded due to alignment specifier [D:\a\Stromfinal-vst\Stromfinal-vst\build\Stromfinal.vcxproj]
+2026-12-14T18:54:09.1604169Z   (compiling source file '../Source/PluginEditor.cpp')
+2026-12-14T18:54:09.1944022Z       D:\a\Stromfinal-vst\Stromfinal-vst\Source\DspBasics.h(25,5):
+2026-12-14T18:54:09.2491772Z       the template instantiation context (the oldest one first) is
+2026-12-14T18:54:09.2911018Z           D:\a\Stromfinal-vst\Stromfinal-vst\Source\Dsp.h(242,26):
+2026-12-14T18:54:09.3440448Z           see reference to class template instantiation 'stromfinal::Queue<stromfinal::Feature,1024>' being compiled
+2026-12-14T18:54:09.3912842Z   
+2026-12-14T18:54:09.4396482Z D:\a\Stromfinal-vst\Stromfinal-vst\Source\DspBasics.h(25,5): warning C4324: 'stromfinal::Queue<stromfinal::Meter,64>': structure was padded due to alignment specifier [D:\a\Stromfinal-vst\Stromfinal-vst\build\Stromfinal.vcxproj]
+2026-12-14T18:54:09.4962502Z   (compiling source file '../Source/PluginEditor.cpp')
+2026-12-14T18:54:09.5345704Z       D:\a\Stromfinal-vst\Stromfinal-vst\Source\DspBasics.h(25,5):
+2026-12-14T18:54:09.5702843Z       the template instantiation context (the oldest one first) is
+2026-12-14T18:54:09.6101529Z           D:\a\Stromfinal-vst\Stromfinal-vst\Source\Dsp.h(243,22):
+2026-12-14T18:54:09.6597861Z           see reference to class template instantiation 'stromfinal::Queue<stromfinal::Meter,64>' being compiled
+2026-12-14T18:54:09.6954741Z   
+2026-12-14T18:54:09.7313296Z D:\a\Stromfinal-vst\Stromfinal-vst\Source\DspBasics.h(25,5): warning C4324: 'stromfinal::Queue<stromfinal::Target,16>': structure was padded due to alignment specifier [D:\a\Stromfinal-vst\Stromfinal-vst\build\Stromfinal.vcxproj]
+2026-12-14T18:54:09.7714184Z   (compiling source file '../Source/PluginEditor.cpp')
+2026-12-14T18:54:09.8253091Z       D:\a\Stromfinal-vst\Stromfinal-vst\Source\DspBasics.h(25,5):
+2026-12-14T18:54:09.8593995Z       the template instantiation context (the oldest one first) is
+2026-12-14T18:54:09.8995445Z           D:\a\Stromfinal-vst\Stromfinal-vst\Source\Dsp.h(244,23):
+2026-12-14T18:54:09.9538712Z           see reference to class template instantiation 'stromfinal::Queue<stromfinal::Target,16>' being compiled
+2026-12-14T18:54:09.9964460Z   
+2026-12-14T18:54:10.7025134Z   juce_audio_processors_ara.cpp
+2026-12-14T18:54:10.7789130Z   juce_audio_processors_lv2_libs.cpp
+2026-12-14T18:54:10.8610135Z   juce_gui_extra.cpp
+2026-12-14T18:54:11.4169682Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,16): warning C4244: 'initializing': conversion from '_Ty' to '_Ty1', possible loss of data [D:\a\Stromfinal-vst\Stromfinal-vst\build\Stromfinal.vcxproj]
+2026-12-14T18:54:11.4739077Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,16): warning C4244:         with [D:\a\Stromfinal-vst\Stromfinal-vst\build\Stromfinal.vcxproj]
+2026-12-14T18:54:11.5130464Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,16): warning C4244:         [ [D:\a\Stromfinal-vst\Stromfinal-vst\build\Stromfinal.vcxproj]
+2026-12-14T18:54:11.5484956Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,16): warning C4244:             _Ty=int [D:\a\Stromfinal-vst\Stromfinal-vst\build\Stromfinal.vcxproj]
+2026-12-14T18:54:11.6042756Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,16): warning C4244:         ] [D:\a\Stromfinal-vst\Stromfinal-vst\build\Stromfinal.vcxproj]
+2026-12-14T18:54:11.6485882Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,16): warning C4244:         and [D:\a\Stromfinal-vst\Stromfinal-vst\build\Stromfinal.vcxproj]
+2026-12-14T18:54:11.7028075Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,16): warning C4244:         [ [D:\a\Stromfinal-vst\Stromfinal-vst\build\Stromfinal.vcxproj]
+2026-12-14T18:54:11.7437159Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,16): warning C4244:             _Ty1=float [D:\a\Stromfinal-vst\Stromfinal-vst\build\Stromfinal.vcxproj]
+2026-12-14T18:54:11.7796751Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,16): warning C4244:         ] [D:\a\Stromfinal-vst\Stromfinal-vst\build\Stromfinal.vcxproj]
+2026-12-14T18:54:11.8188994Z   (compiling source file '../Source/PluginEditor.cpp')
+2026-12-14T18:54:11.8666163Z       C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,16):
+2026-12-14T18:54:11.9048462Z       the template instantiation context (the oldest one first) is
+2026-12-14T18:54:11.9423330Z           D:\a\Stromfinal-vst\Stromfinal-vst\Source\LiveSeries.h(63,47):
+2026-12-14T18:54:11.9745972Z           see reference to function template instantiation or specialization 'std::pair<float,float>::pair<int,int,0>(_Other1 &&,_Other2 &&) noexcept' being compiled
+2026-12-14T18:54:11.9983150Z           with
+2026-12-14T18:54:12.0284822Z           [
+2026-12-14T18:54:12.0475999Z               _Other1=int,
+2026-12-14T18:54:12.0798154Z               _Other2=int
+2026-12-14T18:54:12.1118233Z           ]
+2026-12-14T18:54:12.1421832Z               D:\a\Stromfinal-vst\Stromfinal-vst\Source\LiveSeries.h(63,24):
+2026-12-14T18:54:12.1597198Z               see the first reference to 'std::pair<float,float>::pair' in 'live::waveformIcon'
+2026-12-14T18:54:12.1866498Z   
+2026-12-14T18:54:12.2149968Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244: 'initializing': conversion from '_Ty' to '_Ty2', possible loss of data [D:\a\Stromfinal-vst\Stromfinal-vst\build\Stromfinal.vcxproj]
+2026-12-14T18:54:12.2267944Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244:         with [D:\a\Stromfinal-vst\Stromfinal-vst\build\Stromfinal.vcxproj]
+2026-12-14T18:54:12.2490157Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244:         [ [D:\a\Stromfinal-vst\Stromfinal-vst\build\Stromfinal.vcxproj]
+2026-12-14T18:54:12.2607341Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244:             _Ty=int [D:\a\Stromfinal-vst\Stromfinal-vst\build\Stromfinal.vcxproj]
+2026-12-14T18:54:12.2827562Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244:         ] [D:\a\Stromfinal-vst\Stromfinal-vst\build\Stromfinal.vcxproj]
+2026-12-14T18:54:12.3148620Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244:         and [D:\a\Stromfinal-vst\Stromfinal-vst\build\Stromfinal.vcxproj]
+2026-12-14T18:54:12.3250486Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244:         [ [D:\a\Stromfinal-vst\Stromfinal-vst\build\Stromfinal.vcxproj]
+2026-12-14T18:54:12.3484990Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244:             _Ty2=float [D:\a\Stromfinal-vst\Stromfinal-vst\build\Stromfinal.vcxproj]
+2026-12-14T18:54:12.3800372Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244:         ] [D:\a\Stromfinal-vst\Stromfinal-vst\build\Stromfinal.vcxproj]
+2026-12-14T18:54:12.3875451Z   (compiling source file '../Source/PluginEditor.cpp')
+2026-12-14T18:54:12.4125504Z   
+2026-12-14T18:54:12.4212414Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,16): warning C4244: 'initializing': conversion from '_Ty' to '_Ty1', possible loss of data [D:\a\Stromfinal-vst\Stromfinal-vst\build\Stromfinal.vcxproj]
+2026-12-14T18:54:12.4483482Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,16): warning C4244:         with [D:\a\Stromfinal-vst\Stromfinal-vst\build\Stromfinal.vcxproj]
+2026-12-14T18:54:12.4725561Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,16): warning C4244:         [ [D:\a\Stromfinal-vst\Stromfinal-vst\build\Stromfinal.vcxproj]
+2026-12-14T18:54:12.4804213Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,16): warning C4244:             _Ty=int [D:\a\Stromfinal-vst\Stromfinal-vst\build\Stromfinal.vcxproj]
+2026-12-14T18:54:12.4865279Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,16): warning C4244:         ] [D:\a\Stromfinal-vst\Stromfinal-vst\build\Stromfinal.vcxproj]
+2026-12-14T18:54:12.5047355Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,16): warning C4244:         and [D:\a\Stromfinal-vst\Stromfinal-vst\build\Stromfinal.vcxproj]
+2026-12-14T18:54:12.5168135Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,16): warning C4244:         [ [D:\a\Stromfinal-vst\Stromfinal-vst\build\Stromfinal.vcxproj]
+2026-12-14T18:54:12.5200242Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,16): warning C4244:             _Ty1=float [D:\a\Stromfinal-vst\Stromfinal-vst\build\Stromfinal.vcxproj]
+2026-12-14T18:54:12.5371726Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,16): warning C4244:         ] [D:\a\Stromfinal-vst\Stromfinal-vst\build\Stromfinal.vcxproj]
+2026-12-14T18:54:12.5487269Z   (compiling source file '../Source/PluginProcessor.cpp')
+2026-12-14T18:54:12.5527341Z       C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,16):
+2026-12-14T18:54:12.5846790Z       the template instantiation context (the oldest one first) is
+2026-12-14T18:54:12.5964967Z           D:\a\Stromfinal-vst\Stromfinal-vst\Source\LiveSeries.h(63,47):
+2026-12-14T18:54:12.5966941Z           see reference to function template instantiation or specialization 'std::pair<float,float>::pair<int,int,0>(_Other1 &&,_Other2 &&) noexcept' being compiled
+2026-12-14T18:54:12.6552645Z           with
+2026-12-14T18:54:12.6607276Z           [
+2026-12-14T18:54:12.6635344Z               _Other1=int,
+2026-12-14T18:54:12.6896765Z               _Other2=int
+2026-12-14T18:54:12.6954471Z           ]
+2026-12-14T18:54:12.7272662Z               D:\a\Stromfinal-vst\Stromfinal-vst\Source\LiveSeries.h(63,24):
+2026-12-14T18:54:12.7388587Z               see the first reference to 'std::pair<float,float>::pair' in 'live::waveformIcon'
+2026-12-14T18:54:12.7623084Z   
+2026-12-14T18:54:12.7728168Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244: 'initializing': conversion from '_Ty' to '_Ty2', possible loss of data [D:\a\Stromfinal-vst\Stromfinal-vst\build\Stromfinal.vcxproj]
+2026-12-14T18:54:12.7946268Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244:         with [D:\a\Stromfinal-vst\Stromfinal-vst\build\Stromfinal.vcxproj]
+2026-12-14T18:54:12.8023414Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244:         [ [D:\a\Stromfinal-vst\Stromfinal-vst\build\Stromfinal.vcxproj]
+2026-12-14T18:54:12.8283738Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244:             _Ty=int [D:\a\Stromfinal-vst\Stromfinal-vst\build\Stromfinal.vcxproj]
+2026-12-14T18:54:12.8350438Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244:         ] [D:\a\Stromfinal-vst\Stromfinal-vst\build\Stromfinal.vcxproj]
+2026-12-14T18:54:12.8441998Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244:         and [D:\a\Stromfinal-vst\Stromfinal-vst\build\Stromfinal.vcxproj]
+2026-12-14T18:54:12.8650062Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244:         [ [D:\a\Stromfinal-vst\Stromfinal-vst\build\Stromfinal.vcxproj]
+2026-12-14T18:54:12.8715316Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244:             _Ty2=float [D:\a\Stromfinal-vst\Stromfinal-vst\build\Stromfinal.vcxproj]
+2026-12-14T18:54:12.8741399Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244:         ] [D:\a\Stromfinal-vst\Stromfinal-vst\build\Stromfinal.vcxproj]
+2026-12-14T18:54:12.8817727Z   (compiling source file '../Source/PluginProcessor.cpp')
+2026-12-14T18:54:12.9002019Z   
+2026-12-14T18:54:12.9062220Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\memory(3670,56): warning C4244: 'argument': conversion from '_Ty' to 'float', possible loss of data [D:\a\Stromfinal-vst\Stromfinal-vst\build\Stromfinal.vcxproj]
+2026-12-14T18:54:12.9162225Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\memory(3670,56): warning C4244:         with [D:\a\Stromfinal-vst\Stromfinal-vst\build\Stromfinal.vcxproj]
+2026-12-14T18:54:12.9382731Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\memory(3670,56): warning C4244:         [ [D:\a\Stromfinal-vst\Stromfinal-vst\build\Stromfinal.vcxproj]
+2026-12-14T18:54:12.9502064Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\memory(3670,56): warning C4244:             _Ty=int [D:\a\Stromfinal-vst\Stromfinal-vst\build\Stromfinal.vcxproj]
+2026-12-14T18:54:12.9647729Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\memory(3670,56): warning C4244:         ] [D:\a\Stromfinal-vst\Stromfinal-vst\build\Stromfinal.vcxproj]
+2026-12-14T18:54:12.9759829Z   (compiling source file '../Source/PluginProcessor.cpp')
+2026-12-14T18:54:12.9874779Z       C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\memory(3670,56):
+2026-12-14T18:54:12.9987514Z       the template instantiation context (the oldest one first) is
+2026-12-14T18:54:13.0165590Z           D:\a\Stromfinal-vst\Stromfinal-vst\Source\PluginProcessor.cpp(17,16):
+2026-12-14T18:54:13.0208047Z           see reference to function template instantiation or specialization 'std::unique_ptr<juce::AudioParameterFloat,std::default_delete<juce::AudioParameterFloat>> std::make_unique<juce::AudioParameterFloat,juce::ParameterID,const char(&)[8],juce::NormalisableRange<float>,int,Object&,0>(juce::ParameterID &&,const char (&)[8],juce::NormalisableRange<float> &&,int &&,Object &)' being compiled
+2026-12-14T18:54:13.0233174Z           with
+2026-12-14T18:54:13.0371823Z           [
+2026-12-14T18:54:13.0647236Z               Object=juce::AudioParameterFloatAttributes
+2026-12-14T18:54:13.0699355Z           ]
+2026-12-14T18:54:13.0995662Z   
+2026-12-14T18:54:13.2063871Z   Stromfinal_vst3_helper.vcxproj -> D:\a\Stromfinal-vst\Stromfinal-vst\build\Release\Stromfinal_vst3_helper.exe
+2026-12-14T18:54:14.4157511Z   juce_gui_basics.cpp
+2026-12-14T18:54:16.6210432Z   juce_graphics.cpp
+2026-12-14T18:54:26.9968596Z   juce_graphics_Harfbuzz.cpp
+2026-12-14T18:54:28.7868744Z   juce_events.cpp
+2026-12-14T18:54:34.5998018Z   juce_core.cpp
+2026-12-14T18:55:13.6972675Z   juce_core_CompilationTime.cpp
+2026-12-14T18:55:13.8647533Z   juce_data_structures.cpp
+2026-12-14T18:55:25.2419586Z   juce_audio_basics.cpp
+2026-12-14T18:55:58.9397272Z   juce_graphics_Sheenbidi.c
+2026-12-14T18:56:00.0310917Z   Stromfinal.vcxproj -> D:\a\Stromfinal-vst\Stromfinal-vst\build\Stromfinal_artefacts\Release\Stromfinal_SharedCode.lib
+2026-12-14T18:56:00.0843929Z   Building Custom Rule D:/a/Stromfinal-vst/Stromfinal-vst/CMakeLists.txt
+2026-12-14T18:56:00.1880067Z   juce_audio_plugin_client_AAX.cpp
+2026-12-14T18:56:00.1993651Z   juce_audio_plugin_client_AAX_utils.cpp
+2026-12-14T18:56:00.2563532Z   juce_audio_plugin_client_ARA.cpp
+2026-12-14T18:56:00.2580263Z   juce_audio_plugin_client_LV2.cpp
+2026-12-14T18:56:00.2593473Z   juce_audio_plugin_client_Standalone.cpp
+2026-12-14T18:56:00.2594120Z   juce_audio_plugin_client_Unity.cpp
+2026-12-14T18:56:00.2594838Z   juce_audio_plugin_client_VST2.cpp
+2026-12-14T18:56:00.2595367Z   juce_audio_plugin_client_VST3.cpp
+2026-12-14T18:56:12.7769237Z      Creating library D:/a/Stromfinal-vst/Stromfinal-vst/build/Stromfinal_artefacts/Release/VST3/Stromfinal.lib and object D:/a/Stromfinal-vst/Stromfinal-vst/build/Stromfinal_artefacts/Release/VST3/Stromfinal.exp
+2026-12-14T18:56:13.1322190Z   Stromfinal_VST3.vcxproj -> D:\a\Stromfinal-vst\Stromfinal-vst\build\Stromfinal_artefacts\Release\VST3\Stromfinal.vst3\Contents\x86_64-win\Stromfinal.vst3
+2026-12-14T18:56:13.1796260Z   removing moduleinfo.json
+2026-12-14T18:56:13.2214071Z   creating D:/a/Stromfinal-vst/Stromfinal-vst/build/Stromfinal_artefacts/Release/VST3/Stromfinal.vst3
+2026-12-14T18:56:13.3399460Z   Building Custom Rule D:/a/Stromfinal-vst/Stromfinal-vst/CMakeLists.txt
+2026-12-14T18:56:13.3547493Z   Building Custom Rule D:/a/Stromfinal-vst/Stromfinal-vst/CMakeLists.txt
+2026-12-14T18:56:13.4308116Z   EffectTests.cpp
+2026-12-14T18:56:13.4468279Z   DSPTests.cpp
+2026-12-14T18:56:13.4577796Z   Building Custom Rule D:/a/Stromfinal-vst/Stromfinal-vst/CMakeLists.txt
+2026-12-14T18:56:13.5427819Z   measure.cpp
+2026-12-14T18:56:18.1209156Z   EffectTests.vcxproj -> D:\a\Stromfinal-vst\Stromfinal-vst\build\Release\EffectTests.exe
+2026-12-14T18:56:18.3559871Z   Building Custom Rule D:/a/Stromfinal-vst/Stromfinal-vst/CMakeLists.txt
+2026-12-14T18:56:18.4261941Z   Building Custom Rule D:/a/Stromfinal-vst/Stromfinal-vst/CMakeLists.txt
+2026-12-14T18:56:18.5130215Z   screenshot.cpp
+2026-12-14T18:56:18.6729260Z   DSPTests.vcxproj -> D:\a\Stromfinal-vst\Stromfinal-vst\build\Release\DSPTests.exe
+2026-12-14T18:56:18.7428225Z   ProcessorTests.cpp
+2026-12-14T18:56:19.8241333Z   Measurements.vcxproj -> D:\a\Stromfinal-vst\Stromfinal-vst\build\Release\Measurements.exe
+2026-12-14T18:56:19.9365815Z   Building Custom Rule D:/a/Stromfinal-vst/Stromfinal-vst/CMakeLists.txt
+2026-12-14T18:56:20.0996760Z   vst_host.cpp
+2026-12-14T18:56:20.1428939Z   juce_audio_processors.cpp
+2026-12-14T18:56:20.2147560Z   juce_audio_processors_ara.cpp
+2026-12-14T18:56:20.2641244Z   juce_audio_processors_lv2_libs.cpp
+2026-12-14T18:56:20.2967374Z   juce_gui_extra.cpp
+2026-12-14T18:56:20.3467252Z   juce_gui_basics.cpp
+2026-12-14T18:56:21.4899997Z D:\a\Stromfinal-vst\Stromfinal-vst\Source\DspBasics.h(25,5): warning C4324: 'stromfinal::Queue<stromfinal::Feature,1024>': structure was padded due to alignment specifier [D:\a\Stromfinal-vst\Stromfinal-vst\build\StromfinalScreenshot.vcxproj]
+2026-12-14T18:56:21.5191314Z   (compiling source file '../tools/screenshot.cpp')
+2026-12-14T18:56:21.5452951Z       D:\a\Stromfinal-vst\Stromfinal-vst\Source\DspBasics.h(25,5):
+2026-12-14T18:56:21.5634543Z       the template instantiation context (the oldest one first) is
+2026-12-14T18:56:21.5875273Z           D:\a\Stromfinal-vst\Stromfinal-vst\Source\Dsp.h(242,26):
+2026-12-14T18:56:21.6148866Z           see reference to class template instantiation 'stromfinal::Queue<stromfinal::Feature,1024>' being compiled
+2026-12-14T18:56:21.6426290Z   
+2026-12-14T18:56:21.6750272Z D:\a\Stromfinal-vst\Stromfinal-vst\Source\DspBasics.h(25,5): warning C4324: 'stromfinal::Queue<stromfinal::Meter,64>': structure was padded due to alignment specifier [D:\a\Stromfinal-vst\Stromfinal-vst\build\StromfinalScreenshot.vcxproj]
+2026-12-14T18:56:21.7080044Z   (compiling source file '../tools/screenshot.cpp')
+2026-12-14T18:56:21.7281394Z       D:\a\Stromfinal-vst\Stromfinal-vst\Source\DspBasics.h(25,5):
+2026-12-14T18:56:21.7597864Z       the template instantiation context (the oldest one first) is
+2026-12-14T18:56:21.7907528Z           D:\a\Stromfinal-vst\Stromfinal-vst\Source\Dsp.h(243,22):
+2026-12-14T18:56:21.8052248Z           see reference to class template instantiation 'stromfinal::Queue<stromfinal::Meter,64>' being compiled
+2026-12-14T18:56:21.8269273Z   
+2026-12-14T18:56:21.8566622Z D:\a\Stromfinal-vst\Stromfinal-vst\Source\DspBasics.h(25,5): warning C4324: 'stromfinal::Queue<stromfinal::Target,16>': structure was padded due to alignment specifier [D:\a\Stromfinal-vst\Stromfinal-vst\build\StromfinalScreenshot.vcxproj]
+2026-12-14T18:56:21.8880197Z   (compiling source file '../tools/screenshot.cpp')
+2026-12-14T18:56:21.9035404Z       D:\a\Stromfinal-vst\Stromfinal-vst\Source\DspBasics.h(25,5):
+2026-12-14T18:56:21.9238370Z       the template instantiation context (the oldest one first) is
+2026-12-14T18:56:21.9569899Z           D:\a\Stromfinal-vst\Stromfinal-vst\Source\Dsp.h(244,23):
+2026-12-14T18:56:21.9963433Z           see reference to class template instantiation 'stromfinal::Queue<stromfinal::Target,16>' being compiled
+2026-12-14T18:56:22.0275962Z   
+2026-12-14T18:56:22.0529481Z D:\a\Stromfinal-vst\Stromfinal-vst\Source\DspBasics.h(25,5): warning C4324: 'stromfinal::Queue<stromfinal::Feature,1024>': structure was padded due to alignment specifier [D:\a\Stromfinal-vst\Stromfinal-vst\build\ProcessorTests.vcxproj]
+2026-12-14T18:56:22.0723932Z   (compiling source file '../Tests/ProcessorTests.cpp')
+2026-12-14T18:56:22.0943025Z       D:\a\Stromfinal-vst\Stromfinal-vst\Source\DspBasics.h(25,5):
+2026-12-14T18:56:22.1233660Z       the template instantiation context (the oldest one first) is
+2026-12-14T18:56:22.1567750Z           D:\a\Stromfinal-vst\Stromfinal-vst\Source\Dsp.h(242,26):
+2026-12-14T18:56:22.1705255Z           see reference to class template instantiation 'stromfinal::Queue<stromfinal::Feature,1024>' being compiled
+2026-12-14T18:56:22.1945883Z   
+2026-12-14T18:56:22.2331529Z D:\a\Stromfinal-vst\Stromfinal-vst\Source\DspBasics.h(25,5): warning C4324: 'stromfinal::Queue<stromfinal::Meter,64>': structure was padded due to alignment specifier [D:\a\Stromfinal-vst\Stromfinal-vst\build\ProcessorTests.vcxproj]
+2026-12-14T18:56:22.2683288Z   (compiling source file '../Tests/ProcessorTests.cpp')
+2026-12-14T18:56:22.2921079Z       D:\a\Stromfinal-vst\Stromfinal-vst\Source\DspBasics.h(25,5):
+2026-12-14T18:56:22.3227206Z       the template instantiation context (the oldest one first) is
+2026-12-14T18:56:22.3466887Z           D:\a\Stromfinal-vst\Stromfinal-vst\Source\Dsp.h(243,22):
+2026-12-14T18:56:22.3655346Z           see reference to class template instantiation 'stromfinal::Queue<stromfinal::Meter,64>' being compiled
+2026-12-14T18:56:22.3909825Z   
+2026-12-14T18:56:22.4204587Z D:\a\Stromfinal-vst\Stromfinal-vst\Source\DspBasics.h(25,5): warning C4324: 'stromfinal::Queue<stromfinal::Target,16>': structure was padded due to alignment specifier [D:\a\Stromfinal-vst\Stromfinal-vst\build\ProcessorTests.vcxproj]
+2026-12-14T18:56:22.4429911Z   (compiling source file '../Tests/ProcessorTests.cpp')
+2026-12-14T18:56:22.4633592Z       D:\a\Stromfinal-vst\Stromfinal-vst\Source\DspBasics.h(25,5):
+2026-12-14T18:56:22.4897243Z       the template instantiation context (the oldest one first) is
+2026-12-14T18:56:22.5178224Z           D:\a\Stromfinal-vst\Stromfinal-vst\Source\Dsp.h(244,23):
+2026-12-14T18:56:22.5399737Z           see reference to class template instantiation 'stromfinal::Queue<stromfinal::Target,16>' being compiled
+2026-12-14T18:56:22.5596027Z   
+2026-12-14T18:56:23.1161501Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,16): warning C4244: 'initializing': conversion from '_Ty' to '_Ty1', possible loss of data [D:\a\Stromfinal-vst\Stromfinal-vst\build\StromfinalScreenshot.vcxproj]
+2026-12-14T18:56:23.1405977Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,16): warning C4244:         with [D:\a\Stromfinal-vst\Stromfinal-vst\build\StromfinalScreenshot.vcxproj]
+2026-12-14T18:56:23.1655636Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,16): warning C4244:         [ [D:\a\Stromfinal-vst\Stromfinal-vst\build\StromfinalScreenshot.vcxproj]
+2026-12-14T18:56:23.1862200Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,16): warning C4244:             _Ty=int [D:\a\Stromfinal-vst\Stromfinal-vst\build\StromfinalScreenshot.vcxproj]
+2026-12-14T18:56:23.2144611Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,16): warning C4244:         ] [D:\a\Stromfinal-vst\Stromfinal-vst\build\StromfinalScreenshot.vcxproj]
+2026-12-14T18:56:23.2399509Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,16): warning C4244:         and [D:\a\Stromfinal-vst\Stromfinal-vst\build\StromfinalScreenshot.vcxproj]
+2026-12-14T18:56:23.2629079Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,16): warning C4244:         [ [D:\a\Stromfinal-vst\Stromfinal-vst\build\StromfinalScreenshot.vcxproj]
+2026-12-14T18:56:23.2856053Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,16): warning C4244:             _Ty1=float [D:\a\Stromfinal-vst\Stromfinal-vst\build\StromfinalScreenshot.vcxproj]
+2026-12-14T18:56:23.3210712Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,16): warning C4244:         ] [D:\a\Stromfinal-vst\Stromfinal-vst\build\StromfinalScreenshot.vcxproj]
+2026-12-14T18:56:23.3587816Z   (compiling source file '../tools/screenshot.cpp')
+2026-12-14T18:56:23.3877976Z       C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,16):
+2026-12-14T18:56:23.3939036Z       the template instantiation context (the oldest one first) is
+2026-12-14T18:56:23.4247175Z           D:\a\Stromfinal-vst\Stromfinal-vst\Source\LiveSeries.h(63,47):
+2026-12-14T18:56:23.4512425Z           see reference to function template instantiation or specialization 'std::pair<float,float>::pair<int,int,0>(_Other1 &&,_Other2 &&) noexcept' being compiled
+2026-12-14T18:56:23.4649941Z           with
+2026-12-14T18:56:23.4902798Z           [
+2026-12-14T18:56:23.5219457Z               _Other1=int,
+2026-12-14T18:56:23.5480759Z               _Other2=int
+2026-12-14T18:56:23.5618166Z           ]
+2026-12-14T18:56:23.5888602Z               D:\a\Stromfinal-vst\Stromfinal-vst\Source\LiveSeries.h(63,24):
+2026-12-14T18:56:23.6204904Z               see the first reference to 'std::pair<float,float>::pair' in 'live::waveformIcon'
+2026-12-14T18:56:23.6484602Z   
+2026-12-14T18:56:23.6606774Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244: 'initializing': conversion from '_Ty' to '_Ty2', possible loss of data [D:\a\Stromfinal-vst\Stromfinal-vst\build\StromfinalScreenshot.vcxproj]
+2026-12-14T18:56:23.6882781Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244:         with [D:\a\Stromfinal-vst\Stromfinal-vst\build\StromfinalScreenshot.vcxproj]
+2026-12-14T18:56:23.7202565Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244:         [ [D:\a\Stromfinal-vst\Stromfinal-vst\build\StromfinalScreenshot.vcxproj]
+2026-12-14T18:56:23.7205001Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244:             _Ty=int [D:\a\Stromfinal-vst\Stromfinal-vst\build\StromfinalScreenshot.vcxproj]
+2026-12-14T18:56:23.8167051Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244:         ] [D:\a\Stromfinal-vst\Stromfinal-vst\build\StromfinalScreenshot.vcxproj]
+2026-12-14T18:56:23.8481249Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244:         and [D:\a\Stromfinal-vst\Stromfinal-vst\build\StromfinalScreenshot.vcxproj]
+2026-12-14T18:56:23.8819071Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244:         [ [D:\a\Stromfinal-vst\Stromfinal-vst\build\StromfinalScreenshot.vcxproj]
+2026-12-14T18:56:23.9159190Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244:             _Ty2=float [D:\a\Stromfinal-vst\Stromfinal-vst\build\StromfinalScreenshot.vcxproj]
+2026-12-14T18:56:23.9479536Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244:         ] [D:\a\Stromfinal-vst\Stromfinal-vst\build\StromfinalScreenshot.vcxproj]
+2026-12-14T18:56:23.9595850Z   (compiling source file '../tools/screenshot.cpp')
+2026-12-14T18:56:23.9929363Z   
+2026-12-14T18:56:24.0252240Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,16): warning C4244: 'initializing': conversion from '_Ty' to '_Ty1', possible loss of data [D:\a\Stromfinal-vst\Stromfinal-vst\build\ProcessorTests.vcxproj]
+2026-12-14T18:56:24.0479663Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,16): warning C4244:         with [D:\a\Stromfinal-vst\Stromfinal-vst\build\ProcessorTests.vcxproj]
+2026-12-14T18:56:24.0754353Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,16): warning C4244:         [ [D:\a\Stromfinal-vst\Stromfinal-vst\build\ProcessorTests.vcxproj]
+2026-12-14T18:56:24.0934925Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,16): warning C4244:             _Ty=int [D:\a\Stromfinal-vst\Stromfinal-vst\build\ProcessorTests.vcxproj]
+2026-12-14T18:56:24.1236850Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,16): warning C4244:         ] [D:\a\Stromfinal-vst\Stromfinal-vst\build\ProcessorTests.vcxproj]
+2026-12-14T18:56:24.1547073Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,16): warning C4244:         and [D:\a\Stromfinal-vst\Stromfinal-vst\build\ProcessorTests.vcxproj]
+2026-12-14T18:56:24.1772330Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,16): warning C4244:         [ [D:\a\Stromfinal-vst\Stromfinal-vst\build\ProcessorTests.vcxproj]
+2026-12-14T18:56:24.1932444Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,16): warning C4244:             _Ty1=float [D:\a\Stromfinal-vst\Stromfinal-vst\build\ProcessorTests.vcxproj]
+2026-12-14T18:56:24.2225958Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,16): warning C4244:         ] [D:\a\Stromfinal-vst\Stromfinal-vst\build\ProcessorTests.vcxproj]
+2026-12-14T18:56:24.2543876Z   (compiling source file '../Tests/ProcessorTests.cpp')
+2026-12-14T18:56:24.2771189Z       C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,16):
+2026-12-14T18:56:24.2921678Z       the template instantiation context (the oldest one first) is
+2026-12-14T18:56:24.3213531Z           D:\a\Stromfinal-vst\Stromfinal-vst\Source\LiveSeries.h(63,47):
+2026-12-14T18:56:24.3534507Z           see reference to function template instantiation or specialization 'std::pair<float,float>::pair<int,int,0>(_Other1 &&,_Other2 &&) noexcept' being compiled
+2026-12-14T18:56:24.3854166Z           with
+2026-12-14T18:56:24.4510670Z           [
+2026-12-14T18:56:24.4852142Z               _Other1=int,
+2026-12-14T18:56:24.5153366Z               _Other2=int
+2026-12-14T18:56:24.5379546Z           ]
+2026-12-14T18:56:24.5644143Z               D:\a\Stromfinal-vst\Stromfinal-vst\Source\LiveSeries.h(63,24):
+2026-12-14T18:56:24.5834226Z               see the first reference to 'std::pair<float,float>::pair' in 'live::waveformIcon'
+2026-12-14T18:56:24.6118039Z   
+2026-12-14T18:56:24.6370335Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244: 'initializing': conversion from '_Ty' to '_Ty2', possible loss of data [D:\a\Stromfinal-vst\Stromfinal-vst\build\ProcessorTests.vcxproj]
+2026-12-14T18:56:24.6613793Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244:         with [D:\a\Stromfinal-vst\Stromfinal-vst\build\ProcessorTests.vcxproj]
+2026-12-14T18:56:24.6823377Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244:         [ [D:\a\Stromfinal-vst\Stromfinal-vst\build\ProcessorTests.vcxproj]
+2026-12-14T18:56:24.7087701Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244:             _Ty=int [D:\a\Stromfinal-vst\Stromfinal-vst\build\ProcessorTests.vcxproj]
+2026-12-14T18:56:24.7341598Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244:         ] [D:\a\Stromfinal-vst\Stromfinal-vst\build\ProcessorTests.vcxproj]
+2026-12-14T18:56:24.7572489Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244:         and [D:\a\Stromfinal-vst\Stromfinal-vst\build\ProcessorTests.vcxproj]
+2026-12-14T18:56:24.7800985Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244:         [ [D:\a\Stromfinal-vst\Stromfinal-vst\build\ProcessorTests.vcxproj]
+2026-12-14T18:56:24.8048060Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244:             _Ty2=float [D:\a\Stromfinal-vst\Stromfinal-vst\build\ProcessorTests.vcxproj]
+2026-12-14T18:56:24.8312081Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244:         ] [D:\a\Stromfinal-vst\Stromfinal-vst\build\ProcessorTests.vcxproj]
+2026-12-14T18:56:24.8525397Z   (compiling source file '../Tests/ProcessorTests.cpp')
+2026-12-14T18:56:24.8880365Z   
+2026-12-14T18:56:28.9287300Z   StromfinalScreenshot.vcxproj -> D:\a\Stromfinal-vst\Stromfinal-vst\build\StromfinalScreenshot_artefacts\Release\StromfinalScreenshot.exe
+2026-12-14T18:56:29.9878697Z   ProcessorTests.vcxproj -> D:\a\Stromfinal-vst\Stromfinal-vst\build\ProcessorTests_artefacts\Release\ProcessorTests.exe
+2026-12-14T18:56:37.0909113Z   juce_graphics.cpp
+2026-12-14T18:56:37.1062387Z   juce_graphics_Harfbuzz.cpp
+2026-12-14T18:57:10.3480290Z   juce_events.cpp
+2026-12-14T18:57:26.9539287Z   juce_core.cpp
+2026-12-14T18:58:06.9454293Z   juce_core_CompilationTime.cpp
+2026-12-14T18:58:07.2307494Z   juce_data_structures.cpp
+2026-12-14T18:58:14.0842676Z   juce_audio_basics.cpp
+2026-12-14T18:58:24.2547716Z   juce_graphics_Sheenbidi.c
+2026-12-14T18:58:25.3270715Z   Vst3Integration.vcxproj -> D:\a\Stromfinal-vst\Stromfinal-vst\build\Vst3Integration_artefacts\Release\Vst3Integration.exe
+2026-12-14T18:58:25.3881185Z   Building Custom Rule D:/a/Stromfinal-vst/Stromfinal-vst/CMakeLists.txt
+2026-12-14T18:58:25.5929823Z ##[group]Run ctest --test-dir build -C Release --output-on-failure -V --output-log windows-tests.txt
+2026-12-14T18:58:25.5930655Z [36;1mctest --test-dir build -C Release --output-on-failure -V --output-log windows-tests.txt[0m
+2026-12-14T18:58:25.5999269Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-14T18:58:25.5999762Z ##[endgroup]
+2026-12-14T18:58:26.3209406Z UpdateCTestConfiguration  from :D:/a/Stromfinal-vst/Stromfinal-vst/build/DartConfiguration.tcl
+2026-12-14T18:58:26.3210382Z Parse Config file:D:/a/Stromfinal-vst/Stromfinal-vst/build/DartConfiguration.tcl
+2026-12-14T18:58:26.4367934Z Test project D:/a/Stromfinal-vst/Stromfinal-vst/build
+2026-12-14T18:58:26.4372911Z Constructing a list of tests
+2026-12-14T18:58:26.4634628Z Done constructing a list of tests
+2026-12-14T18:58:26.4635281Z Updating test list for fixtures
+2026-12-14T18:58:26.4635800Z Added 0 tests to meet fixture requirements
+2026-12-14T18:58:26.4643711Z Checking test dependency graph...
+2026-12-14T18:58:26.4644241Z Checking test dependency graph end
+2026-12-14T18:58:26.4688187Z test 1
+2026-12-14T18:58:26.4691755Z     Start 1: DSP
+2026-12-14T18:58:26.4694355Z 
+2026-12-14T18:58:26.4694777Z 1: Test command: D:\a\Stromfinal-vst\Stromfinal-vst\build\Release\DSPTests.exe
+2026-12-14T18:58:26.4695995Z 1: Working Directory: D:/a/Stromfinal-vst/Stromfinal-vst/build
+2026-12-14T18:58:26.4696723Z 1: Test timeout computed to be: 1500
+2026-12-14T18:58:27.2675107Z 1: PASS exact neutral float/double; mono/stereo; six rates; five block sizes; no allocations
+2026-12-14T18:58:27.2675870Z 1: PASS impulse begins on sample zero; bypass exact
+2026-12-14T18:58:27.2676404Z 1: PASS SVF frequency response and stable bounded coefficients
+2026-12-14T18:58:27.2676928Z 1: PASS 2:1 curve, soft knee, attack and programme release
+2026-12-14T18:58:27.2677485Z 1: PASS exact linked antiphase symmetry / mono integrity
+2026-12-14T18:58:27.2677961Z 1: PASS smoothing, silence and nonfinite recovery
+2026-12-14T18:58:27.2679429Z 1: PASS learn statistics, short/silent/clipped/cancel/reset, calibration bounds
+2026-12-14T18:58:27.2680554Z 1: PASS end-to-end 30s learning from generated audio, including quiet/medium/loud sections
+2026-12-14T18:58:27.2681353Z 1: PASS block partition invariance (1 vs 512 samples)
+2026-12-14T18:58:27.2682112Z 1: BENCHMARK stereo 48k / 512: 1.60034 % of one core (includes signal generation)
+2026-12-14T18:58:27.2682776Z 1: SUCCESS 2247078 checks
+2026-12-14T18:58:27.2697425Z 1/5 Test #1: DSP ..............................   Passed    0.80 sec
+2026-12-14T18:58:27.2755035Z test 2
+2026-12-14T18:58:27.2755729Z     Start 2: Effects
+2026-12-14T18:58:27.2755961Z 
+2026-12-14T18:58:27.2756510Z 2: Test command: D:\a\Stromfinal-vst\Stromfinal-vst\build\Release\EffectTests.exe
+2026-12-14T18:58:27.2757237Z 2: Working Directory: D:/a/Stromfinal-vst/Stromfinal-vst/build
+2026-12-14T18:58:27.2757956Z 2: Test timeout computed to be: 1500
+2026-12-14T18:58:40.7890248Z 2: input_rms_dbfs,input_p70,detector_p70,threshold,work_gain_db,enhance_percent,warmth_percent,gr_db,matched_difference_db
+2026-12-14T18:58:40.7891365Z 2: -35,-32.608216,-32.890296,-39.890296,20.608216,0,0,0,-240
+2026-12-14T18:58:40.7891969Z 2: -35,-32.608216,-32.890296,-39.890296,20.608216,25,0,1.4084477,-26.158594
+2026-12-14T18:58:40.7892470Z 2: -35,-32.608216,-32.890296,-39.890296,20.608216,50,0,3.0516366,-19.595809
+2026-12-14T18:58:40.7893063Z 2: -35,-32.608216,-32.890296,-39.890296,20.608216,75,0,4.9295669,-15.559011
+2026-12-14T18:58:40.7893535Z 2: -35,-32.608216,-32.890296,-39.890296,20.608216,100,0,7.0422384,-12.571069
+2026-12-14T18:58:40.7894036Z 2: -35,-32.608216,-32.890296,-39.890296,20.608216,0,0,0,-240
+2026-12-14T18:58:40.7894516Z 2: -35,-32.608216,-32.890296,-39.890296,20.608216,0,25,0,-33.490883
+2026-12-14T18:58:40.7894960Z 2: -35,-32.608216,-32.890296,-39.890296,20.608216,0,50,0,-22.37013
+2026-12-14T18:58:40.7895417Z 2: -35,-32.608216,-32.890296,-39.890296,20.608216,0,75,0,-15.928419
+2026-12-14T18:58:40.7898422Z 2: -35,-32.608216,-32.890296,-39.890296,20.608216,0,100,0,-10.990151
+2026-12-14T18:58:40.7898969Z 2: -25,-22.608216,-22.890296,-29.890296,10.608216,0,0,0,-240
+2026-12-14T18:58:40.7899482Z 2: -25,-22.608216,-22.890296,-29.890296,10.608216,25,0,1.4088464,-26.15948
+2026-12-14T18:58:40.7899943Z 2: -25,-22.608216,-22.890296,-29.890296,10.608216,50,0,3.0525005,-19.596723
+2026-12-14T18:58:40.7900450Z 2: -25,-22.608216,-22.890296,-29.890296,10.608216,75,0,4.9309623,-15.559943
+2026-12-14T18:58:40.7902029Z 2: -25,-22.608216,-22.890296,-29.890296,10.608216,100,0,7.0442319,-12.572009
+2026-12-14T18:58:40.7903117Z 2: -25,-22.608216,-22.890296,-29.890296,10.608216,0,0,0,-240
+2026-12-14T18:58:40.7903887Z 2: -25,-22.608216,-22.890296,-29.890296,10.608216,0,25,0,-33.490883
+2026-12-14T18:58:40.7904892Z 2: -25,-22.608216,-22.890296,-29.890296,10.608216,0,50,0,-22.37013
+2026-12-14T18:58:40.7905632Z 2: -25,-22.608216,-22.890296,-29.890296,10.608216,0,75,0,-15.928419
+2026-12-14T18:58:40.7906326Z 2: -25,-22.608216,-22.890296,-29.890296,10.608216,0,100,0,-10.990151
+2026-12-14T18:58:40.7906910Z 2: -18,-15.608216,-15.890296,-22.890296,3.6082164,0,0,0,-240
+2026-12-14T18:58:40.7907564Z 2: -18,-15.608216,-15.890296,-22.890296,3.6082164,25,0,1.4093451,-26.160553
+2026-12-14T18:58:40.7908220Z 2: -18,-15.608216,-15.890296,-22.890296,3.6082164,50,0,3.0535811,-19.597828
+2026-12-14T18:58:40.7908844Z 2: -18,-15.608216,-15.890296,-22.890296,3.6082164,75,0,4.9327079,-15.561069
+2026-12-14T18:58:40.7909346Z 2: -18,-15.608216,-15.890296,-22.890296,3.6082164,100,0,7.0467255,-12.573143
+2026-12-14T18:58:40.7909786Z 2: -18,-15.608216,-15.890296,-22.890296,3.6082164,0,0,0,-240
+2026-12-14T18:58:40.7910301Z 2: -18,-15.608216,-15.890296,-22.890296,3.6082164,0,25,0,-33.490883
+2026-12-14T18:58:40.7910715Z 2: -18,-15.608216,-15.890296,-22.890296,3.6082164,0,50,0,-22.37013
+2026-12-14T18:58:40.7911227Z 2: -18,-15.608216,-15.890296,-22.890296,3.6082164,0,75,0,-15.928419
+2026-12-14T18:58:40.7911883Z 2: -18,-15.608216,-15.890296,-22.890296,3.6082164,0,100,0,-10.990151
+2026-12-14T18:58:40.7912462Z 2: -12,-9.6082164,-9.8902956,-16.890296,-2.3917836,0,0,0,-240
+2026-12-14T18:58:40.7913066Z 2: -12,-9.6082164,-9.8902956,-16.890296,-2.3917836,25,0,1.4097642,-26.161459
+2026-12-14T18:58:40.7913700Z 2: -12,-9.6082164,-9.8902956,-16.890296,-2.3917836,50,0,3.0544891,-19.598761
+2026-12-14T18:58:40.7914366Z 2: -12,-9.6082164,-9.8902956,-16.890296,-2.3917836,75,0,4.9341747,-15.562019
+2026-12-14T18:58:40.7915084Z 2: -12,-9.6082164,-9.8902956,-16.890296,-2.3917836,100,0,7.048821,-12.574098
+2026-12-14T18:58:40.7916182Z 2: -12,-9.6082164,-9.8902956,-16.890296,-2.3917836,0,0,0,-240
+2026-12-14T18:58:40.7916823Z 2: -12,-9.6082164,-9.8902956,-16.890296,-2.3917836,0,25,0,-33.490883
+2026-12-14T18:58:40.7917394Z 2: -12,-9.6082164,-9.8902956,-16.890296,-2.3917836,0,50,0,-22.37013
+2026-12-14T18:58:40.7917939Z 2: -12,-9.6082164,-9.8902956,-16.890296,-2.3917836,0,75,0,-15.928419
+2026-12-14T18:58:40.7918533Z 2: -12,-9.6082164,-9.8902956,-16.890296,-2.3917836,0,100,0,-10.990151
+2026-12-14T18:58:40.7919317Z 2: SUCCESS effect 5232213 checks; substantial matched differences, 4 levels, macro grids, shelf response
+2026-12-14T18:58:40.7920274Z 2/5 Test #2: Effects ..........................   Passed   13.52 sec
+2026-12-14T18:58:40.7921625Z test 3
+2026-12-14T18:58:40.7921988Z     Start 3: Processor
+2026-12-14T18:58:40.7922395Z 
+2026-12-14T18:58:40.7923450Z 3: Test command: D:\a\Stromfinal-vst\Stromfinal-vst\build\ProcessorTests_artefacts\Release\ProcessorTests.exe
+2026-12-14T18:58:40.7924896Z 3: Working Directory: D:/a/Stromfinal-vst/Stromfinal-vst/build
+2026-12-14T18:58:40.7925526Z 3: Test timeout computed to be: 1500
+2026-12-14T18:58:41.5220389Z 3: SUCCESS processor 13022 checks; zero host latency, state, bypass, layout, recall
+2026-12-14T18:58:41.5280337Z 3/5 Test #3: Processor ........................   Passed    0.74 sec
+2026-12-14T18:58:41.5285827Z test 4
+2026-12-14T18:58:41.5286408Z     Start 4: VST3Native
+2026-12-14T18:58:41.5287285Z 
+2026-12-14T18:58:41.5290551Z 4: Test command: D:\a\Stromfinal-vst\Stromfinal-vst\build\Vst3Integration_artefacts\Release\Vst3Integration.exe "D:/a/Stromfinal-vst/Stromfinal-vst/build/Stromfinal_artefacts/Release/VST3/Stromfinal.vst3" "D:/a/Stromfinal-vst/Stromfinal-vst/build/vst3-integration"
+2026-12-14T18:58:41.5292862Z 4: Working Directory: D:/a/Stromfinal-vst/Stromfinal-vst/build
+2026-12-14T18:58:41.5293509Z 4: Test timeout computed to be: 240
+2026-12-14T18:58:42.4210192Z 4: VST3 0.2.0 level -35 editor 25 25 538 655
+2026-12-14T18:58:47.2752954Z 4: VST3 0.2.0 level -25 editor 25 25 538 655
+2026-12-14T18:58:52.0955719Z 4: VST3 0.2.0 level -18 editor 25 25 538 655
+2026-12-14T18:58:56.8823230Z 4: VST3 0.2.0 level -12 editor 25 25 538 655
+2026-12-14T18:59:00.9111853Z 4: SUCCESS actual VST3 0.2.0; real editor LEARN input, actual state, all macro positions and all non-clipping work levels; host latency 0
+2026-12-14T18:59:00.9187472Z 4/5 Test #4: VST3Native .......................   Passed   19.39 sec
+2026-12-14T18:59:00.9193040Z test 5
+2026-12-14T18:59:00.9195905Z     Start 5: VST3Orchestra
+2026-12-14T18:59:00.9196344Z 
+2026-12-14T18:59:00.9197492Z 5: Test command: D:\a\Stromfinal-vst\Stromfinal-vst\build\Vst3Integration_artefacts\Release\Vst3Integration.exe "D:/a/Stromfinal-vst/Stromfinal-vst/build/Stromfinal_artefacts/Release/VST3/Stromfinal.vst3" "D:/a/Stromfinal-vst/Stromfinal-vst/build/vst3-orchestra" "D:/a/Stromfinal-vst/Stromfinal-vst/Tests/fixtures/orchestra-reference.f32"
+2026-12-14T18:59:00.9198989Z 5: Working Directory: D:/a/Stromfinal-vst/Stromfinal-vst/build
+2026-12-14T18:59:00.9199521Z 5: Test timeout computed to be: 240
+2026-12-14T18:59:01.6215865Z 5: VST3 0.2.0 level -35 editor 25 25 538 655
+2026-12-14T18:59:06.3590326Z 5: VST3 0.2.0 level -25 editor 25 25 538 655
+2026-12-14T18:59:10.6851037Z 5: SKIP real material at -18 dBFS RMS: would clip
+2026-12-14T18:59:10.6851592Z 5: SKIP real material at -12 dBFS RMS: would clip
+2026-12-14T18:59:10.6852438Z 5: SUCCESS actual VST3 0.2.0; real editor LEARN input, actual state, all macro positions and all non-clipping work levels; host latency 0
+2026-12-14T18:59:10.6924858Z 5/5 Test #5: VST3Orchestra ....................   Passed    9.77 sec
+2026-12-14T18:59:10.6938198Z 
+2026-12-14T18:59:10.6938580Z 100% tests passed out of 5
+2026-12-14T18:59:10.6938843Z 
+2026-12-14T18:59:10.6939089Z Total Test time (real) =  44.26 sec
+2026-12-14T18:59:10.8348273Z ##[group]Run Expand-Archive downloads/Stromfinal-0.1-DEV-Windows-x64-VST3.zip -DestinationPath baseline01
+2026-12-14T18:59:10.8349299Z [36;1mExpand-Archive downloads/Stromfinal-0.1-DEV-Windows-x64-VST3.zip -DestinationPath baseline01[0m
+2026-12-14T18:59:10.8350147Z [36;1m./build/Vst3Integration_artefacts/Release/Vst3Integration.exe "$PWD/baseline01/Stromfinal.vst3" "$PWD/build/vst3-legacy-0.1"[0m
+2026-12-14T18:59:10.8350844Z [36;1mif ($LASTEXITCODE -ne 0) { throw 'Legacy VST3 audit failed' }[0m
+2026-12-14T18:59:10.8427691Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-14T18:59:10.8428229Z ##[endgroup]
+2026-12-14T18:59:12.6287449Z VST3 0.1.0 level -35 editor 25 25 503 655
+2026-12-14T18:59:15.4060409Z VST3 0.1.0 level -25 editor 25 25 503 655
+2026-12-14T18:59:18.1963696Z VST3 0.1.0 level -18 editor 25 25 503 655
+2026-12-14T18:59:21.0130132Z VST3 0.1.0 level -12 editor 25 25 503 655
+2026-12-14T18:59:23.0384570Z SUCCESS actual VST3 0.1.0; real editor LEARN input, actual state, all macro positions and all non-clipping work levels; host latency 0
+2026-12-14T18:59:23.0961677Z ##[group]Run New-Item -ItemType Directory -Force docs/validation/windows | Out-Null
+2026-12-14T18:59:23.0962487Z [36;1mNew-Item -ItemType Directory -Force docs/validation/windows | Out-Null[0m
+2026-12-14T18:59:23.0963110Z [36;1mif (Test-Path build/vst3-*) { Copy-Item build/vst3-* docs/validation/windows -Recurse -Force }[0m
+2026-12-14T18:59:23.0963816Z [36;1mif (Test-Path windows-tests.txt) { Copy-Item windows-tests.txt docs/validation/windows/ }[0m
+2026-12-14T18:59:23.1027295Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-14T18:59:23.1027832Z ##[endgroup]
+2026-12-14T18:59:23.5094728Z ##[group]Run ./build/StromfinalScreenshot_artefacts/Release/StromfinalScreenshot.exe docs
+2026-12-14T18:59:23.5095836Z [36;1m./build/StromfinalScreenshot_artefacts/Release/StromfinalScreenshot.exe docs[0m
+2026-12-14T18:59:23.5179830Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-14T18:59:23.5180474Z ##[endgroup]
+2026-12-14T18:59:24.4218503Z Stromfinal-0.2-DEV-75.png 495x603 actual JUCE editor / synthetic test signal
+2026-12-14T18:59:24.4220012Z Stromfinal-0.2-DEV-100.png 660x804 actual JUCE editor / synthetic test signal
+2026-12-14T18:59:24.4220984Z Stromfinal-0.2-DEV-125.png 825x1005 actual JUCE editor / synthetic test signal
+2026-12-14T18:59:24.4221893Z Stromfinal-0.2-DEV-150.png 990x1206 actual JUCE editor / synthetic test signal
+2026-12-14T18:59:24.4222956Z Stromfinal-0.2-DEV-200.png 1320x1608 actual JUCE editor / synthetic test signal
+2026-12-14T18:59:24.5411732Z ##[group]Run curl.exe -fsSL -o pluginval.zip https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_Windows.zip
+2026-12-14T18:59:24.5412871Z [36;1mcurl.exe -fsSL -o pluginval.zip https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_Windows.zip[0m
+2026-12-14T18:59:24.5413902Z [36;1mif ((Get-FileHash pluginval.zip -Algorithm SHA256).Hash.ToLower() -ne 'c08e61ce3b96db41636f8ec7e76f4c7e2c13ebdac7fa1b5a1f52b4f32ec715ab') { throw 'pluginval checksum mismatch' }[0m
+2026-12-14T18:59:24.5414750Z [36;1mExpand-Archive pluginval.zip -DestinationPath pluginval[0m
+2026-12-14T18:59:24.5415352Z [36;1mNew-Item -ItemType Directory -Force docs/validation/windows-pluginval | Out-Null[0m
+2026-12-14T18:59:24.5415929Z [36;1m$logs = (Resolve-Path docs/validation/windows-pluginval).Path[0m
+2026-12-14T18:59:24.5416485Z [36;1m$bundle = (Resolve-Path build/Stromfinal_artefacts/Release/VST3/Stromfinal.vst3).Path[0m
+2026-12-14T18:59:24.5417844Z [36;1m$p = Start-Process -FilePath (Resolve-Path pluginval/pluginval.exe).Path -ArgumentList @('--strictness-level','8','--output-dir',('"'+$logs+'"'),'--validate',('"'+$bundle+'"')) -Wait -PassThru -NoNewWindow -RedirectStandardOutput "$logs/stdout.txt" -RedirectStandardError "$logs/stderr.txt"[0m
+2026-12-14T18:59:24.5419035Z [36;1mif ($p.ExitCode -ne 0) { throw "pluginval exit $($p.ExitCode)" }[0m
+2026-12-14T18:59:24.5419566Z [36;1mpython tools/check_pluginval.py docs/validation/windows-pluginval[0m
+2026-12-14T18:59:24.5420070Z [36;1mif ($LASTEXITCODE -ne 0) { throw 'pluginval validation failed' }[0m
+2026-12-14T18:59:24.5483719Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-14T18:59:24.5484302Z ##[endgroup]
+2026-12-14T18:59:48.6840488Z Confirmed pluginval SUCCESS
+2026-12-14T18:59:48.7414764Z ##[group]Run python tools/package.py --build build --platform Windows-x64 --out downloads --tests windows-tests.txt
+2026-12-14T18:59:48.7416214Z [36;1mpython tools/package.py --build build --platform Windows-x64 --out downloads --tests windows-tests.txt[0m
+2026-12-14T18:59:48.7490889Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-14T18:59:48.7491354Z ##[endgroup]
+2026-12-14T18:59:57.6128532Z fab77c6adf6b9c88b1ab566dd675f3506144a99adba7f1e47481af280aba770f  Stromfinal-0.2-DEV-Windows-x64-VST3.zip
+2026-12-14T18:59:57.6130056Z cad1c8286b433ec5c34a6a452f0c6f5a7fbdbd1d5ed59867e2d1f4ed5c767927  Stromfinal-0.2-DEV-Source.zip
+2026-12-14T18:59:57.6130731Z 
+2026-12-14T18:59:57.9692876Z ##[group]Run actions/upload-artifact@v4
+2026-12-14T18:59:57.9693484Z with:
+2026-12-14T18:59:57.9693794Z   name: Stromfinal-0.2-DEV-Windows-x64
+2026-12-14T18:59:57.9694701Z   path: downloads/Stromfinal-0.2-DEV-*.zip
+downloads/SHA256SUMS-0.2.txt
+windows-tests.txt
+docs/Stromfinal-*.png
+docs/screenshots.json
+docs/validation/windows-pluginval/
+docs/validation/windows/
+
+2026-12-14T18:59:57.9695545Z   if-no-files-found: warn
+2026-12-14T18:59:57.9695864Z   compression-level: 6
+2026-12-14T18:59:57.9696157Z   overwrite: false
+2026-12-14T18:59:57.9696439Z   include-hidden-files: false
+2026-12-14T18:59:57.9696826Z ##[endgroup]
+2026-12-14T18:59:58.1866108Z (node:7252) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-14T18:59:58.1867523Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-14T18:59:58.2196000Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-14T18:59:58.2198043Z The least common ancestor is D:\a\Stromfinal-vst\Stromfinal-vst. This will be the root directory of the artifact
+2026-12-14T18:59:58.2200225Z With the provided path, there will be 44 files uploaded
+2026-12-14T18:59:58.2202799Z Artifact name is valid!
+2026-12-14T18:59:58.2204016Z Root directory input is valid!
+2026-12-14T18:59:58.4843225Z Beginning upload of artifact content to blob storage
+2026-12-14T18:59:58.7905224Z (node:7252) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-14T18:59:59.0373223Z Uploaded bytes 8388608
+2026-12-14T18:59:59.2205283Z Uploaded bytes 16777216
+2026-12-14T18:59:59.5928610Z Uploaded bytes 25165824
+2026-12-14T18:59:59.8225848Z Uploaded bytes 33554432
+2026-12-14T19:00:00.2054984Z Uploaded bytes 41943040
+2026-12-14T19:00:00.2764499Z Uploaded bytes 45082089
+2026-12-14T19:00:00.2931594Z Finished uploading artifact content to blob storage!
+2026-12-14T19:00:00.2935199Z SHA256 digest of uploaded artifact zip is 2981e89b348dc0f0726fcde6d86e8cca60f4676ed4e25d12596541a832b92aee
+2026-12-14T19:00:00.2938165Z Finalizing artifact upload
+2026-12-14T19:00:00.6672385Z Artifact Stromfinal-0.2-DEV-Windows-x64.zip successfully finalized. Artifact ID 16796497641
+2026-12-14T19:00:00.6673796Z Artifact Stromfinal-0.2-DEV-Windows-x64 has been successfully uploaded! Final size is 45082089 bytes. Artifact ID is 16796497641
+2026-12-14T19:00:00.6686711Z Artifact download URL: https://github.com/StromschlagProductions/Stromfinal-vst/actions/runs/49365362187/artifacts/16796497641
+2026-12-14T19:00:00.7159386Z Post job cleanup.
+2026-12-14T19:00:00.9208074Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-14T19:00:00.9711370Z git version 2.56.1.windows.2
+2026-12-14T19:00:00.9874210Z Temporarily overriding HOME='D:\a\_temp\d2b48d09-2c3e-4182-aa0b-f98cdf7aee2b' before making global git config changes
+2026-12-14T19:00:00.9875608Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T19:00:00.9982444Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Stromfinal-vst\Stromfinal-vst
+2026-12-14T19:00:01.0422258Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T19:00:01.0938724Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-14T19:00:01.7762551Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T19:00:01.8166090Z http.https://github.com/.extraheader
+2026-12-14T19:00:01.8229234Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-14T19:00:01.8744510Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-14T19:00:02.6154362Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T19:00:02.6615763Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-14T19:00:03.3917440Z Cleaning up orphan processes
+2026-12-14T19:00:03.4674902Z Terminate orphan process: pid (2740) (vctip)
+2026-12-14T19:00:03.4771041Z Terminate orphan process: pid (1664) (MSBuild)
+2026-12-14T19:00:03.4839045Z Terminate orphan process: pid (8492) (conhost)
+2026-12-14T19:00:03.5363039Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+

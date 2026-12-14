@@ -22,9 +22,9 @@ test 1
 1: PASS learn statistics, short/silent/clipped/cancel/reset, calibration bounds
 1: PASS end-to-end 30s learning from generated audio, including quiet/medium/loud sections
 1: PASS block partition invariance (1 vs 512 samples)
-1: BENCHMARK stereo 48k / 512: 3.4588 % of one core (includes signal generation)
+1: BENCHMARK stereo 48k / 512: 3.00273 % of one core (includes signal generation)
 1: SUCCESS 2247078 checks
-1/2 Test #1: DSP ..............................   Passed    1.70 sec
+1/2 Test #1: DSP ..............................   Passed    1.48 sec
 test 2
     Start 2: Effects
 
@@ -73,8 +73,8 @@ test 2
 2: -12,-9.6082164,-9.8902956,-16.890296,-2.3917836,0,75,0,-15.928419
 2: -12,-9.6082164,-9.8902956,-16.890296,-2.3917836,0,100,0,-10.990151
 2: SUCCESS effect 5232213 checks; substantial matched differences, 4 levels, macro grids, shelf response
-2/2 Test #2: Effects ..........................   Passed   29.36 sec
+2/2 Test #2: Effects ..........................   Passed   24.98 sec
 
 100% tests passed out of 2
 
-Total Test time (real) =  31.12 sec
+Total Test time (real) =  26.47 sec

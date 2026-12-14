@@ -1,2 +1,5 @@
 7984ee47a74ac5c1cfa5a4ec3c5e38bd3bca2d1e43159dc5b226c5a175b6e2b8  Stromfinal-0.1-DEV-Windows-x64-VST3.zip
 51db584689a987a8c5b2aabb00e607d000bb266cc19be66a8d327f521cbe70c0  Stromfinal-0.1-DEV-Source.zip
+a80a09720db5972a993dd212cc6ee5e6db43be6ace8aa773180df00c352f597c  Stromfinal-0.2-DEV-Windows-x64-VST3.zip
+f493aba055cb0c88ae59a85e747f3965e039b937e8a83d7411c07c3d10f31aa1  Stromfinal-0.2-DEV-Source.zip
+f40edb0d7cea1821d3144e805d1826a752743971372f667da1d68b4a39654b64  Stromfinal-0.2-DEV-Audio-Vergleiche.zip

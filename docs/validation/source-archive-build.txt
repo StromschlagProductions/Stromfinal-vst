@@ -1,0 +1,9 @@
+[ 16%] Building CXX object CMakeFiles/DSPTests.dir/Tests/DSPTests.cpp.o
+[ 33%] Building CXX object CMakeFiles/EffectTests.dir/Tests/EffectTests.cpp.o
+[ 50%] Linking CXX executable EffectTests
+[ 50%] Built target EffectTests
+[ 66%] Building CXX object CMakeFiles/Measurements.dir/tools/measure.cpp.o
+[ 83%] Linking CXX executable DSPTests
+[ 83%] Built target DSPTests
+[100%] Linking CXX executable Measurements
+[100%] Built target Measurements

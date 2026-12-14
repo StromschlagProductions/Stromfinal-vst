@@ -45,3 +45,25 @@ Keine Messung beweist universelle klangliche Überlegenheit. Die heuristische EQ
 0.1-Archive, bestehende Plugin-/Parameter-IDs und die unveränderten gemeinsamen LIVE-SERIES-Referenzdateien werden vor Auslieferung erneut verglichen. Stromclip, andere Plugins, Homepage und Bundle werden nicht geändert. **Keine offizielle Veröffentlichung. Entwicklungsstopp nach Auslieferung bis zur praktischen Abnahme.**
 
 Die vollständigen quantitativen Tabellen stehen in [ERGEBNISSE-0.2.md](ERGEBNISSE-0.2.md), Buildzuordnung in `BUILDINFO.json` und `validation/DELIVERY-CHECKS.json`.
+
+## Abschließende native Freigabe zur DEV-Auslieferung
+
+[Workflow 49365362187](https://github.com/StromschlagProductions/Stromfinal-vst/actions/runs/49365362187), Build-Quellstand **16122915ec5dac506fb14f99545803257b07e620**, 14.12.2026 UTC: sämtliche Jobs erfolgreich.
+
+| Prüfung | Ergebnis |
+|---|---|
+| Windows x64, native CTest | 5/5 bestanden: DSP, Effects, Processor, VST3Native, VST3Orchestra |
+| Linux, native CTest | 6/6 bestanden, zusätzlich ProcessorSanitizers |
+| Portable ASan/UBSan | 2/2 bestanden: DSP und Effects |
+| pluginval 1.0.4 Strictness 8, Windows | SUCCESS |
+| pluginval 1.0.4 Strictness 8, Linux | SUCCESS |
+| Unverändertes 0.1-Windows-VST3 im unabhängigen Host | bestanden |
+| Native 0.2-Lernzustände | jeweils vollständig 32 s synthetisch / 36 s Orchester, Architektur 2, CALIBRATED |
+| Makro-/Pegelmatrix | 60 quantitative Varianten; 0/25/50/75/100 %, vier synthetische und zwei nicht übersteuernde reale Pegel |
+| Nichtlinearitätsraster | 224 Fälle einschließlich aller Makrostufen und +6/+12 dB Überlast bei 44,1/48 kHz |
+| Entpacktes Quellarchiv, sauberer portabler Neuaufbau | 2/2 DSP-/Wirksamkeitstests bestanden; keine vorhandenen Buildobjekte verwendet |
+| Latenz | 0 Samples Hostmeldung; Impulsantwort beginnt bei Sample 0, neutral exakt |
+
+DSP: **2.247.078** Einzelprüfungen, Wirksamkeit: **5.232.213**, Prozessor/GUI: **13.022** je nativem Lauf. Die Anzahl ist ergänzende Transparenz; entscheidend sind die dokumentierten messbaren Bearbeitungsstärken und anschließend die praktische musikalische Abnahme.
+
+Die abschließend beigelegten Screenshots stammen aus dem nativen Windows-Editor bei 75/100/125/150/200 % plus HiDPI. Die Downloadkonsolidierung ergänzt nur Dokumentation und Prüfprotokolle; sämtliche Bytes des nativen VST3-Bundles bleiben unverändert. Das Quellpaket enthält den vollständigen gepinnten JUCE-Baum und genau die zu diesem Binärstand gehörenden Produktionsquellen. Verpackungs- und Ressourcenprüfung in `validation/DELIVERY-CHECKS.json`; SHA256 der Archive separat in `downloads/SHA256SUMS-0.2.txt`.

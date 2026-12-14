@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<STROMFINAL_STATE schema="2" uiW="660">
+<STROMFINAL_STATE schema="2" diagnosticLearnStatus="2" diagnosticLearnProgress="0.800000011920929"
+                  uiW="660">
   <PARAM id="sf_bypass" value="0.0"/>
   <PARAM id="sf_enhance" value="0.0"/>
   <PARAM id="sf_output" value="0.0"/>
