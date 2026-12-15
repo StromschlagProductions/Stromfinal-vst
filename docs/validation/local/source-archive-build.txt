@@ -1,0 +1,15 @@
+[ 10%] Building CXX object CMakeFiles/DSPTests.dir/Tests/DSPTests.cpp.o
+[ 20%] Building CXX object CMakeFiles/EffectTests.dir/Tests/EffectTests.cpp.o
+[ 30%] Linking CXX executable EffectTests
+[ 30%] Built target EffectTests
+[ 40%] Building CXX object CMakeFiles/Measurements.dir/tools/measure.cpp.o
+[ 50%] Linking CXX executable DSPTests
+[ 50%] Built target DSPTests
+[ 60%] Building CXX object CMakeFiles/LegacyIntegrity.dir/Tests/LegacyIntegrity.cpp.o
+[ 70%] Linking CXX executable Measurements
+[ 70%] Built target Measurements
+[ 80%] Building CXX object CMakeFiles/StageAudit.dir/tools/stage_audit.cpp.o
+[ 90%] Linking CXX executable LegacyIntegrity
+[ 90%] Built target LegacyIntegrity
+[100%] Linking CXX executable StageAudit
+[100%] Built target StageAudit

@@ -1,0 +1,4 @@
+5cb6844757e7805a7ca916985a07cfc9123fa09e3baae645248af75137084a25  Stromfinal-0.3-DEV-Windows-x64-VST3.zip
+bc3ff6d94c74f10a5089ea3d5fc16a7844886f12afdb27346e8a66f6bf306720  Stromfinal-0.3-DEV-Source.zip
+61300e84bc65d27eeac9bedcfb2f7d51c98fc48c7abd977729762f9b028b63c5  Stromfinal-0.3-DEV-Hoervergleiche-0.3.zip
+cbf4759f36bdc7235611acebc5862907fa37d1f3752a9e8d43f6b09368626d12  Stromfinal-0.3-DEV-Stufendiagnose-0.2.zip

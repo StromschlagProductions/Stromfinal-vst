@@ -1,0 +1,57 @@
+{
+  "windows": "actual state/architecture 3, learned, zero EQ confirmed",
+  "linux": "actual state/architecture 3, learned, zero EQ confirmed",
+  "legacy_archives_sha256": {
+    "Stromfinal-0.1-DEV-Source.zip": "51db584689a987a8c5b2aabb00e607d000bb266cc19be66a8d327f521cbe70c0",
+    "Stromfinal-0.1-DEV-Windows-x64-VST3.zip": "7984ee47a74ac5c1cfa5a4ec3c5e38bd3bca2d1e43159dc5b226c5a175b6e2b8",
+    "Stromfinal-0.2-DEV-Windows-x64-VST3.zip": "a80a09720db5972a993dd212cc6ee5e6db43be6ace8aa773180df00c352f597c",
+    "Stromfinal-0.2-DEV-Audio-Vergleiche.zip": "f40edb0d7cea1821d3144e805d1826a752743971372f667da1d68b4a39654b64",
+    "Stromfinal-0.2-DEV-Source.zip": "f493aba055cb0c88ae59a85e747f3965e039b937e8a83d7411c07c3d10f31aa1"
+  },
+  "official_release": false,
+  "actual_stromscore_audition_completed": false,
+  "generic_recording_groups": 3,
+  "learning_conditions": 4,
+  "spectral_cases": 224,
+  "shipping_stage_switches": false,
+  "public_comparison_flac_files": 86,
+  "all_audio_file_sha256_and_zip_crc_verified": true,
+  "real_gain_only_counterexample": {
+    "source": "Beethoven / Fulda Symphonic Orchestra / Simon Schindler; original attribution and OAL licence elsewhere in this archive",
+    "region": "4\u20138 seconds of the complete reference montage; same audio and original calibration as main comparison",
+    "enhance_percent": 100,
+    "warmth_percent": 0,
+    "raw_rms_gain_db": 0.5418083636978479,
+    "shape_error_after_best_constant_gain_db": -151.89601584757426,
+    "interpretation": "Technical counterexample: essentially only gain, no demonstrated tonal/dynamic improvement. This is not a subjective listening result. Zero/Bypass is a legitimate preference. Each 4 s file receives one constant gain; no within-file gain changes.",
+    "files": {
+      "A-Unbearbeitet.flac": {
+        "fixed_gain_db": 5.595686042629637,
+        "sha256": "6edab77da9815d8369395695f0053196b6478e438df0cd789b127ca7aadbfb99"
+      },
+      "B-Enhance-100.flac": {
+        "fixed_gain_db": 5.0538776791918565,
+        "sha256": "1c552528c43e899e9c0216b20047c392288184365ae20df8445b82229008ef66"
+      }
+    },
+    "target_lufs": -27.0
+  },
+  "binary_source_commit": "57a00626d2e3f091304b09d89e4d0bb3e9724e17",
+  "native_validation_workflow_run": 49617480267,
+  "windows_pe_machine": "AMD64 / PE32+",
+  "windows_binary_sha256": "32921e23bdb09dd12a50f94bb880f91ba94f24ee0d59b31db27a8074c7cfe765",
+  "bundle_files_sha256": {
+    "Stromfinal.vst3/Contents/Resources/moduleinfo.json": "b94120fbe05240ab11236f2f6cccf3cf4a1f38c15062be2af8d7f9ae12cb93ba",
+    "Stromfinal.vst3/Contents/x86_64-win/Stromfinal.vst3": "32921e23bdb09dd12a50f94bb880f91ba94f24ee0d59b31db27a8074c7cfe765"
+  },
+  "complete_pinned_juce_files": 4258,
+  "pinned_juce_bytes_match_0_2": true,
+  "compiled_sources_match_native_build": true,
+  "audio_archives_sha256": {
+    "Stromfinal-0.3-DEV-Stufendiagnose-0.2.zip": "cbf4759f36bdc7235611acebc5862907fa37d1f3752a9e8d43f6b09368626d12",
+    "Stromfinal-0.3-DEV-Hoervergleiche-0.3.zip": "61300e84bc65d27eeac9bedcfb2f7d51c98fc48c7abd977729762f9b028b63c5"
+  },
+  "clean_source_archive_build": "Release, AUDIO_DSP_ONLY; CTest 3/3 pass",
+  "all_delivery_zip_crc_verified": true,
+  "windows_external_msvc_runtime_required": false
+}

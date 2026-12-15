@@ -1,0 +1,20 @@
+{
+  "source": "Beethoven / Fulda Symphonic Orchestra / Simon Schindler; original attribution and OAL licence elsewhere in this archive",
+  "region": "4\u20138 seconds of the complete reference montage; same audio and original calibration as main comparison",
+  "enhance_percent": 100,
+  "warmth_percent": 0,
+  "raw_rms_gain_db": 0.5418083636978479,
+  "shape_error_after_best_constant_gain_db": -151.89601584757426,
+  "interpretation": "Technical counterexample: essentially only gain, no demonstrated tonal/dynamic improvement. This is not a subjective listening result. Zero/Bypass is a legitimate preference. Each 4 s file receives one constant gain; no within-file gain changes.",
+  "files": {
+    "A-Unbearbeitet.flac": {
+      "fixed_gain_db": 5.595686042629637,
+      "sha256": "6edab77da9815d8369395695f0053196b6478e438df0cd789b127ca7aadbfb99"
+    },
+    "B-Enhance-100.flac": {
+      "fixed_gain_db": 5.0538776791918565,
+      "sha256": "1c552528c43e899e9c0216b20047c392288184365ae20df8445b82229008ef66"
+    }
+  },
+  "target_lufs": -27.0
+}

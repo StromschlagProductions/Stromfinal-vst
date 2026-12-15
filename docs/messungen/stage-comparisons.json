@@ -1,0 +1,3306 @@
+{
+  "beethoven": {
+    "credit": {
+      "artist": "Fulda Symphonic Orchestra, Conductor: Simon Schindler; Performer: Rebekka Herrmann (violine), Kristina Rill (viola)",
+      "title": "Beethoven - Symphonie Nr. 5 c-moll, op. 67, excerpts from I and II",
+      "license": "(O) EFF Open Audio License v1.0",
+      "license_url": "https://web.archive.org/web/20070208085151id_/http://www.eff.org/IP/Open_licenses/20010421_eff_oal_1.0.html",
+      "source": "http://www-plan.cs.colorado.edu/henkel/fso/index-en.html"
+    },
+    "sample_rate": 48000,
+    "bits": 24,
+    "seconds": 12,
+    "selection": "Fixed middle four seconds of each 12-second source region (4\u20138,16\u201320,28\u201332), identical 10-ms cut fades. Full 36 s analysis/render precedes export. No cherry-picked preference selection.",
+    "matching": "One constant file gain to a common BS.1770 K-weighted integrated LUFS target across both versions and all stages for this material. No section or momentary normalization. Offline 4x peak estimate only, no plugin oversampling.",
+    "target_lufs": -26.26989304698147,
+    "input_raw_metrics": {
+      "rms_dbfs": -28.891071546777603,
+      "sample_peak_dbfs": -10.120391629089486,
+      "peak_4x_estimate_dbfs": -10.090185982112024,
+      "lufs": -26.26989304698147,
+      "crest_db": 18.77067991768812,
+      "rms_window_p90_p10_db": 14.818009387057558,
+      "correlation": 0.8594684111298141,
+      "side_mid_db": -11.145930593467533,
+      "relative_band_energy_db": [
+        -5.366083507931809,
+        -3.2832774854146978,
+        -7.093656430452496,
+        -13.796721214607754,
+        -25.73113599222794,
+        -38.667868788778435
+      ]
+    },
+    "files": {
+      "Stufendiagnose-0.2/beethoven/00-Unbearbeitet.flac": {
+        "version_group": "Stufendiagnose-0.2",
+        "fixed_file_gain_db": 0.0,
+        "raw_metrics": {
+          "rms_dbfs": -28.891071546777603,
+          "sample_peak_dbfs": -10.120391629089486,
+          "peak_4x_estimate_dbfs": -10.090185982112024,
+          "lufs": -26.26989304698147,
+          "crest_db": 18.77067991768812,
+          "rms_window_p90_p10_db": 14.818009387057558,
+          "correlation": 0.8594684111298141,
+          "side_mid_db": -11.145930593467533,
+          "relative_band_energy_db": [
+            -5.366083507931809,
+            -3.2832774854146978,
+            -7.093656430452496,
+            -13.796721214607754,
+            -25.73113599222794,
+            -38.667868788778435
+          ]
+        },
+        "matched_lufs_readback": -26.26989304793097,
+        "stage": {},
+        "sha256": "e3b6de2d587fb758450cb398293c6e54937ec135ea78efdb4dce16d19ce227db"
+      },
+      "Hoervergleiche-0.3/beethoven/00-Unbearbeitet.flac": {
+        "version_group": "Hoervergleiche-0.3",
+        "fixed_file_gain_db": 0.0,
+        "raw_metrics": {
+          "rms_dbfs": -28.891071546777603,
+          "sample_peak_dbfs": -10.120391629089486,
+          "peak_4x_estimate_dbfs": -10.090185982112024,
+          "lufs": -26.26989304698147,
+          "crest_db": 18.77067991768812,
+          "rms_window_p90_p10_db": 14.818009387057558,
+          "correlation": 0.8594684111298141,
+          "side_mid_db": -11.145930593467533,
+          "relative_band_energy_db": [
+            -5.366083507931809,
+            -3.2832774854146978,
+            -7.093656430452496,
+            -13.796721214607754,
+            -25.73113599222794,
+            -38.667868788778435
+          ]
+        },
+        "matched_lufs_readback": -26.26989304793097,
+        "stage": {},
+        "sha256": "e3b6de2d587fb758450cb398293c6e54937ec135ea78efdb4dce16d19ce227db"
+      },
+      "Stufendiagnose-0.2/beethoven/02-static-50.flac": {
+        "version_group": "Stufendiagnose-0.2",
+        "fixed_file_gain_db": 0.1988861216502258,
+        "raw_metrics": {
+          "rms_dbfs": -29.241679708776168,
+          "sample_peak_dbfs": -10.085187587242254,
+          "peak_4x_estimate_dbfs": -10.049848618968042,
+          "lufs": -26.468779168631695,
+          "crest_db": 19.15649212153391,
+          "rms_window_p90_p10_db": 15.21771319721504,
+          "correlation": 0.8579087183014439,
+          "side_mid_db": -11.107052281655065,
+          "relative_band_energy_db": [
+            -5.2586921053699065,
+            -3.788736501358846,
+            -6.6352075934511765,
+            -12.030151200081669,
+            -23.70769711273363,
+            -37.45919458247654
+          ]
+        },
+        "matched_lufs_readback": -26.26989304084453,
+        "stage": {
+          "material": "beethoven",
+          "file": "02-static-50",
+          "version": "0.2",
+          "stage": "static",
+          "enhance": "50",
+          "warmth": "0",
+          "input_rms": "-26.9999998883",
+          "output_rms": "-27.5004866668",
+          "input_peak": "-3.7077862423",
+          "output_peak": "-4.06106787992",
+          "mean_gr": "0",
+          "max_gr": "0",
+          "rms_matched_difference": "-19.4789512282"
+        },
+        "sha256": "be2855f5c6b55668e59f672f14c45a58a79c783a8594c2d1e38acb778a660536"
+      },
+      "Stufendiagnose-0.2/beethoven/02-eq-50.flac": {
+        "version_group": "Stufendiagnose-0.2",
+        "fixed_file_gain_db": 0.22149921182706223,
+        "raw_metrics": {
+          "rms_dbfs": -29.259661325576715,
+          "sample_peak_dbfs": -10.112423856346052,
+          "peak_4x_estimate_dbfs": -10.075478628263015,
+          "lufs": -26.49139225880853,
+          "crest_db": 19.147237469230664,
+          "rms_window_p90_p10_db": 15.217625549650968,
+          "correlation": 0.8578929648505073,
+          "side_mid_db": -11.10629896300442,
+          "relative_band_energy_db": [
+            -5.268347057274188,
+            -3.7746330540338557,
+            -6.631694641444285,
+            -12.080994214789255,
+            -23.85202824148108,
+            -37.58168040952079
+          ]
+        },
+        "matched_lufs_readback": -26.269893050759844,
+        "stage": {
+          "material": "beethoven",
+          "file": "02-eq-50",
+          "version": "0.2",
+          "stage": "eq",
+          "enhance": "50",
+          "warmth": "0",
+          "input_rms": "-26.9999998883",
+          "output_rms": "-27.5139794253",
+          "input_peak": "-3.7077862423",
+          "output_peak": "-4.07955029255",
+          "mean_gr": "0",
+          "max_gr": "0",
+          "rms_matched_difference": "-19.8328431114"
+        },
+        "sha256": "48e45e56c3099737cfd425655ada781445d43c44c06f9d1e140122f0c8b921b5"
+      },
+      "Stufendiagnose-0.2/beethoven/02-clarity-50.flac": {
+        "version_group": "Stufendiagnose-0.2",
+        "fixed_file_gain_db": 0.048870476346444036,
+        "raw_metrics": {
+          "rms_dbfs": -28.92044408837426,
+          "sample_peak_dbfs": -10.197648015692458,
+          "peak_4x_estimate_dbfs": -10.168410499911358,
+          "lufs": -26.318763523327913,
+          "crest_db": 18.722796072681803,
+          "rms_window_p90_p10_db": 14.785190466707594,
+          "correlation": 0.8597933065109497,
+          "side_mid_db": -11.155851067466411,
+          "relative_band_energy_db": [
+            -5.33812091610415,
+            -3.260486505587199,
+            -7.132816914417949,
+            -14.065371974311471,
+            -25.883894005937552,
+            -38.680204312292226
+          ]
+        },
+        "matched_lufs_readback": -26.269893054485568,
+        "stage": {
+          "material": "beethoven",
+          "file": "02-clarity-50",
+          "version": "0.2",
+          "stage": "clarity",
+          "enhance": "50",
+          "warmth": "0",
+          "input_rms": "-26.9999998883",
+          "output_rms": "-27.0144427579",
+          "input_peak": "-3.7077862423",
+          "output_peak": "-3.70972021896",
+          "mean_gr": "0",
+          "max_gr": "0",
+          "rms_matched_difference": "-41.7483421685"
+        },
+        "sha256": "6143c9ba6f0f7b3e16b153f75eabcc8390b8cc283b48c17f6a6118821e4b98be"
+      },
+      "Stufendiagnose-0.2/beethoven/02-polish-50.flac": {
+        "version_group": "Stufendiagnose-0.2",
+        "fixed_file_gain_db": 0.0018284435344355643,
+        "raw_metrics": {
+          "rms_dbfs": -28.892765666117942,
+          "sample_peak_dbfs": -10.125333261700082,
+          "peak_4x_estimate_dbfs": -10.093605205256557,
+          "lufs": -26.271721490515905,
+          "crest_db": 18.76743240441786,
+          "rms_window_p90_p10_db": 14.817127295721885,
+          "correlation": 0.859526168106338,
+          "side_mid_db": -11.147596754587017,
+          "relative_band_energy_db": [
+            -5.363059960938746,
+            -3.278800306883535,
+            -7.113619489469452,
+            -13.774962864726012,
+            -25.732423884300925,
+            -38.666175981947056
+          ]
+        },
+        "matched_lufs_readback": -26.269893046571738,
+        "stage": {
+          "material": "beethoven",
+          "file": "02-polish-50",
+          "version": "0.2",
+          "stage": "polish",
+          "enhance": "50",
+          "warmth": "0",
+          "input_rms": "-26.9999998883",
+          "output_rms": "-27.0014035746",
+          "input_peak": "-3.7077862423",
+          "output_peak": "-3.72207498533",
+          "mean_gr": "0",
+          "max_gr": "0",
+          "rms_matched_difference": "-48.0098249733"
+        },
+        "sha256": "3180658a1e08c6edfaf0e64564f82cd617b16addd2065ac0a6c48d9af0573acc"
+      },
+      "Stufendiagnose-0.2/beethoven/02-glue-50.flac": {
+        "version_group": "Stufendiagnose-0.2",
+        "fixed_file_gain_db": 1.5927145039508517,
+        "raw_metrics": {
+          "rms_dbfs": -30.357889947551513,
+          "sample_peak_dbfs": -12.302957378506003,
+          "peak_4x_estimate_dbfs": -12.25504921247811,
+          "lufs": -27.86260755093232,
+          "crest_db": 18.054932569045512,
+          "rms_window_p90_p10_db": 13.035611557004202,
+          "correlation": 0.8517464757420988,
+          "side_mid_db": -10.911688294461632,
+          "relative_band_energy_db": [
+            -5.72214759247769,
+            -3.1296158664285816,
+            -6.914832728824233,
+            -14.009179979775643,
+            -26.134809857523138,
+            -38.99748387357018
+          ]
+        },
+        "matched_lufs_readback": -26.269893055894602,
+        "stage": {
+          "material": "beethoven",
+          "file": "02-glue-50",
+          "version": "0.2",
+          "stage": "glue",
+          "enhance": "50",
+          "warmth": "0",
+          "input_rms": "-26.9999998883",
+          "output_rms": "-29.5860383005",
+          "input_peak": "-3.7077862423",
+          "output_peak": "-8.0492221756",
+          "mean_gr": "0.829168034132",
+          "max_gr": "5.03872859078",
+          "rms_matched_difference": "-14.5678019586"
+        },
+        "sha256": "b2c0a3e93c08d724ba885f9146283795d2dfe615ca8ac9d9d402fd69f1c15cca"
+      },
+      "Stufendiagnose-0.2/beethoven/02-warmth-50.flac": {
+        "version_group": "Stufendiagnose-0.2",
+        "fixed_file_gain_db": 0.6318872659128338,
+        "raw_metrics": {
+          "rms_dbfs": -29.625472265046117,
+          "sample_peak_dbfs": -10.402000394408628,
+          "peak_4x_estimate_dbfs": -10.369954550382776,
+          "lufs": -26.901780312894303,
+          "crest_db": 19.22347187063749,
+          "rms_window_p90_p10_db": 14.240025485561183,
+          "correlation": 0.8505102476879606,
+          "side_mid_db": -10.883723342215404,
+          "relative_band_energy_db": [
+            -5.92850186125804,
+            -3.5001284236781744,
+            -6.213296873057289,
+            -12.557784127410052,
+            -24.989955363401037,
+            -37.932383087429656
+          ]
+        },
+        "matched_lufs_readback": -26.26989305022979,
+        "stage": {
+          "material": "beethoven",
+          "file": "02-warmth-50",
+          "version": "0.2",
+          "stage": "warmth",
+          "enhance": "0",
+          "warmth": "50",
+          "input_rms": "-26.9999998883",
+          "output_rms": "-28.0518148971",
+          "input_peak": "-3.7077862423",
+          "output_peak": "-5.51166857215",
+          "mean_gr": "0",
+          "max_gr": "0",
+          "rms_matched_difference": "-15.5751997057"
+        },
+        "sha256": "8866ab1b48781756860837f325a6d38a7cc2b53f9cf5a692486e24e2ea31d512"
+      },
+      "Stufendiagnose-0.2/beethoven/02-full-50.flac": {
+        "version_group": "Stufendiagnose-0.2",
+        "fixed_file_gain_db": 1.9431487973226425,
+        "raw_metrics": {
+          "rms_dbfs": -30.889521235863036,
+          "sample_peak_dbfs": -12.39351602441375,
+          "peak_4x_estimate_dbfs": -12.35962666864026,
+          "lufs": -28.21304184430411,
+          "crest_db": 18.49600521144929,
+          "rms_window_p90_p10_db": 13.057187370129132,
+          "correlation": 0.8496615106368033,
+          "side_mid_db": -10.859057265041034,
+          "relative_band_energy_db": [
+            -5.657271058968605,
+            -3.5944374434133737,
+            -6.405252863624192,
+            -12.335079371748492,
+            -24.29038059400852,
+            -37.80035689888722
+          ]
+        },
+        "matched_lufs_readback": -26.269893040457674,
+        "stage": {
+          "material": "beethoven",
+          "file": "02-full-50",
+          "version": "0.2",
+          "stage": "full",
+          "enhance": "50",
+          "warmth": "20",
+          "input_rms": "-26.9999998883",
+          "output_rms": "-30.2967724547",
+          "input_peak": "-3.7077862423",
+          "output_peak": "-9.01375513347",
+          "mean_gr": "0.829168034132",
+          "max_gr": "5.03872859078",
+          "rms_matched_difference": "-12.6735829632"
+        },
+        "sha256": "12e7b303c9e22b127e336a5ae40a3d19aa23dc7cd009ce4d964a8ac5beb0f2ba"
+      },
+      "Stufendiagnose-0.2/beethoven/02-full-100.flac": {
+        "version_group": "Stufendiagnose-0.2",
+        "fixed_file_gain_db": 4.350485714471905,
+        "raw_metrics": {
+          "rms_dbfs": -33.8352784755174,
+          "sample_peak_dbfs": -15.9867772597204,
+          "peak_4x_estimate_dbfs": -15.967601252499486,
+          "lufs": -30.620378761453374,
+          "crest_db": 17.848501215797,
+          "rms_window_p90_p10_db": 9.595290397038532,
+          "correlation": 0.8250699998952301,
+          "side_mid_db": -10.176644878568904,
+          "relative_band_energy_db": [
+            -7.95139033573869,
+            -4.889561712703232,
+            -4.185176706282244,
+            -8.954083127784049,
+            -21.942427522699205,
+            -36.18435272435835
+          ]
+        },
+        "matched_lufs_readback": -26.269893034785728,
+        "stage": {
+          "material": "beethoven",
+          "file": "02-full-100",
+          "version": "0.2",
+          "stage": "full",
+          "enhance": "100",
+          "warmth": "100",
+          "input_rms": "-26.9999998883",
+          "output_rms": "-34.4280993853",
+          "input_peak": "-3.7077862423",
+          "output_peak": "-15.5793854045",
+          "mean_gr": "1.91346469415",
+          "max_gr": "11.6278352095",
+          "rms_matched_difference": "-2.76330977008"
+        },
+        "sha256": "a5ca6d76929bac61e3dab70c8e07678394a85e82d3d77cbe1946d52a2418607c"
+      },
+      "Stufendiagnose-0.2/beethoven/02-warmth-100.flac": {
+        "version_group": "Stufendiagnose-0.2",
+        "fixed_file_gain_db": 1.4373657620784712,
+        "raw_metrics": {
+          "rms_dbfs": -30.824484105671747,
+          "sample_peak_dbfs": -11.004348055627915,
+          "peak_4x_estimate_dbfs": -10.998820680596843,
+          "lufs": -27.70725880905994,
+          "crest_db": 19.820136050043832,
+          "rms_window_p90_p10_db": 13.562880788655427,
+          "correlation": 0.8305401781260597,
+          "side_mid_db": -10.31877549099022,
+          "relative_band_energy_db": [
+            -7.814864949035187,
+            -4.292885966793905,
+            -4.3717830120016945,
+            -10.335450520747793,
+            -23.726475312477024,
+            -36.72191164593547
+          ]
+        },
+        "matched_lufs_readback": -26.26989304843723,
+        "stage": {
+          "material": "beethoven",
+          "file": "02-warmth-100",
+          "version": "0.2",
+          "stage": "warmth",
+          "enhance": "0",
+          "warmth": "100",
+          "input_rms": "-26.9999998883",
+          "output_rms": "-29.4518380194",
+          "input_peak": "-3.7077862423",
+          "output_peak": "-7.88662663348",
+          "mean_gr": "0",
+          "max_gr": "0",
+          "rms_matched_difference": "-6.12797540025"
+        },
+        "sha256": "9a4c45e973c49209c255cec3e00b3564066f7d2c0a59c5ec20bd15cbae92c0d6"
+      },
+      "Hoervergleiche-0.3/beethoven/03-e25-w0.flac": {
+        "version_group": "Hoervergleiche-0.3",
+        "fixed_file_gain_db": -0.08669851205358725,
+        "raw_metrics": {
+          "rms_dbfs": -28.81406909262183,
+          "sample_peak_dbfs": -10.044146262932594,
+          "peak_4x_estimate_dbfs": -9.99640133465042,
+          "lufs": -26.183194534927882,
+          "crest_db": 18.769922829689236,
+          "rms_window_p90_p10_db": 14.754959038853123,
+          "correlation": 0.8590216614691757,
+          "side_mid_db": -11.131817514365018,
+          "relative_band_energy_db": [
+            -5.395340998476116,
+            -3.2703574929854695,
+            -7.082171738909037,
+            -13.792602418911937,
+            -25.7375972332378,
+            -38.669267008383265
+          ]
+        },
+        "matched_lufs_readback": -26.269893049020155,
+        "stage": {
+          "material": "beethoven",
+          "file": "03-e25-w0",
+          "version": "0.3",
+          "stage": "enhance",
+          "enhance": "25",
+          "warmth": "0",
+          "input_rms": "-26.9999998883",
+          "output_rms": "-27.0880079025",
+          "input_peak": "-3.7077862423",
+          "output_peak": "-4.03538615301",
+          "mean_gr": "0.0378491159414",
+          "max_gr": "0.564112118909",
+          "rms_matched_difference": "-33.779394463"
+        },
+        "sha256": "255b3fbe4059ce4729b38c157a1af87c63a59cf1211febe11e1af74a44afb1d0"
+      },
+      "Hoervergleiche-0.3/beethoven/03-e50-w0.flac": {
+        "version_group": "Hoervergleiche-0.3",
+        "fixed_file_gain_db": -0.13742104008713696,
+        "raw_metrics": {
+          "rms_dbfs": -28.735686216639724,
+          "sample_peak_dbfs": -9.9503761356028,
+          "peak_4x_estimate_dbfs": -9.902616774786182,
+          "lufs": -26.132472006894332,
+          "crest_db": 18.785310081036922,
+          "rms_window_p90_p10_db": 14.746726781141,
+          "correlation": 0.8585851619357507,
+          "side_mid_db": -11.118067221015446,
+          "relative_band_energy_db": [
+            -5.42393935864917,
+            -3.2578319137343605,
+            -7.071068893544074,
+            -13.788695194314283,
+            -25.744087085896368,
+            -38.67077165747204
+          ]
+        },
+        "matched_lufs_readback": -26.26989304211532,
+        "stage": {
+          "material": "beethoven",
+          "file": "03-e50-w0",
+          "version": "0.3",
+          "stage": "enhance",
+          "enhance": "50",
+          "warmth": "0",
+          "input_rms": "-26.9999998883",
+          "output_rms": "-27.1687568466",
+          "input_peak": "-3.7077862423",
+          "output_peak": "-4.36298606372",
+          "mean_gr": "0.0756982318829",
+          "max_gr": "1.12822423782",
+          "rms_matched_difference": "-27.7708477814"
+        },
+        "sha256": "41258ed96974777045d29c0a74ed30b1d65d8fe1ad556330a61d295bad6682e8"
+      },
+      "Hoervergleiche-0.3/beethoven/03-e75-w0.flac": {
+        "version_group": "Hoervergleiche-0.3",
+        "fixed_file_gain_db": -0.18959521622296194,
+        "raw_metrics": {
+          "rms_dbfs": -28.655956907027495,
+          "sample_peak_dbfs": -9.856605812987754,
+          "peak_4x_estimate_dbfs": -9.80883214083082,
+          "lufs": -26.080297830758507,
+          "crest_db": 18.79935109403974,
+          "rms_window_p90_p10_db": 14.734968356575841,
+          "correlation": 0.858158848933557,
+          "side_mid_db": -11.104674945319971,
+          "relative_band_energy_db": [
+            -5.451875099406505,
+            -3.245693925012729,
+            -7.060338495984001,
+            -13.784995691988497,
+            -25.750601391641407,
+            -38.67237782261187
+          ]
+        },
+        "matched_lufs_readback": -26.269893049588838,
+        "stage": {
+          "material": "beethoven",
+          "file": "03-e75-w0",
+          "version": "0.3",
+          "stage": "enhance",
+          "enhance": "75",
+          "warmth": "0",
+          "input_rms": "-26.9999998883",
+          "output_rms": "-27.2422927196",
+          "input_peak": "-3.7077862423",
+          "output_peak": "-4.69058597443",
+          "mean_gr": "0.113547347824",
+          "max_gr": "1.69233635673",
+          "rms_matched_difference": "-24.2648564234"
+        },
+        "sha256": "1e8c8fdea8f9a32125a73e476bac1c216088bd317bfd5f03aa9b5802a1edaf4c"
+      },
+      "Hoervergleiche-0.3/beethoven/03-e100-w0.flac": {
+        "version_group": "Hoervergleiche-0.3",
+        "fixed_file_gain_db": -0.27947515126453126,
+        "raw_metrics": {
+          "rms_dbfs": -28.574914862047223,
+          "sample_peak_dbfs": -9.762835699609562,
+          "peak_4x_estimate_dbfs": -9.715047782177882,
+          "lufs": -25.990417895716938,
+          "crest_db": 18.81207916243766,
+          "rms_window_p90_p10_db": 14.68157258853839,
+          "correlation": 0.8577426454728003,
+          "side_mid_db": -11.091635610415178,
+          "relative_band_energy_db": [
+            -5.47914614528707,
+            -3.233936392984154,
+            -7.049971025520033,
+            -13.781499963279044,
+            -25.757136124544957,
+            -38.67408149142467
+          ]
+        },
+        "matched_lufs_readback": -26.269893051026735,
+        "stage": {
+          "material": "beethoven",
+          "file": "03-e100-w0",
+          "version": "0.3",
+          "stage": "enhance",
+          "enhance": "100",
+          "warmth": "0",
+          "input_rms": "-26.9999998883",
+          "output_rms": "-27.3086775716",
+          "input_peak": "-3.7077862423",
+          "output_peak": "-5.01818588514",
+          "mean_gr": "0.151396463766",
+          "max_gr": "2.25644847563",
+          "rms_matched_difference": "-21.7856648626"
+        },
+        "sha256": "7a5bfea698ec01fb8fd7442046730caf35bdfb46955e195c0b8c101810f204f6"
+      },
+      "Hoervergleiche-0.3/beethoven/03-e0-w25.flac": {
+        "version_group": "Hoervergleiche-0.3",
+        "fixed_file_gain_db": 0.009571050653583768,
+        "raw_metrics": {
+          "rms_dbfs": -28.903713280763732,
+          "sample_peak_dbfs": -10.09883478792796,
+          "peak_4x_estimate_dbfs": -10.093307412896891,
+          "lufs": -26.279464097635053,
+          "crest_db": 18.804878492835773,
+          "rms_window_p90_p10_db": 14.820766454152352,
+          "correlation": 0.859255339375368,
+          "side_mid_db": -11.139529888015856,
+          "relative_band_energy_db": [
+            -5.379924029155201,
+            -3.284825594026029,
+            -7.07442197251802,
+            -13.774167251433742,
+            -25.718416412656122,
+            -38.65556407395086
+          ]
+        },
+        "matched_lufs_readback": -26.269893046837304,
+        "stage": {
+          "material": "beethoven",
+          "file": "03-e0-w25",
+          "version": "0.3",
+          "stage": "warmth",
+          "enhance": "0",
+          "warmth": "25",
+          "input_rms": "-26.9999998883",
+          "output_rms": "-27.025711522",
+          "input_peak": "-3.7077862423",
+          "output_peak": "-3.86566684831",
+          "mean_gr": "0",
+          "max_gr": "0",
+          "rms_matched_difference": "-37.9388910039"
+        },
+        "sha256": "55eb491e9254e354715cea58cb1fca24651fac4402cf71a9eec5b2ffcaceca50"
+      },
+      "Hoervergleiche-0.3/beethoven/03-e0-w50.flac": {
+        "version_group": "Hoervergleiche-0.3",
+        "fixed_file_gain_db": 0.025173657619504297,
+        "raw_metrics": {
+          "rms_dbfs": -28.924602988007337,
+          "sample_peak_dbfs": -10.078936199555102,
+          "peak_4x_estimate_dbfs": -10.07340882452403,
+          "lufs": -26.295066704600973,
+          "crest_db": 18.845666788452238,
+          "rms_window_p90_p10_db": 14.81888078441484,
+          "correlation": 0.8588889130583635,
+          "side_mid_db": -11.128538325432674,
+          "relative_band_energy_db": [
+            -5.401835845568177,
+            -3.2887034019441646,
+            -7.041519536526152,
+            -13.735840613996215,
+            -25.69719471610076,
+            -38.63504434355502
+          ]
+        },
+        "matched_lufs_readback": -26.269893048450047,
+        "stage": {
+          "material": "beethoven",
+          "file": "03-e0-w50",
+          "version": "0.3",
+          "stage": "warmth",
+          "enhance": "0",
+          "warmth": "50",
+          "input_rms": "-26.9999998883",
+          "output_rms": "-27.0663171301",
+          "input_peak": "-3.7077862423",
+          "output_peak": "-4.0397591481",
+          "mean_gr": "0",
+          "max_gr": "0",
+          "rms_matched_difference": "-31.2440414737"
+        },
+        "sha256": "a9f293034705df04945d7e22d645a57bf581b635f4d12cb59810c1a02817dec0"
+      },
+      "Hoervergleiche-0.3/beethoven/03-e0-w75.flac": {
+        "version_group": "Hoervergleiche-0.3",
+        "fixed_file_gain_db": 0.04678871572014387,
+        "raw_metrics": {
+          "rms_dbfs": -28.953892630257418,
+          "sample_peak_dbfs": -10.064635674828857,
+          "peak_4x_estimate_dbfs": -10.059108299797785,
+          "lufs": -26.316681762701613,
+          "crest_db": 18.889256955428564,
+          "rms_window_p90_p10_db": 14.810492355981115,
+          "correlation": 0.8583510509782574,
+          "side_mid_db": -11.112397795062488,
+          "relative_band_energy_db": [
+            -5.432215589802343,
+            -3.295488102939289,
+            -6.99385219487545,
+            -13.680663037687161,
+            -25.667219936398023,
+            -38.60610841051947
+          ]
+        },
+        "matched_lufs_readback": -26.269893045437954,
+        "stage": {
+          "material": "beethoven",
+          "file": "03-e0-w75",
+          "version": "0.3",
+          "stage": "warmth",
+          "enhance": "0",
+          "warmth": "75",
+          "input_rms": "-26.9999998883",
+          "output_rms": "-27.1209840634",
+          "input_peak": "-3.7077862423",
+          "output_peak": "-4.2237666026",
+          "mean_gr": "0",
+          "max_gr": "0",
+          "rms_matched_difference": "-27.2024474949"
+        },
+        "sha256": "7fb382b8cc72d623520cd61146d51e8e92a0f9e4f264b5f66e45f1381f5b1bf7"
+      },
+      "Hoervergleiche-0.3/beethoven/03-e0-w100.flac": {
+        "version_group": "Hoervergleiche-0.3",
+        "fixed_file_gain_db": 0.0741014558341675,
+        "raw_metrics": {
+          "rms_dbfs": -28.991332958919912,
+          "sample_peak_dbfs": -10.058752605647715,
+          "peak_4x_estimate_dbfs": -10.053225230616645,
+          "lufs": -26.343994502815637,
+          "crest_db": 18.932580353272193,
+          "rms_window_p90_p10_db": 14.794338471306439,
+          "correlation": 0.857630040720132,
+          "side_mid_db": -11.090751632533173,
+          "relative_band_energy_db": [
+            -5.471233335093167,
+            -3.3056100492602725,
+            -6.931122854365689,
+            -13.608487320363732,
+            -25.628666906041396,
+            -38.56897048940043
+          ]
+        },
+        "matched_lufs_readback": -26.26989303070263,
+        "stage": {
+          "material": "beethoven",
+          "file": "03-e0-w100",
+          "version": "0.3",
+          "stage": "warmth",
+          "enhance": "0",
+          "warmth": "100",
+          "input_rms": "-26.9999998883",
+          "output_rms": "-27.1883841871",
+          "input_peak": "-3.7077862423",
+          "output_peak": "-4.41519151942",
+          "mean_gr": "0",
+          "max_gr": "0",
+          "rms_matched_difference": "-24.2746895947"
+        },
+        "sha256": "1d05499860e6e21b428696d5d7387afbd1dd219e28ea1fb000fde14546568b30"
+      },
+      "Hoervergleiche-0.3/beethoven/03-e50-w20.flac": {
+        "version_group": "Hoervergleiche-0.3",
+        "fixed_file_gain_db": -0.13031475213974986,
+        "raw_metrics": {
+          "rms_dbfs": -28.745035566594535,
+          "sample_peak_dbfs": -9.956816652272165,
+          "peak_4x_estimate_dbfs": -9.910796610186205,
+          "lufs": -26.13957829484172,
+          "crest_db": 18.788218914322368,
+          "rms_window_p90_p10_db": 14.736752342802362,
+          "correlation": 0.8584253284493332,
+          "side_mid_db": -11.113274317415513,
+          "relative_band_energy_db": [
+            -5.434268089771047,
+            -3.258970020248303,
+            -7.056958065460471,
+            -13.772080125389367,
+            -25.73467321488103,
+            -38.661672066066075
+          ]
+        },
+        "matched_lufs_readback": -26.269893031519224,
+        "stage": {
+          "material": "beethoven",
+          "file": "03-e50-w20",
+          "version": "0.3",
+          "stage": "full",
+          "enhance": "50",
+          "warmth": "20",
+          "input_rms": "-26.9999998883",
+          "output_rms": "-27.1873416679",
+          "input_peak": "-3.7077862423",
+          "output_peak": "-4.48768422258",
+          "mean_gr": "0.0756982318829",
+          "max_gr": "1.12822423782",
+          "rms_matched_difference": "-27.3102752927"
+        },
+        "sha256": "a374d074f43584799319f100c0dfa1164fcc0d2b93d8aae410824049ecb56f50"
+      },
+      "Hoervergleiche-0.3/beethoven/03-e100-w100.flac": {
+        "version_group": "Hoervergleiche-0.3",
+        "fixed_file_gain_db": -0.20745365878486766,
+        "raw_metrics": {
+          "rms_dbfs": -28.672056507780624,
+          "sample_peak_dbfs": -9.810510023236919,
+          "peak_4x_estimate_dbfs": -9.77269480101337,
+          "lufs": -26.0624393881966,
+          "crest_db": 18.861546484543705,
+          "rms_window_p90_p10_db": 14.606965850579027,
+          "correlation": 0.8559283963007921,
+          "side_mid_db": -11.037564793515305,
+          "relative_band_energy_db": [
+            -5.581830204640935,
+            -3.2571407066353797,
+            -6.892508945602504,
+            -13.59860829548791,
+            -25.657671145943112,
+            -38.578200575370374
+          ]
+        },
+        "matched_lufs_readback": -26.269893047410797,
+        "stage": {
+          "material": "beethoven",
+          "file": "03-e100-w100",
+          "version": "0.3",
+          "stage": "full",
+          "enhance": "100",
+          "warmth": "100",
+          "input_rms": "-26.9999998883",
+          "output_rms": "-27.4821996475",
+          "input_peak": "-3.7077862423",
+          "output_peak": "-5.72559116226",
+          "mean_gr": "0.151396463766",
+          "max_gr": "2.25644847563",
+          "rms_matched_difference": "-19.2243165265"
+        },
+        "sha256": "612f64ea270fdfaafebc0b5f7ac95e677f61ce492e6cff7d74700984361874f3"
+      }
+    }
+  },
+  "vivaldi": {
+    "credit": {
+      "artist": "John Harrison, violin; Robert Turizziani, conductor; Wichita State University Chamber Players",
+      "title": "Vivaldi - The Four Seasons, Spring RV 269, excerpts from I and II",
+      "license": "CC BY-SA 4.0; recording copyright John Harrison",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "http://JohnHarrisonViolin.com"
+    },
+    "sample_rate": 48000,
+    "bits": 24,
+    "seconds": 12,
+    "selection": "Fixed middle four seconds of each 12-second source region (4\u20138,16\u201320,28\u201332), identical 10-ms cut fades. Full 36 s analysis/render precedes export. No cherry-picked preference selection.",
+    "matching": "One constant file gain to a common BS.1770 K-weighted integrated LUFS target across both versions and all stages for this material. No section or momentary normalization. Offline 4x peak estimate only, no plugin oversampling.",
+    "target_lufs": -21.045418537013425,
+    "input_raw_metrics": {
+      "rms_dbfs": -25.56419472022981,
+      "sample_peak_dbfs": -3.460826545914758,
+      "peak_4x_estimate_dbfs": -3.455299170883687,
+      "lufs": -21.045418537013425,
+      "crest_db": 22.103368174315055,
+      "rms_window_p90_p10_db": 19.816611463539473,
+      "correlation": 0.47994018931077687,
+      "side_mid_db": -3.559669046734189,
+      "relative_band_energy_db": [
+        -12.81327460816941,
+        -4.499694898993538,
+        -3.9890134617292006,
+        -7.276985986115432,
+        -21.996286671550855,
+        -36.72652079743387
+      ]
+    },
+    "files": {
+      "Stufendiagnose-0.2/vivaldi/00-Unbearbeitet.flac": {
+        "version_group": "Stufendiagnose-0.2",
+        "fixed_file_gain_db": 0.0,
+        "raw_metrics": {
+          "rms_dbfs": -25.56419472022981,
+          "sample_peak_dbfs": -3.460826545914758,
+          "peak_4x_estimate_dbfs": -3.455299170883687,
+          "lufs": -21.045418537013425,
+          "crest_db": 22.103368174315055,
+          "rms_window_p90_p10_db": 19.816611463539473,
+          "correlation": 0.47994018931077687,
+          "side_mid_db": -3.559669046734189,
+          "relative_band_energy_db": [
+            -12.81327460816941,
+            -4.499694898993538,
+            -3.9890134617292006,
+            -7.276985986115432,
+            -21.996286671550855,
+            -36.72652079743387
+          ]
+        },
+        "matched_lufs_readback": -21.045418543551957,
+        "stage": {},
+        "sha256": "603867cb91db9b9ad4d39aad3e894f3aeaf8a2c11f2962f366c67c2d04cd7d5e"
+      },
+      "Hoervergleiche-0.3/vivaldi/00-Unbearbeitet.flac": {
+        "version_group": "Hoervergleiche-0.3",
+        "fixed_file_gain_db": 0.0,
+        "raw_metrics": {
+          "rms_dbfs": -25.56419472022981,
+          "sample_peak_dbfs": -3.460826545914758,
+          "peak_4x_estimate_dbfs": -3.455299170883687,
+          "lufs": -21.045418537013425,
+          "crest_db": 22.103368174315055,
+          "rms_window_p90_p10_db": 19.816611463539473,
+          "correlation": 0.47994018931077687,
+          "side_mid_db": -3.559669046734189,
+          "relative_band_energy_db": [
+            -12.81327460816941,
+            -4.499694898993538,
+            -3.9890134617292006,
+            -7.276985986115432,
+            -21.996286671550855,
+            -36.72652079743387
+          ]
+        },
+        "matched_lufs_readback": -21.045418543551957,
+        "stage": {},
+        "sha256": "603867cb91db9b9ad4d39aad3e894f3aeaf8a2c11f2962f366c67c2d04cd7d5e"
+      },
+      "Stufendiagnose-0.2/vivaldi/02-static-50.flac": {
+        "version_group": "Stufendiagnose-0.2",
+        "fixed_file_gain_db": 0.1704491233662928,
+        "raw_metrics": {
+          "rms_dbfs": -25.819812185213884,
+          "sample_peak_dbfs": -3.8538622702778147,
+          "peak_4x_estimate_dbfs": -3.8483348952467433,
+          "lufs": -21.21586766037972,
+          "crest_db": 21.96594991493607,
+          "rms_window_p90_p10_db": 19.794019283529444,
+          "correlation": 0.4762976623944893,
+          "side_mid_db": -3.550339632847196,
+          "relative_band_energy_db": [
+            -12.166113520518422,
+            -4.628432654748718,
+            -4.211956255399915,
+            -6.840722210501546,
+            -20.76890877030216,
+            -35.2790782575667
+          ]
+        },
+        "matched_lufs_readback": -21.045418532346655,
+        "stage": {
+          "material": "vivaldi",
+          "file": "02-static-50",
+          "version": "0.2",
+          "stage": "static",
+          "enhance": "50",
+          "warmth": "0",
+          "input_rms": "-26.9999999995",
+          "output_rms": "-27.2522967457",
+          "input_peak": "-3.46082654591",
+          "output_peak": "-3.8538621168",
+          "mean_gr": "0",
+          "max_gr": "0",
+          "rms_matched_difference": "-21.467888314"
+        },
+        "sha256": "eb36b0359d56b644cab10b40437cae193ddd2a718fd1c5b2352d7b470bb2630c"
+      },
+      "Stufendiagnose-0.2/vivaldi/02-eq-50.flac": {
+        "version_group": "Stufendiagnose-0.2",
+        "fixed_file_gain_db": 0.20183008294335636,
+        "raw_metrics": {
+          "rms_dbfs": -25.84894354314764,
+          "sample_peak_dbfs": -3.9199463433992165,
+          "peak_4x_estimate_dbfs": -3.914418968368145,
+          "lufs": -21.247248619956782,
+          "crest_db": 21.928997199748423,
+          "rms_window_p90_p10_db": 19.792007791956593,
+          "correlation": 0.4764842636346823,
+          "side_mid_db": -3.5474451392018973,
+          "relative_band_energy_db": [
+            -12.305106580370522,
+            -4.617171684724291,
+            -4.18983489543077,
+            -6.8575472712334875,
+            -20.822180324691647,
+            -35.50877421099181
+          ]
+        },
+        "matched_lufs_readback": -21.045418553534926,
+        "stage": {
+          "material": "vivaldi",
+          "file": "02-eq-50",
+          "version": "0.2",
+          "stage": "eq",
+          "enhance": "50",
+          "warmth": "0",
+          "input_rms": "-26.9999999995",
+          "output_rms": "-27.2798605362",
+          "input_peak": "-3.46082654591",
+          "output_peak": "-3.91994615046",
+          "mean_gr": "0",
+          "max_gr": "0",
+          "rms_matched_difference": "-22.4441482395"
+        },
+        "sha256": "95af182ba474bc209cb9de571725c1f7d7ac1ffd22ca2604c34d743c03e68bfe"
+      },
+      "Stufendiagnose-0.2/vivaldi/02-clarity-50.flac": {
+        "version_group": "Stufendiagnose-0.2",
+        "fixed_file_gain_db": 0.08686372280154231,
+        "raw_metrics": {
+          "rms_dbfs": -25.66168366022547,
+          "sample_peak_dbfs": -3.5000273191847553,
+          "peak_4x_estimate_dbfs": -3.4944999441536853,
+          "lufs": -21.132282259814968,
+          "crest_db": 22.161656341040718,
+          "rms_window_p90_p10_db": 19.81956568208413,
+          "correlation": 0.48006024947785386,
+          "side_mid_db": -3.5563236477841147,
+          "relative_band_energy_db": [
+            -12.76552594976334,
+            -4.557974874593761,
+            -3.9606386114664045,
+            -7.242726036029796,
+            -21.963203194705674,
+            -36.63612950603419
+          ]
+        },
+        "matched_lufs_readback": -21.045418522005807,
+        "stage": {
+          "material": "vivaldi",
+          "file": "02-clarity-50",
+          "version": "0.2",
+          "stage": "clarity",
+          "enhance": "50",
+          "warmth": "0",
+          "input_rms": "-26.9999999995",
+          "output_rms": "-27.1226181096",
+          "input_peak": "-3.46082654591",
+          "output_peak": "-3.50002693286",
+          "mean_gr": "0",
+          "max_gr": "0",
+          "rms_matched_difference": "-33.6365862712"
+        },
+        "sha256": "cdf214fa3f3e8c9d664aaad3741af1fb64435e5281a803205f21badcf0b89b56"
+      },
+      "Stufendiagnose-0.2/vivaldi/02-polish-50.flac": {
+        "version_group": "Stufendiagnose-0.2",
+        "fixed_file_gain_db": 0.008710302598231578,
+        "raw_metrics": {
+          "rms_dbfs": -25.582874720050096,
+          "sample_peak_dbfs": -3.4492701548911837,
+          "peak_4x_estimate_dbfs": -3.4437427798601123,
+          "lufs": -21.054128839611657,
+          "crest_db": 22.13360456515891,
+          "rms_window_p90_p10_db": 19.75166103631126,
+          "correlation": 0.48019449529538455,
+          "side_mid_db": -3.566709375841954,
+          "relative_band_energy_db": [
+            -12.792440123890342,
+            -4.476911613161649,
+            -4.051122446972687,
+            -7.195858825334734,
+            -21.983593961356927,
+            -36.707363020677434
+          ]
+        },
+        "matched_lufs_readback": -21.045418540429772,
+        "stage": {
+          "material": "vivaldi",
+          "file": "02-polish-50",
+          "version": "0.2",
+          "stage": "polish",
+          "enhance": "50",
+          "warmth": "0",
+          "input_rms": "-26.9999999995",
+          "output_rms": "-27.0145134218",
+          "input_peak": "-3.46082654591",
+          "output_peak": "-3.44927021622",
+          "mean_gr": "0",
+          "max_gr": "0",
+          "rms_matched_difference": "-38.9702921102"
+        },
+        "sha256": "ca9b511aefbbdf586de867aad42dd3d84f069d57406115d9a6804296f1629202"
+      },
+      "Stufendiagnose-0.2/vivaldi/02-glue-50.flac": {
+        "version_group": "Stufendiagnose-0.2",
+        "fixed_file_gain_db": 3.5044259853725315,
+        "raw_metrics": {
+          "rms_dbfs": -28.6854320061843,
+          "sample_peak_dbfs": -7.791107222387362,
+          "peak_4x_estimate_dbfs": -7.785579847356291,
+          "lufs": -24.549844522385957,
+          "crest_db": 20.89432478379694,
+          "rms_window_p90_p10_db": 16.1421582452589,
+          "correlation": 0.4752863563623673,
+          "side_mid_db": -3.639705640389477,
+          "relative_band_energy_db": [
+            -12.21766308165047,
+            -4.66012412574613,
+            -4.122761587277162,
+            -6.918071734668452,
+            -21.28584621159689,
+            -36.122411038985256
+          ]
+        },
+        "matched_lufs_readback": -21.04541853182448,
+        "stage": {
+          "material": "vivaldi",
+          "file": "02-glue-50",
+          "version": "0.2",
+          "stage": "glue",
+          "enhance": "50",
+          "warmth": "0",
+          "input_rms": "-26.9999999995",
+          "output_rms": "-29.8004231211",
+          "input_peak": "-3.46082654591",
+          "output_peak": "-7.79110712133",
+          "mean_gr": "1.52215320987",
+          "max_gr": "6.11765461504",
+          "rms_matched_difference": "-16.2209460597"
+        },
+        "sha256": "8ffeed29bb71f3aa16b9a8dc3fe2cb415374b6cda62385d2c4f5126a9d046676"
+      },
+      "Stufendiagnose-0.2/vivaldi/02-warmth-50.flac": {
+        "version_group": "Stufendiagnose-0.2",
+        "fixed_file_gain_db": 0.3023961885554165,
+        "raw_metrics": {
+          "rms_dbfs": -26.068242063476905,
+          "sample_peak_dbfs": -5.004163142873295,
+          "peak_4x_estimate_dbfs": -4.998635767842225,
+          "lufs": -21.347814725568842,
+          "crest_db": 21.064078920603606,
+          "rms_window_p90_p10_db": 19.490891141242955,
+          "correlation": 0.4679526621988868,
+          "side_mid_db": -3.50428886063668,
+          "relative_band_energy_db": [
+            -13.55594558293096,
+            -5.405481424239643,
+            -3.642553681281121,
+            -6.416181709582353,
+            -21.46762667755024,
+            -36.24886985214171
+          ]
+        },
+        "matched_lufs_readback": -21.04541854955352,
+        "stage": {
+          "material": "vivaldi",
+          "file": "02-warmth-50",
+          "version": "0.2",
+          "stage": "warmth",
+          "enhance": "0",
+          "warmth": "50",
+          "input_rms": "-26.9999999995",
+          "output_rms": "-27.4233715266",
+          "input_peak": "-3.46082654591",
+          "output_peak": "-4.38111291955",
+          "mean_gr": "0",
+          "max_gr": "0",
+          "rms_matched_difference": "-14.9178729166"
+        },
+        "sha256": "c625d21d4ec635f6e0fe6aa9a36b9b439a432c910b0ed8880ca8b7f04ee2d774"
+      },
+      "Stufendiagnose-0.2/vivaldi/02-full-50.flac": {
+        "version_group": "Stufendiagnose-0.2",
+        "fixed_file_gain_db": 3.859409280135683,
+        "raw_metrics": {
+          "rms_dbfs": -29.18986396816355,
+          "sample_peak_dbfs": -8.907279850696186,
+          "peak_4x_estimate_dbfs": -8.898232276202076,
+          "lufs": -24.90482781714911,
+          "crest_db": 20.28258411746737,
+          "rms_window_p90_p10_db": 16.06769927285226,
+          "correlation": 0.4698297151979186,
+          "side_mid_db": -3.6272926310386513,
+          "relative_band_energy_db": [
+            -11.733854397269408,
+            -5.0185640384914665,
+            -4.306245062214254,
+            -6.258763343133175,
+            -19.983648638271834,
+            -34.69380493245778
+          ]
+        },
+        "matched_lufs_readback": -21.045418528031608,
+        "stage": {
+          "material": "vivaldi",
+          "file": "02-full-50",
+          "version": "0.2",
+          "stage": "full",
+          "enhance": "50",
+          "warmth": "20",
+          "input_rms": "-26.9999999995",
+          "output_rms": "-30.3004373474",
+          "input_peak": "-3.46082654591",
+          "output_peak": "-8.35075344171",
+          "mean_gr": "1.52215320987",
+          "max_gr": "6.11765461504",
+          "rms_matched_difference": "-14.5142943622"
+        },
+        "sha256": "523a3789b4684a58f8247af5c7422103681c4373230dbca2665d4e6a30931737"
+      },
+      "Stufendiagnose-0.2/vivaldi/02-full-100.flac": {
+        "version_group": "Stufendiagnose-0.2",
+        "fixed_file_gain_db": 8.205027502802913,
+        "raw_metrics": {
+          "rms_dbfs": -33.5808388747702,
+          "sample_peak_dbfs": -15.131277341987515,
+          "peak_4x_estimate_dbfs": -15.100497301812574,
+          "lufs": -29.25044603981634,
+          "crest_db": 18.449561532782685,
+          "rms_window_p90_p10_db": 11.961045168448216,
+          "correlation": 0.44070212668698183,
+          "side_mid_db": -3.472265707647722,
+          "relative_band_energy_db": [
+            -13.281788195723074,
+            -8.19234001145947,
+            -3.9719824165961652,
+            -4.210778835282686,
+            -16.81371597073444,
+            -31.878962006163498
+          ]
+        },
+        "matched_lufs_readback": -21.04541855625379,
+        "stage": {
+          "material": "vivaldi",
+          "file": "02-full-100",
+          "version": "0.2",
+          "stage": "full",
+          "enhance": "100",
+          "warmth": "100",
+          "input_rms": "-26.9999999995",
+          "output_rms": "-34.1830670057",
+          "input_peak": "-3.46082654591",
+          "output_peak": "-13.3187632133",
+          "mean_gr": "3.51266125356",
+          "max_gr": "14.1176644962",
+          "rms_matched_difference": "-4.75063553484"
+        },
+        "sha256": "1c3ea98719030b238a53dd7563f4f1389e7fc1f36f0db762e299c6a9de867479"
+      },
+      "Stufendiagnose-0.2/vivaldi/02-warmth-100.flac": {
+        "version_group": "Stufendiagnose-0.2",
+        "fixed_file_gain_db": 0.23401194479411558,
+        "raw_metrics": {
+          "rms_dbfs": -26.273294098302507,
+          "sample_peak_dbfs": -4.481823776274828,
+          "peak_4x_estimate_dbfs": -4.458732658430325,
+          "lufs": -21.27943048180754,
+          "crest_db": 21.791470322027678,
+          "rms_window_p90_p10_db": 19.439325513843222,
+          "correlation": 0.45156059787813235,
+          "side_mid_db": -3.2794628493114657,
+          "relative_band_energy_db": [
+            -16.282181731567068,
+            -7.459513234088133,
+            -2.9590396643558323,
+            -5.480528177742313,
+            -21.146910940622874,
+            -36.06444991631398
+          ]
+        },
+        "matched_lufs_readback": -21.045418542986983,
+        "stage": {
+          "material": "vivaldi",
+          "file": "02-warmth-100",
+          "version": "0.2",
+          "stage": "warmth",
+          "enhance": "0",
+          "warmth": "100",
+          "input_rms": "-26.9999999995",
+          "output_rms": "-27.5902733422",
+          "input_peak": "-3.46082654591",
+          "output_peak": "-3.77327024002",
+          "mean_gr": "0",
+          "max_gr": "0",
+          "rms_matched_difference": "-6.46425245074"
+        },
+        "sha256": "b33adc732a5ca4c52d8c456e16f1db7a99ea574bca788a0a486e22a85e53721e"
+      },
+      "Hoervergleiche-0.3/vivaldi/03-e25-w0.flac": {
+        "version_group": "Hoervergleiche-0.3",
+        "fixed_file_gain_db": 0.11510075710882717,
+        "raw_metrics": {
+          "rms_dbfs": -25.68268366595218,
+          "sample_peak_dbfs": -3.7929285063166733,
+          "peak_4x_estimate_dbfs": -3.787401131285602,
+          "lufs": -21.160519294122253,
+          "crest_db": 21.889755159635502,
+          "rms_window_p90_p10_db": 19.522424390306544,
+          "correlation": 0.4790972415750206,
+          "side_mid_db": -3.5703805058298204,
+          "relative_band_energy_db": [
+            -12.709650395143965,
+            -4.522790274345869,
+            -4.0051138207393695,
+            -7.230379971036374,
+            -21.94738558887952,
+            -36.6407391426475
+          ]
+        },
+        "matched_lufs_readback": -21.045418540126636,
+        "stage": {
+          "material": "vivaldi",
+          "file": "03-e25-w0",
+          "version": "0.3",
+          "stage": "enhance",
+          "enhance": "25",
+          "warmth": "0",
+          "input_rms": "-26.9999999995",
+          "output_rms": "-27.0870396386",
+          "input_peak": "-3.46082654591",
+          "output_peak": "-3.79292885169",
+          "mean_gr": "0.0582525605743",
+          "max_gr": "0.665104247325",
+          "rms_matched_difference": "-33.2781967548"
+        },
+        "sha256": "48a5fb8d2cd682d100c53d3e3857fe93d617268ff3aff32586801d2c46493b99"
+      },
+      "Hoervergleiche-0.3/vivaldi/03-e50-w0.flac": {
+        "version_group": "Hoervergleiche-0.3",
+        "fixed_file_gain_db": 0.22320660145108917,
+        "raw_metrics": {
+          "rms_dbfs": -25.793868065459336,
+          "sample_peak_dbfs": -4.095592044144799,
+          "peak_4x_estimate_dbfs": -4.090064669113726,
+          "lufs": -21.268625138464515,
+          "crest_db": 21.698276021314538,
+          "rms_window_p90_p10_db": 19.109114698850682,
+          "correlation": 0.4782373122805651,
+          "side_mid_db": -3.5805009531787846,
+          "relative_band_energy_db": [
+            -12.609151351812045,
+            -4.5453598981943575,
+            -4.021227693626126,
+            -7.185367117008392,
+            -21.898568562192942,
+            -36.55814718459449
+          ]
+        },
+        "matched_lufs_readback": -21.045418529329257,
+        "stage": {
+          "material": "vivaldi",
+          "file": "03-e50-w0",
+          "version": "0.3",
+          "stage": "enhance",
+          "enhance": "50",
+          "warmth": "0",
+          "input_rms": "-26.9999999995",
+          "output_rms": "-27.1660533523",
+          "input_peak": "-3.46082654591",
+          "output_peak": "-4.09559186359",
+          "mean_gr": "0.116505121149",
+          "max_gr": "1.33020849465",
+          "rms_matched_difference": "-27.3348983177"
+        },
+        "sha256": "a7a068f65908e265294bdc19a8300e8310497e4f530271ae70ecd702ae996322"
+      },
+      "Hoervergleiche-0.3/vivaldi/03-e75-w0.flac": {
+        "version_group": "Hoervergleiche-0.3",
+        "fixed_file_gain_db": 0.3244579375826042,
+        "raw_metrics": {
+          "rms_dbfs": -25.897880252528843,
+          "sample_peak_dbfs": -4.3910554590842406,
+          "peak_4x_estimate_dbfs": -4.38552808405317,
+          "lufs": -21.36987647459603,
+          "crest_db": 21.506824793444604,
+          "rms_window_p90_p10_db": 18.93191946591719,
+          "correlation": 0.47736612841243287,
+          "side_mid_db": -3.5900549509495723,
+          "relative_band_energy_db": [
+            -12.511815323274933,
+            -4.5673326131136776,
+            -4.037343433444942,
+            -7.141980079931286,
+            -21.849918759047306,
+            -36.47875079510068
+          ]
+        },
+        "matched_lufs_readback": -21.045418538033704,
+        "stage": {
+          "material": "vivaldi",
+          "file": "03-e75-w0",
+          "version": "0.3",
+          "stage": "enhance",
+          "enhance": "75",
+          "warmth": "0",
+          "input_rms": "-26.9999999995",
+          "output_rms": "-27.2373276206",
+          "input_peak": "-3.46082654591",
+          "output_peak": "-4.3910550413",
+          "mean_gr": "0.174757681723",
+          "max_gr": "1.99531274197",
+          "rms_matched_difference": "-23.8936446299"
+        },
+        "sha256": "c4eb04d9c4616520788cc25d4bab6c3c26b266da024126ea5a1c20bd0e48bee9"
+      },
+      "Hoervergleiche-0.3/vivaldi/03-e100-w0.flac": {
+        "version_group": "Hoervergleiche-0.3",
+        "fixed_file_gain_db": 0.41900468873987506,
+        "raw_metrics": {
+          "rms_dbfs": -25.994864055856407,
+          "sample_peak_dbfs": -4.686517838297237,
+          "peak_4x_estimate_dbfs": -4.680990463266167,
+          "lufs": -21.4644232257533,
+          "crest_db": 21.30834621755917,
+          "rms_window_p90_p10_db": 18.733009544558413,
+          "correlation": 0.4764890218791465,
+          "side_mid_db": -3.5990686576222948,
+          "relative_band_energy_db": [
+            -12.417663622903136,
+            -4.588642619834996,
+            -4.053449661323328,
+            -7.100242040137824,
+            -21.801514981802327,
+            -36.402541822160195
+          ]
+        },
+        "matched_lufs_readback": -21.04541852756589,
+        "stage": {
+          "material": "vivaldi",
+          "file": "03-e100-w0",
+          "version": "0.3",
+          "stage": "enhance",
+          "enhance": "100",
+          "warmth": "0",
+          "input_rms": "-26.9999999995",
+          "output_rms": "-27.3011533436",
+          "input_peak": "-3.46082654591",
+          "output_peak": "-4.68651821902",
+          "mean_gr": "0.233010242297",
+          "max_gr": "2.6604169893",
+          "rms_matched_difference": "-21.4785009426"
+        },
+        "sha256": "ef86fa6e945e07ba90d14543a68e8c3ecc29eed5c2776c7be74b2a977c4fb3a2"
+      },
+      "Hoervergleiche-0.3/vivaldi/03-e0-w25.flac": {
+        "version_group": "Hoervergleiche-0.3",
+        "fixed_file_gain_db": 0.01714165882629004,
+        "raw_metrics": {
+          "rms_dbfs": -25.586697573247832,
+          "sample_peak_dbfs": -3.5769181695492747,
+          "peak_4x_estimate_dbfs": -3.5698647158719194,
+          "lufs": -21.062560195839716,
+          "crest_db": 22.009779403698563,
+          "rms_window_p90_p10_db": 19.818180413060304,
+          "correlation": 0.47975018870380415,
+          "side_mid_db": -3.562842776508747,
+          "relative_band_energy_db": [
+            -12.81952149281338,
+            -4.525534868805622,
+            -3.9761301510515596,
+            -7.254704449608046,
+            -21.975334746754086,
+            -36.70576861281171
+          ]
+        },
+        "matched_lufs_readback": -21.045418527922813,
+        "stage": {
+          "material": "vivaldi",
+          "file": "03-e0-w25",
+          "version": "0.3",
+          "stage": "warmth",
+          "enhance": "0",
+          "warmth": "25",
+          "input_rms": "-26.9999999995",
+          "output_rms": "-27.0165360071",
+          "input_peak": "-3.46082654591",
+          "output_peak": "-3.57691800347",
+          "mean_gr": "0",
+          "max_gr": "0",
+          "rms_matched_difference": "-37.6182784911"
+        },
+        "sha256": "62896c322d744f0a57cce1c392344ae421f0d663baf39ad278bfc3facf528e41"
+      },
+      "Hoervergleiche-0.3/vivaldi/03-e0-w50.flac": {
+        "version_group": "Hoervergleiche-0.3",
+        "fixed_file_gain_db": 0.03929662836424086,
+        "raw_metrics": {
+          "rms_dbfs": -25.61702058280907,
+          "sample_peak_dbfs": -3.6832458566084654,
+          "peak_4x_estimate_dbfs": -3.677718481577394,
+          "lufs": -21.084715165377666,
+          "crest_db": 21.9337747262006,
+          "rms_window_p90_p10_db": 19.820150615193725,
+          "correlation": 0.4793043431353426,
+          "side_mid_db": -3.5650673363719614,
+          "relative_band_energy_db": [
+            -12.834468181168468,
+            -4.566493751704109,
+            -3.9548444734313333,
+            -7.2206844607072584,
+            -21.94624681700397,
+            -36.677599144362
+          ]
+        },
+        "matched_lufs_readback": -21.045418533014512,
+        "stage": {
+          "material": "vivaldi",
+          "file": "03-e0-w50",
+          "version": "0.3",
+          "stage": "warmth",
+          "enhance": "0",
+          "warmth": "50",
+          "input_rms": "-26.9999999995",
+          "output_rms": "-27.0394750851",
+          "input_peak": "-3.46082654591",
+          "output_peak": "-3.68324605544",
+          "mean_gr": "0",
+          "max_gr": "0",
+          "rms_matched_difference": "-30.8486455312"
+        },
+        "sha256": "17c4d192c306fa7a24f8848f89ce799d0d35f7cc6f14e90791988713f527cc45"
+      },
+      "Hoervergleiche-0.3/vivaldi/03-e0-w75.flac": {
+        "version_group": "Hoervergleiche-0.3",
+        "fixed_file_gain_db": 0.06481365770068592,
+        "raw_metrics": {
+          "rms_dbfs": -25.653272620399544,
+          "sample_peak_dbfs": -3.8093798890897674,
+          "peak_4x_estimate_dbfs": -3.8038525140586965,
+          "lufs": -21.11023219471411,
+          "crest_db": 21.84389273130978,
+          "rms_window_p90_p10_db": 19.817437233787498,
+          "correlation": 0.4785821185886534,
+          "side_mid_db": -3.565568781409275,
+          "relative_band_energy_db": [
+            -12.859937317456428,
+            -4.621973926983647,
+            -3.925382589588927,
+            -7.176317217136994,
+            -21.910580965379552,
+            -36.64376108198936
+          ]
+        },
+        "matched_lufs_readback": -21.04541852217437,
+        "stage": {
+          "material": "vivaldi",
+          "file": "03-e0-w75",
+          "version": "0.3",
+          "stage": "warmth",
+          "enhance": "0",
+          "warmth": "75",
+          "input_rms": "-26.9999999995",
+          "output_rms": "-27.0675579092",
+          "input_peak": "-3.46082654591",
+          "output_peak": "-3.80937962665",
+          "mean_gr": "0",
+          "max_gr": "0",
+          "rms_matched_difference": "-26.7303695366"
+        },
+        "sha256": "a27330261aaeb6074bbf2bed594a2a0fe9cddaae9aba857864753fd908891b01"
+      },
+      "Hoervergleiche-0.3/vivaldi/03-e0-w100.flac": {
+        "version_group": "Hoervergleiche-0.3",
+        "fixed_file_gain_db": 0.09225924774355576,
+        "raw_metrics": {
+          "rms_dbfs": -25.693745301553278,
+          "sample_peak_dbfs": -3.9517930414184486,
+          "peak_4x_estimate_dbfs": -3.9415291964494212,
+          "lufs": -21.13767778475698,
+          "crest_db": 21.74195226013483,
+          "rms_window_p90_p10_db": 19.79272910180214,
+          "correlation": 0.47757910827082356,
+          "side_mid_db": -3.5638102661363433,
+          "relative_band_energy_db": [
+            -12.897264664192193,
+            -4.691282183956785,
+            -3.888181179451464,
+            -7.123189719539136,
+            -21.86984118120487,
+            -36.60586683481703
+          ]
+        },
+        "matched_lufs_readback": -21.045418520950246,
+        "stage": {
+          "material": "vivaldi",
+          "file": "03-e0-w100",
+          "version": "0.3",
+          "stage": "warmth",
+          "enhance": "0",
+          "warmth": "100",
+          "input_rms": "-26.9999999995",
+          "output_rms": "-27.09951119",
+          "input_peak": "-3.46082654591",
+          "output_peak": "-3.90253328589",
+          "mean_gr": "0",
+          "max_gr": "0",
+          "rms_matched_difference": "-23.7362943949"
+        },
+        "sha256": "c7a9eb5c02e053d4b10af02cc3cce9f60c37b2bfd847f84e78e634e77e46f553"
+      },
+      "Hoervergleiche-0.3/vivaldi/03-e50-w20.flac": {
+        "version_group": "Hoervergleiche-0.3",
+        "fixed_file_gain_db": 0.23573249729059853,
+        "raw_metrics": {
+          "rms_dbfs": -25.810272105470954,
+          "sample_peak_dbfs": -4.160004777209009,
+          "peak_4x_estimate_dbfs": -4.154477402177938,
+          "lufs": -21.281151034304024,
+          "crest_db": 21.650267328261947,
+          "rms_window_p90_p10_db": 19.108680996264123,
+          "correlation": 0.4781128553805762,
+          "side_mid_db": -3.5829271478573026,
+          "relative_band_energy_db": [
+            -12.613388647432862,
+            -4.564364607972261,
+            -4.011824641530659,
+            -7.169397114927451,
+            -21.883227412955122,
+            -36.54295824800957
+          ]
+        },
+        "matched_lufs_readback": -21.045418537059703,
+        "stage": {
+          "material": "vivaldi",
+          "file": "03-e50-w20",
+          "version": "0.3",
+          "stage": "full",
+          "enhance": "50",
+          "warmth": "20",
+          "input_rms": "-26.9999999995",
+          "output_rms": "-27.1782195653",
+          "input_peak": "-3.46082654591",
+          "output_peak": "-4.16000478947",
+          "mean_gr": "0.116505121149",
+          "max_gr": "1.33020849465",
+          "rms_matched_difference": "-26.9689041725"
+        },
+        "sha256": "ea3686a026c635ee644b7e8bdaf319112310060d90fcd0a461ff4552acb285ec"
+      },
+      "Hoervergleiche-0.3/vivaldi/03-e100-w100.flac": {
+        "version_group": "Hoervergleiche-0.3",
+        "fixed_file_gain_db": 0.5022590519722385,
+        "raw_metrics": {
+          "rms_dbfs": -26.11286930227328,
+          "sample_peak_dbfs": -5.215303610389437,
+          "peak_4x_estimate_dbfs": -5.206265987648017,
+          "lufs": -21.547677588985664,
+          "crest_db": 20.89756569188384,
+          "rms_window_p90_p10_db": 18.722296589571272,
+          "correlation": 0.4744292502967672,
+          "side_mid_db": -3.6027800759220705,
+          "relative_band_energy_db": [
+            -12.497479576249816,
+            -4.772063590651934,
+            -3.9571327593575427,
+            -6.959634748122636,
+            -21.684627148324207,
+            -36.291646355148536
+          ]
+        },
+        "matched_lufs_readback": -21.04541853132501,
+        "stage": {
+          "material": "vivaldi",
+          "file": "03-e100-w100",
+          "version": "0.3",
+          "stage": "full",
+          "enhance": "100",
+          "warmth": "100",
+          "input_rms": "-26.9999999995",
+          "output_rms": "-27.3949232518",
+          "input_peak": "-3.46082654591",
+          "output_peak": "-5.15078291355",
+          "mean_gr": "0.233010242297",
+          "max_gr": "2.6604169893",
+          "rms_matched_difference": "-19.266277227"
+        },
+        "sha256": "068cf84a4d172575708ffc334f0793bddb558410cfb2bf1fcf3e042d09dfb2e6"
+      }
+    }
+  },
+  "romeo": {
+    "credit": {
+      "artist": "Skidmore College Orchestra; source Musopen",
+      "title": "Tchaikovsky - Romeo and Juliet, overture fantasy, excerpts",
+      "license": "Public-domain performance dedication by Musopen; attribution retained",
+      "license_url": "https://commons.wikimedia.org/wiki/File:Pyotr_Ilyich_Tchaikovsky_-_romeo_and_juliet-_overture-fantasy.ogg",
+      "source": "https://musopen.org/"
+    },
+    "sample_rate": 48000,
+    "bits": 24,
+    "seconds": 12,
+    "selection": "Fixed middle four seconds of each 12-second source region (4\u20138,16\u201320,28\u201332), identical 10-ms cut fades. Full 36 s analysis/render precedes export. No cherry-picked preference selection.",
+    "matching": "One constant file gain to a common BS.1770 K-weighted integrated LUFS target across both versions and all stages for this material. No section or momentary normalization. Offline 4x peak estimate only, no plugin oversampling.",
+    "target_lufs": -23.599503977134486,
+    "input_raw_metrics": {
+      "rms_dbfs": -27.875455100702602,
+      "sample_peak_dbfs": -6.787625354430408,
+      "peak_4x_estimate_dbfs": -6.770831096883487,
+      "lufs": -23.599503977134486,
+      "crest_db": 21.087829746272195,
+      "rms_window_p90_p10_db": 18.90234218264633,
+      "correlation": 0.9983572446699545,
+      "side_mid_db": -20.55898270431566,
+      "relative_band_energy_db": [
+        -10.220151415294206,
+        -2.433039206040035,
+        -6.305724326556668,
+        -10.339665522341239,
+        -21.80711356702101,
+        -31.69525669703787
+      ]
+    },
+    "files": {
+      "Stufendiagnose-0.2/romeo/00-Unbearbeitet.flac": {
+        "version_group": "Stufendiagnose-0.2",
+        "fixed_file_gain_db": 0.0,
+        "raw_metrics": {
+          "rms_dbfs": -27.875455100702602,
+          "sample_peak_dbfs": -6.787625354430408,
+          "peak_4x_estimate_dbfs": -6.770831096883487,
+          "lufs": -23.599503977134486,
+          "crest_db": 21.087829746272195,
+          "rms_window_p90_p10_db": 18.90234218264633,
+          "correlation": 0.9983572446699545,
+          "side_mid_db": -20.55898270431566,
+          "relative_band_energy_db": [
+            -10.220151415294206,
+            -2.433039206040035,
+            -6.305724326556668,
+            -10.339665522341239,
+            -21.80711356702101,
+            -31.69525669703787
+          ]
+        },
+        "matched_lufs_readback": -23.599503930585158,
+        "stage": {},
+        "sha256": "c75fd82d8a8f634bb16194dd947904682d604dafaaa8d78a757d3bdf3eaee9e5"
+      },
+      "Hoervergleiche-0.3/romeo/00-Unbearbeitet.flac": {
+        "version_group": "Hoervergleiche-0.3",
+        "fixed_file_gain_db": 0.0,
+        "raw_metrics": {
+          "rms_dbfs": -27.875455100702602,
+          "sample_peak_dbfs": -6.787625354430408,
+          "peak_4x_estimate_dbfs": -6.770831096883487,
+          "lufs": -23.599503977134486,
+          "crest_db": 21.087829746272195,
+          "rms_window_p90_p10_db": 18.90234218264633,
+          "correlation": 0.9983572446699545,
+          "side_mid_db": -20.55898270431566,
+          "relative_band_energy_db": [
+            -10.220151415294206,
+            -2.433039206040035,
+            -6.305724326556668,
+            -10.339665522341239,
+            -21.80711356702101,
+            -31.69525669703787
+          ]
+        },
+        "matched_lufs_readback": -23.599503930585158,
+        "stage": {},
+        "sha256": "c75fd82d8a8f634bb16194dd947904682d604dafaaa8d78a757d3bdf3eaee9e5"
+      },
+      "Stufendiagnose-0.2/romeo/02-static-50.flac": {
+        "version_group": "Stufendiagnose-0.2",
+        "fixed_file_gain_db": 0.10683673678643402,
+        "raw_metrics": {
+          "rms_dbfs": -28.151756020421814,
+          "sample_peak_dbfs": -6.8728504261889665,
+          "peak_4x_estimate_dbfs": -6.8673230511578955,
+          "lufs": -23.70634071392092,
+          "crest_db": 21.278905594232846,
+          "rms_window_p90_p10_db": 18.335707560655287,
+          "correlation": 0.9979267016718014,
+          "side_mid_db": -19.538421973425685,
+          "relative_band_energy_db": [
+            -9.625930765214513,
+            -2.9970534828838757,
+            -6.064574991712394,
+            -8.844410685186633,
+            -19.754740376746952,
+            -30.311993423426582
+          ]
+        },
+        "matched_lufs_readback": -23.599503991105085,
+        "stage": {
+          "material": "romeo",
+          "file": "02-static-50",
+          "version": "0.2",
+          "stage": "static",
+          "enhance": "50",
+          "warmth": "0",
+          "input_rms": "-26.9999999995",
+          "output_rms": "-27.1713655394",
+          "input_peak": "-5.11232513261",
+          "output_peak": "-5.01181219291",
+          "mean_gr": "0",
+          "max_gr": "0",
+          "rms_matched_difference": "-18.0295683954"
+        },
+        "sha256": "a59949d322b6315814d018f39db90e4eeb49512dc47bbaf2dc2d30348c2615db"
+      },
+      "Stufendiagnose-0.2/romeo/02-eq-50.flac": {
+        "version_group": "Stufendiagnose-0.2",
+        "fixed_file_gain_db": 0.1975218872606277,
+        "raw_metrics": {
+          "rms_dbfs": -28.22167006268716,
+          "sample_peak_dbfs": -7.089115667966748,
+          "peak_4x_estimate_dbfs": -7.083588292935676,
+          "lufs": -23.797025864395113,
+          "crest_db": 21.132554394720415,
+          "rms_window_p90_p10_db": 18.486779160374667,
+          "correlation": 0.9979960619535444,
+          "side_mid_db": -19.66669870930202,
+          "relative_band_energy_db": [
+            -9.693823055919065,
+            -2.941276822112919,
+            -6.0377672723051585,
+            -9.032650861635284,
+            -20.07589667554649,
+            -30.479813400350903
+          ]
+        },
+        "matched_lufs_readback": -23.59950398713202,
+        "stage": {
+          "material": "romeo",
+          "file": "02-eq-50",
+          "version": "0.2",
+          "stage": "eq",
+          "enhance": "50",
+          "warmth": "0",
+          "input_rms": "-26.9999999995",
+          "output_rms": "-27.2331836891",
+          "input_peak": "-5.11232513261",
+          "output_peak": "-5.22729102001",
+          "mean_gr": "0",
+          "max_gr": "0",
+          "rms_matched_difference": "-18.7634663209"
+        },
+        "sha256": "355011926e80c7cdf1efd0cf9cb62f07addbd7bfb3ec4b9c188a94e2f34d6046"
+      },
+      "Stufendiagnose-0.2/romeo/02-clarity-50.flac": {
+        "version_group": "Stufendiagnose-0.2",
+        "fixed_file_gain_db": 0.07939316300391042,
+        "raw_metrics": {
+          "rms_dbfs": -27.926106642164147,
+          "sample_peak_dbfs": -6.883543871753472,
+          "peak_4x_estimate_dbfs": -6.869562405527488,
+          "lufs": -23.678897140138396,
+          "crest_db": 21.042562770410672,
+          "rms_window_p90_p10_db": 18.841617223727955,
+          "correlation": 0.9983967484231046,
+          "side_mid_db": -20.522334735101065,
+          "relative_band_energy_db": [
+            -10.16979454183666,
+            -2.4003236829403933,
+            -6.315607135144682,
+            -10.563159908095798,
+            -21.979424374063385,
+            -31.691783716817422
+          ]
+        },
+        "matched_lufs_readback": -23.59950397456229,
+        "stage": {
+          "material": "romeo",
+          "file": "02-clarity-50",
+          "version": "0.2",
+          "stage": "clarity",
+          "enhance": "50",
+          "warmth": "0",
+          "input_rms": "-26.9999999995",
+          "output_rms": "-27.0602015003",
+          "input_peak": "-5.11232513261",
+          "output_peak": "-5.17121289594",
+          "mean_gr": "0",
+          "max_gr": "0",
+          "rms_matched_difference": "-35.3634660443"
+        },
+        "sha256": "b13c1287c0b6be4ea241afe405189a51910e88aab58ba8d67318d01529f7b24b"
+      },
+      "Stufendiagnose-0.2/romeo/02-polish-50.flac": {
+        "version_group": "Stufendiagnose-0.2",
+        "fixed_file_gain_db": 0.002857769363380669,
+        "raw_metrics": {
+          "rms_dbfs": -27.878839212300655,
+          "sample_peak_dbfs": -6.787660982075979,
+          "peak_4x_estimate_dbfs": -6.770862047003185,
+          "lufs": -23.602361746497866,
+          "crest_db": 21.091178230224674,
+          "rms_window_p90_p10_db": 18.899303136125496,
+          "correlation": 0.9983564728432816,
+          "side_mid_db": -20.55573631078773,
+          "relative_band_energy_db": [
+            -10.215145291217452,
+            -2.423663899988922,
+            -6.341694637807349,
+            -10.312256386333953,
+            -21.80634085495937,
+            -31.691433450424476
+          ]
+        },
+        "matched_lufs_readback": -23.599503970222543,
+        "stage": {
+          "material": "romeo",
+          "file": "02-polish-50",
+          "version": "0.2",
+          "stage": "polish",
+          "enhance": "50",
+          "warmth": "0",
+          "input_rms": "-26.9999999995",
+          "output_rms": "-27.0141722697",
+          "input_peak": "-5.11232513261",
+          "output_peak": "-5.11375499493",
+          "mean_gr": "0",
+          "max_gr": "0",
+          "rms_matched_difference": "-41.57930626"
+        },
+        "sha256": "eea316e9786062c223d40ef55140f0fa6f70b143e5b4a185b6f70a45d437e251"
+      },
+      "Stufendiagnose-0.2/romeo/02-glue-50.flac": {
+        "version_group": "Stufendiagnose-0.2",
+        "fixed_file_gain_db": 2.539686171233555,
+        "raw_metrics": {
+          "rms_dbfs": -30.23203227629262,
+          "sample_peak_dbfs": -8.532820209500263,
+          "peak_4x_estimate_dbfs": -8.516779066209438,
+          "lufs": -26.13919014836804,
+          "crest_db": 21.699212066792356,
+          "rms_window_p90_p10_db": 15.598142929791749,
+          "correlation": 0.9978298017675751,
+          "side_mid_db": -18.828709607166687,
+          "relative_band_energy_db": [
+            -10.051286889781599,
+            -2.612473080687403,
+            -6.044393915373492,
+            -10.166535406571622,
+            -21.230638060223306,
+            -30.943835337035935
+          ]
+        },
+        "matched_lufs_readback": -23.59950398224965,
+        "stage": {
+          "material": "romeo",
+          "file": "02-glue-50",
+          "version": "0.2",
+          "stage": "glue",
+          "enhance": "50",
+          "warmth": "0",
+          "input_rms": "-26.9999999995",
+          "output_rms": "-29.8594995203",
+          "input_peak": "-5.11232513261",
+          "output_peak": "-8.53282005338",
+          "mean_gr": "1.12762373134",
+          "max_gr": "5.21583591421",
+          "rms_matched_difference": "-14.5005179842"
+        },
+        "sha256": "07f88bb8a699fbd5ec76b40178b06bc5c8221d86c24398c405f678ca1cd77b05"
+      },
+      "Stufendiagnose-0.2/romeo/02-warmth-50.flac": {
+        "version_group": "Stufendiagnose-0.2",
+        "fixed_file_gain_db": 0.5282211961917618,
+        "raw_metrics": {
+          "rms_dbfs": -28.641731091368385,
+          "sample_peak_dbfs": -8.475116284071744,
+          "peak_4x_estimate_dbfs": -8.469588909040672,
+          "lufs": -24.127725173326247,
+          "crest_db": 20.16661480729664,
+          "rms_window_p90_p10_db": 18.25959376436844,
+          "correlation": 0.9979222842212695,
+          "side_mid_db": -20.343932900032478,
+          "relative_band_energy_db": [
+            -10.94208335320612,
+            -3.0189485886337137,
+            -5.432693193217888,
+            -9.00953361070009,
+            -21.05910035839798,
+            -30.953599074308965
+          ]
+        },
+        "matched_lufs_readback": -23.59950397171503,
+        "stage": {
+          "material": "romeo",
+          "file": "02-warmth-50",
+          "version": "0.2",
+          "stage": "warmth",
+          "enhance": "0",
+          "warmth": "50",
+          "input_rms": "-26.9999999995",
+          "output_rms": "-27.6445342426",
+          "input_peak": "-5.11232513261",
+          "output_peak": "-5.37847960633",
+          "mean_gr": "0",
+          "max_gr": "0",
+          "rms_matched_difference": "-14.384929191"
+        },
+        "sha256": "568c9445bd204bd50e32cdae0c4cbe672dcb199559a8df9ff240171e186910c5"
+      },
+      "Stufendiagnose-0.2/romeo/02-full-50.flac": {
+        "version_group": "Stufendiagnose-0.2",
+        "fixed_file_gain_db": 2.8052077727505598,
+        "raw_metrics": {
+          "rms_dbfs": -30.748569137334574,
+          "sample_peak_dbfs": -9.390826147616128,
+          "peak_4x_estimate_dbfs": -9.385298772585054,
+          "lufs": -26.404711749885045,
+          "crest_db": 21.357742989718446,
+          "rms_window_p90_p10_db": 15.202260824892598,
+          "correlation": 0.9972406915812001,
+          "side_mid_db": -17.84054037211117,
+          "relative_band_energy_db": [
+            -9.620923565961474,
+            -3.18352941198299,
+            -5.708459807801846,
+            -8.871662268095546,
+            -19.571786586756613,
+            -29.60107405628584
+          ]
+        },
+        "matched_lufs_readback": -23.59950395921355,
+        "stage": {
+          "material": "romeo",
+          "file": "02-full-50",
+          "version": "0.2",
+          "stage": "full",
+          "enhance": "50",
+          "warmth": "20",
+          "input_rms": "-26.9999999995",
+          "output_rms": "-30.2945208023",
+          "input_peak": "-5.11232513261",
+          "output_peak": "-9.390826362",
+          "mean_gr": "1.12762373134",
+          "max_gr": "5.21583591421",
+          "rms_matched_difference": "-12.4840444846"
+        },
+        "sha256": "07dc6f27412f36645b5f40d7af5d053fe68669405b732b0bf1d0d8700ba2fb51"
+      },
+      "Stufendiagnose-0.2/romeo/02-full-100.flac": {
+        "version_group": "Stufendiagnose-0.2",
+        "fixed_file_gain_db": 6.023589819833127,
+        "raw_metrics": {
+          "rms_dbfs": -34.07960575175982,
+          "sample_peak_dbfs": -15.614897947480328,
+          "peak_4x_estimate_dbfs": -15.572064636845349,
+          "lufs": -29.623093796967613,
+          "crest_db": 18.46470780427949,
+          "rms_window_p90_p10_db": 10.196750210831269,
+          "correlation": 0.9875949781126934,
+          "side_mid_db": -15.448699663406371,
+          "relative_band_energy_db": [
+            -11.483136909972579,
+            -5.746476577315124,
+            -4.081350875481304,
+            -6.020482835020777,
+            -16.97351664615324,
+            -27.349948146613073
+          ]
+        },
+        "matched_lufs_readback": -23.599503982047455,
+        "stage": {
+          "material": "romeo",
+          "file": "02-full-100",
+          "version": "0.2",
+          "stage": "full",
+          "enhance": "100",
+          "warmth": "100",
+          "input_rms": "-26.9999999995",
+          "output_rms": "-33.7561468532",
+          "input_peak": "-5.11232513261",
+          "output_peak": "-15.6148975985",
+          "mean_gr": "2.60220861079",
+          "max_gr": "12.0365444174",
+          "rms_matched_difference": "-2.93536442877"
+        },
+        "sha256": "9d7006d7212dfbfa4047a73da2392163e2bb0b97d05d01d30351c4bed285075b"
+      },
+      "Stufendiagnose-0.2/romeo/02-warmth-100.flac": {
+        "version_group": "Stufendiagnose-0.2",
+        "fixed_file_gain_db": 0.8746029288518606,
+        "raw_metrics": {
+          "rms_dbfs": -29.451082512996088,
+          "sample_peak_dbfs": -10.171825027293496,
+          "peak_4x_estimate_dbfs": -10.16453988768398,
+          "lufs": -24.474106905986346,
+          "crest_db": 19.279257485702594,
+          "rms_window_p90_p10_db": 17.930141926210503,
+          "correlation": 0.996305911322268,
+          "side_mid_db": -20.754148584779557,
+          "relative_band_energy_db": [
+            -13.41767908421521,
+            -4.521534416537506,
+            -3.986547221418699,
+            -7.173965125404869,
+            -20.255685332222072,
+            -30.19468656778528
+          ]
+        },
+        "matched_lufs_readback": -23.599503976456944,
+        "stage": {
+          "material": "romeo",
+          "file": "02-warmth-100",
+          "version": "0.2",
+          "stage": "warmth",
+          "enhance": "0",
+          "warmth": "100",
+          "input_rms": "-26.9999999995",
+          "output_rms": "-28.0487843482",
+          "input_peak": "-5.11232513261",
+          "output_peak": "-5.73956479277",
+          "mean_gr": "0",
+          "max_gr": "0",
+          "rms_matched_difference": "-5.81237590414"
+        },
+        "sha256": "a74e3b9e68fe98f5c6ac0c507af3a8563633e3e63deabe8fc017b1e0f300b08b"
+      },
+      "Hoervergleiche-0.3/romeo/03-e25-w0.flac": {
+        "version_group": "Hoervergleiche-0.3",
+        "fixed_file_gain_db": 0.02419305004969985,
+        "raw_metrics": {
+          "rms_dbfs": -27.89696341214671,
+          "sample_peak_dbfs": -6.668109931068111,
+          "peak_4x_estimate_dbfs": -6.65115758371412,
+          "lufs": -23.623697027184186,
+          "crest_db": 21.228853481078602,
+          "rms_window_p90_p10_db": 18.81035453637363,
+          "correlation": 0.9983407705561809,
+          "side_mid_db": -20.421533474402533,
+          "relative_band_energy_db": [
+            -10.182496538551401,
+            -2.462431315852292,
+            -6.266804790081464,
+            -10.306266244536651,
+            -21.69217810279126,
+            -31.532521822993647
+          ]
+        },
+        "matched_lufs_readback": -23.599503980877433,
+        "stage": {
+          "material": "romeo",
+          "file": "03-e25-w0",
+          "version": "0.3",
+          "stage": "enhance",
+          "enhance": "25",
+          "warmth": "0",
+          "input_rms": "-26.9999999995",
+          "output_rms": "-27.1048462367",
+          "input_peak": "-5.11232513261",
+          "output_peak": "-5.39404098761",
+          "mean_gr": "0.0526854569296",
+          "max_gr": "0.604545363856",
+          "rms_matched_difference": "-32.690281496"
+        },
+        "sha256": "d3ac7b19500df2fd50e654d4e7adedefc709545cea90a755dfbc01aad9c4dc88"
+      },
+      "Hoervergleiche-0.3/romeo/03-e50-w0.flac": {
+        "version_group": "Hoervergleiche-0.3",
+        "fixed_file_gain_db": 0.04280026529914238,
+        "raw_metrics": {
+          "rms_dbfs": -27.91297056287918,
+          "sample_peak_dbfs": -6.5483597506101745,
+          "peak_4x_estimate_dbfs": -6.5314843591441925,
+          "lufs": -23.642304242433628,
+          "crest_db": 21.364610812269007,
+          "rms_window_p90_p10_db": 18.718691954075563,
+          "correlation": 0.9983205379420682,
+          "side_mid_db": -20.287104293948104,
+          "relative_band_energy_db": [
+            -10.147136724249009,
+            -2.491482359702783,
+            -6.228687723390993,
+            -10.273229796580488,
+            -21.57969253513228,
+            -31.374234301325146
+          ]
+        },
+        "matched_lufs_readback": -23.599503975945886,
+        "stage": {
+          "material": "romeo",
+          "file": "03-e50-w0",
+          "version": "0.3",
+          "stage": "enhance",
+          "enhance": "50",
+          "warmth": "0",
+          "input_rms": "-26.9999999995",
+          "output_rms": "-27.2003538285",
+          "input_peak": "-5.11232513261",
+          "output_peak": "-5.64646112996",
+          "mean_gr": "0.105370913859",
+          "max_gr": "1.20909072771",
+          "rms_matched_difference": "-26.677338701"
+        },
+        "sha256": "536f7cc7806ed13362bd707f87e9ce1fe38c144155f63569e1cc9ced8bc39efa"
+      },
+      "Hoervergleiche-0.3/romeo/03-e75-w0.flac": {
+        "version_group": "Hoervergleiche-0.3",
+        "fixed_file_gain_db": 0.05583479751969733,
+        "raw_metrics": {
+          "rms_dbfs": -27.923495235818482,
+          "sample_peak_dbfs": -6.428530335135678,
+          "peak_4x_estimate_dbfs": -6.411810569019918,
+          "lufs": -23.655338774654183,
+          "crest_db": 21.494964900682803,
+          "rms_window_p90_p10_db": 18.605157496515375,
+          "correlation": 0.9982965469456668,
+          "side_mid_db": -20.15581296859606,
+          "relative_band_energy_db": [
+            -10.114090675978462,
+            -2.5201273417715173,
+            -6.1914250376022695,
+            -10.240614588781586,
+            -21.469774433853633,
+            -31.220453354083354
+          ]
+        },
+        "matched_lufs_readback": -23.599503976058102,
+        "stage": {
+          "material": "romeo",
+          "file": "03-e75-w0",
+          "version": "0.3",
+          "stage": "enhance",
+          "enhance": "75",
+          "warmth": "0",
+          "input_rms": "-26.9999999995",
+          "output_rms": "-27.2865654523",
+          "input_peak": "-5.11232513261",
+          "output_peak": "-5.89263319794",
+          "mean_gr": "0.158056370789",
+          "max_gr": "1.81363609157",
+          "rms_matched_difference": "-23.1680868787"
+        },
+        "sha256": "268c92881bb82547271984f828d50011906c671e44deab7c6428a7d5bea89741"
+      },
+      "Hoervergleiche-0.3/romeo/03-e100-w0.flac": {
+        "version_group": "Hoervergleiche-0.3",
+        "fixed_file_gain_db": 0.06332159386982994,
+        "raw_metrics": {
+          "rms_dbfs": -27.928567340193045,
+          "sample_peak_dbfs": -6.308701289924741,
+          "peak_4x_estimate_dbfs": -6.2921373609612905,
+          "lufs": -23.662825571004316,
+          "crest_db": 21.6198660502683,
+          "rms_window_p90_p10_db": 18.454365494723042,
+          "correlation": 0.9982688185680474,
+          "side_mid_db": -20.02776044552605,
+          "relative_band_energy_db": [
+            -10.083367961261096,
+            -2.548303170395921,
+            -6.155064046205694,
+            -10.208476435907523,
+            -21.362527642086402,
+            -31.071223102352278
+          ]
+        },
+        "matched_lufs_readback": -23.599503971149804,
+        "stage": {
+          "material": "romeo",
+          "file": "03-e100-w0",
+          "version": "0.3",
+          "stage": "enhance",
+          "enhance": "100",
+          "warmth": "0",
+          "input_rms": "-26.9999999995",
+          "output_rms": "-27.3635510244",
+          "input_peak": "-5.11232513261",
+          "output_peak": "-6.13880526592",
+          "mean_gr": "0.210741827719",
+          "max_gr": "2.41818145543",
+          "rms_matched_difference": "-20.6867654157"
+        },
+        "sha256": "13d09acdf097e7e1d1798322dbf32d0811cd2129b7a4cb337ec36e588dd3e9cf"
+      },
+      "Hoervergleiche-0.3/romeo/03-e0-w25.flac": {
+        "version_group": "Hoervergleiche-0.3",
+        "fixed_file_gain_db": 0.006359866437414041,
+        "raw_metrics": {
+          "rms_dbfs": -27.88462763736462,
+          "sample_peak_dbfs": -6.761848918546041,
+          "peak_4x_estimate_dbfs": -6.745290159874482,
+          "lufs": -23.6058638435719,
+          "crest_db": 21.122778718818584,
+          "rms_window_p90_p10_db": 18.906129170373283,
+          "correlation": 0.9983543667274474,
+          "side_mid_db": -20.548192428009685,
+          "relative_band_energy_db": [
+            -10.213466711794494,
+            -2.442512995627841,
+            -6.291131548379344,
+            -10.325796294355484,
+            -21.798623799378607,
+            -31.686907370194533
+          ]
+        },
+        "matched_lufs_readback": -23.599503966175288,
+        "stage": {
+          "material": "romeo",
+          "file": "03-e0-w25",
+          "version": "0.3",
+          "stage": "warmth",
+          "enhance": "0",
+          "warmth": "25",
+          "input_rms": "-26.9999999995",
+          "output_rms": "-27.0149930205",
+          "input_peak": "-5.11232513261",
+          "output_peak": "-5.17736658521",
+          "mean_gr": "0",
+          "max_gr": "0",
+          "rms_matched_difference": "-37.6770941848"
+        },
+        "sha256": "36c7c2cdf89c1e05c8a6f787dba11a1f00816b3115caef926aca7623e73c6863"
+      },
+      "Hoervergleiche-0.3/romeo/03-e0-w50.flac": {
+        "version_group": "Hoervergleiche-0.3",
+        "fixed_file_gain_db": 0.019657005686045892,
+        "raw_metrics": {
+          "rms_dbfs": -27.90360978541727,
+          "sample_peak_dbfs": -6.775219987742296,
+          "peak_4x_estimate_dbfs": -6.760147697403277,
+          "lufs": -23.61916098282053,
+          "crest_db": 21.128389797674977,
+          "rms_window_p90_p10_db": 18.901305229592936,
+          "correlation": 0.9983439946548975,
+          "side_mid_db": -20.52629360490783,
+          "relative_band_energy_db": [
+            -10.213311383175741,
+            -2.4604100712148815,
+            -6.26106608336867,
+            -10.294184853751995,
+            -21.78048280054091,
+            -31.669055437896382
+          ]
+        },
+        "matched_lufs_readback": -23.599503982360062,
+        "stage": {
+          "material": "romeo",
+          "file": "03-e0-w50",
+          "version": "0.3",
+          "stage": "warmth",
+          "enhance": "0",
+          "warmth": "50",
+          "input_rms": "-26.9999999995",
+          "output_rms": "-27.0388080144",
+          "input_peak": "-5.11232513261",
+          "output_peak": "-5.20181745358",
+          "mean_gr": "0",
+          "max_gr": "0",
+          "rms_matched_difference": "-31.0352523396"
+        },
+        "sha256": "a3942e7803aadcfd37db5a1c1567d1f9f278d7c60941ee52b9308b23d5349d97"
+      },
+      "Hoervergleiche-0.3/romeo/03-e0-w75.flac": {
+        "version_group": "Hoervergleiche-0.3",
+        "fixed_file_gain_db": 0.039748385491670035,
+        "raw_metrics": {
+          "rms_dbfs": -27.932390252771846,
+          "sample_peak_dbfs": -6.82616077837967,
+          "peak_4x_estimate_dbfs": -6.813092696360629,
+          "lufs": -23.639252362626156,
+          "crest_db": 21.106229474392176,
+          "rms_window_p90_p10_db": 18.885510577994925,
+          "correlation": 0.9983234288841719,
+          "side_mid_db": -20.49280501194032,
+          "relative_band_energy_db": [
+            -10.221411314464955,
+            -2.487053772204625,
+            -6.215204866741856,
+            -10.243816721763817,
+            -21.75255249282301,
+            -31.64163816221842
+          ]
+        },
+        "matched_lufs_readback": -23.5995039818224,
+        "stage": {
+          "material": "romeo",
+          "file": "03-e0-w75",
+          "version": "0.3",
+          "stage": "warmth",
+          "enhance": "0",
+          "warmth": "75",
+          "input_rms": "-26.9999999995",
+          "output_rms": "-27.0704622253",
+          "input_peak": "-5.11232513261",
+          "output_peak": "-5.22611051776",
+          "mean_gr": "0",
+          "max_gr": "0",
+          "rms_matched_difference": "-27.0094555393"
+        },
+        "sha256": "2946e76ee035d8859f72e6accc1e115dc8a04b199229b19a40ec37cafcb3b017"
+      },
+      "Hoervergleiche-0.3/romeo/03-e0-w100.flac": {
+        "version_group": "Hoervergleiche-0.3",
+        "fixed_file_gain_db": 0.06594453657118038,
+        "raw_metrics": {
+          "rms_dbfs": -27.970237829282688,
+          "sample_peak_dbfs": -6.909449975291765,
+          "peak_4x_estimate_dbfs": -6.897827934682614,
+          "lufs": -23.665448513705666,
+          "crest_db": 21.06078785399092,
+          "rms_window_p90_p10_db": 18.857737146914264,
+          "correlation": 0.9982903677087792,
+          "side_mid_db": -20.448022789917985,
+          "relative_band_energy_db": [
+            -10.238733067439936,
+            -2.5223597167871596,
+            -6.154315638987687,
+            -10.175149587845134,
+            -21.715411163398443,
+            -31.60531571337842
+          ]
+        },
+        "matched_lufs_readback": -23.599503986754733,
+        "stage": {
+          "material": "romeo",
+          "file": "03-e0-w100",
+          "version": "0.3",
+          "stage": "warmth",
+          "enhance": "0",
+          "warmth": "100",
+          "input_rms": "-26.9999999995",
+          "output_rms": "-27.1086246353",
+          "input_peak": "-5.11232513261",
+          "output_peak": "-5.24973803827",
+          "mean_gr": "0",
+          "max_gr": "0",
+          "rms_matched_difference": "-24.075078305"
+        },
+        "sha256": "d17d60f3dfa3ee9d446c4e0ef4974e73261671afb70d9663e0c921d9fc7f73f1"
+      },
+      "Hoervergleiche-0.3/romeo/03-e50-w20.flac": {
+        "version_group": "Hoervergleiche-0.3",
+        "fixed_file_gain_db": 0.04687426150542606,
+        "raw_metrics": {
+          "rms_dbfs": -27.91899252620607,
+          "sample_peak_dbfs": -6.524317868962751,
+          "peak_4x_estimate_dbfs": -6.5078637715950824,
+          "lufs": -23.64637823863991,
+          "crest_db": 21.39467465724332,
+          "rms_window_p90_p10_db": 18.722273830432265,
+          "correlation": 0.9983189668469926,
+          "side_mid_db": -20.279948934935206,
+          "relative_band_energy_db": [
+            -10.142617747520044,
+            -2.497908571982765,
+            -6.219050983373285,
+            -10.26429170125441,
+            -21.57423406655825,
+            -31.368872824050896
+          ]
+        },
+        "matched_lufs_readback": -23.599503975127174,
+        "stage": {
+          "material": "romeo",
+          "file": "03-e50-w20",
+          "version": "0.3",
+          "stage": "full",
+          "enhance": "50",
+          "warmth": "20",
+          "input_rms": "-26.9999999995",
+          "output_rms": "-27.2106872747",
+          "input_peak": "-5.11232513261",
+          "output_peak": "-5.66489974749",
+          "mean_gr": "0.105370913859",
+          "max_gr": "1.20909072771",
+          "rms_matched_difference": "-26.2709913364"
+        },
+        "sha256": "6ae33c5338dbec62b8d37b13a017e042718b1126a13f238966ada0d9c4686b08"
+      },
+      "Hoervergleiche-0.3/romeo/03-e100-w100.flac": {
+        "version_group": "Hoervergleiche-0.3",
+        "fixed_file_gain_db": 0.12000898091214296,
+        "raw_metrics": {
+          "rms_dbfs": -28.01215434600816,
+          "sample_peak_dbfs": -6.430133364575211,
+          "peak_4x_estimate_dbfs": -6.418824241461469,
+          "lufs": -23.71951295804663,
+          "crest_db": 21.582020981432947,
+          "rms_window_p90_p10_db": 18.373547505973686,
+          "correlation": 0.9982032474539482,
+          "side_mid_db": -19.92900316960523,
+          "relative_band_energy_db": [
+            -10.114215263945699,
+            -2.6286859500799404,
+            -6.022640706455075,
+            -10.063344663371739,
+            -21.28283845113511,
+            -30.993153801619627
+          ]
+        },
+        "matched_lufs_readback": -23.59950398688334,
+        "stage": {
+          "material": "romeo",
+          "file": "03-e100-w100",
+          "version": "0.3",
+          "stage": "full",
+          "enhance": "100",
+          "warmth": "100",
+          "input_rms": "-26.9999999995",
+          "output_rms": "-27.4572772363",
+          "input_peak": "-5.11232513261",
+          "output_peak": "-6.2344263102",
+          "mean_gr": "0.210741827719",
+          "max_gr": "2.41818145543",
+          "rms_matched_difference": "-18.5383133484"
+        },
+        "sha256": "2d1ca524ab57ca6244b9ad8f4ce66d56d9f476a6e32b2dd71d23c691f0b98093"
+      }
+    }
+  },
+  "beethoven-denselearn": {
+    "credit": {
+      "artist": "Fulda Symphonic Orchestra, Conductor: Simon Schindler; Performer: Rebekka Herrmann (violine), Kristina Rill (viola)",
+      "title": "Beethoven - Symphonie Nr. 5 c-moll, op. 67, excerpts from I and II",
+      "license": "(O) EFF Open Audio License v1.0",
+      "license_url": "https://web.archive.org/web/20070208085151id_/http://www.eff.org/IP/Open_licenses/20010421_eff_oal_1.0.html",
+      "source": "http://www-plan.cs.colorado.edu/henkel/fso/index-en.html"
+    },
+    "sample_rate": 48000,
+    "bits": 24,
+    "seconds": 12,
+    "selection": "Fixed middle four seconds of each 12-second source region (4\u20138,16\u201320,28\u201332), identical 10-ms cut fades. Full 36 s analysis/render precedes export. No cherry-picked preference selection.",
+    "matching": "One constant file gain to a common BS.1770 K-weighted integrated LUFS target across both versions and all stages for this material. No section or momentary normalization. Offline 4x peak estimate only, no plugin oversampling.",
+    "target_lufs": -26.26989304698147,
+    "input_raw_metrics": {
+      "rms_dbfs": -28.891071546777603,
+      "sample_peak_dbfs": -10.120391629089486,
+      "peak_4x_estimate_dbfs": -10.090185982112024,
+      "lufs": -26.26989304698147,
+      "crest_db": 18.77067991768812,
+      "rms_window_p90_p10_db": 14.818009387057558,
+      "correlation": 0.8594684111298141,
+      "side_mid_db": -11.145930593467533,
+      "relative_band_energy_db": [
+        -5.366083507931809,
+        -3.2832774854146978,
+        -7.093656430452496,
+        -13.796721214607754,
+        -25.73113599222794,
+        -38.667868788778435
+      ]
+    },
+    "files": {
+      "Stufendiagnose-0.2/beethoven-denselearn/00-Unbearbeitet.flac": {
+        "version_group": "Stufendiagnose-0.2",
+        "fixed_file_gain_db": 0.0,
+        "raw_metrics": {
+          "rms_dbfs": -28.891071546777603,
+          "sample_peak_dbfs": -10.120391629089486,
+          "peak_4x_estimate_dbfs": -10.090185982112024,
+          "lufs": -26.26989304698147,
+          "crest_db": 18.77067991768812,
+          "rms_window_p90_p10_db": 14.818009387057558,
+          "correlation": 0.8594684111298141,
+          "side_mid_db": -11.145930593467533,
+          "relative_band_energy_db": [
+            -5.366083507931809,
+            -3.2832774854146978,
+            -7.093656430452496,
+            -13.796721214607754,
+            -25.73113599222794,
+            -38.667868788778435
+          ]
+        },
+        "matched_lufs_readback": -26.26989304793097,
+        "stage": {},
+        "sha256": "e3b6de2d587fb758450cb398293c6e54937ec135ea78efdb4dce16d19ce227db"
+      },
+      "Hoervergleiche-0.3/beethoven-denselearn/00-Unbearbeitet.flac": {
+        "version_group": "Hoervergleiche-0.3",
+        "fixed_file_gain_db": 0.0,
+        "raw_metrics": {
+          "rms_dbfs": -28.891071546777603,
+          "sample_peak_dbfs": -10.120391629089486,
+          "peak_4x_estimate_dbfs": -10.090185982112024,
+          "lufs": -26.26989304698147,
+          "crest_db": 18.77067991768812,
+          "rms_window_p90_p10_db": 14.818009387057558,
+          "correlation": 0.8594684111298141,
+          "side_mid_db": -11.145930593467533,
+          "relative_band_energy_db": [
+            -5.366083507931809,
+            -3.2832774854146978,
+            -7.093656430452496,
+            -13.796721214607754,
+            -25.73113599222794,
+            -38.667868788778435
+          ]
+        },
+        "matched_lufs_readback": -26.26989304793097,
+        "stage": {},
+        "sha256": "e3b6de2d587fb758450cb398293c6e54937ec135ea78efdb4dce16d19ce227db"
+      },
+      "Stufendiagnose-0.2/beethoven-denselearn/02-static-50.flac": {
+        "version_group": "Stufendiagnose-0.2",
+        "fixed_file_gain_db": 0.286647878681606,
+        "raw_metrics": {
+          "rms_dbfs": -29.3277149432283,
+          "sample_peak_dbfs": -10.164689215714905,
+          "peak_4x_estimate_dbfs": -10.131717605231973,
+          "lufs": -26.556540925663075,
+          "crest_db": 19.163025727513396,
+          "rms_window_p90_p10_db": 15.231524806775585,
+          "correlation": 0.8580768332512216,
+          "side_mid_db": -11.113043939049842,
+          "relative_band_energy_db": [
+            -5.2221481561737795,
+            -3.820743080305136,
+            -6.622513140111851,
+            -12.0471801674831,
+            -23.558371793887964,
+            -37.1719332310813
+          ]
+        },
+        "matched_lufs_readback": -26.269893043570278,
+        "stage": {
+          "material": "beethoven-denselearn",
+          "file": "02-static-50",
+          "version": "0.2",
+          "stage": "static",
+          "enhance": "50",
+          "warmth": "0",
+          "input_rms": "-26.9999998883",
+          "output_rms": "-27.5976790904",
+          "input_peak": "-3.7077862423",
+          "output_peak": "-4.14232177811",
+          "mean_gr": "0",
+          "max_gr": "0",
+          "rms_matched_difference": "-19.1113636084"
+        },
+        "sha256": "0508d0ce8983de2ee734b739efb07b69e971091c21bbbb981d0727928f9533b7"
+      },
+      "Stufendiagnose-0.2/beethoven-denselearn/02-eq-50.flac": {
+        "version_group": "Stufendiagnose-0.2",
+        "fixed_file_gain_db": 0.3096634226169215,
+        "raw_metrics": {
+          "rms_dbfs": -29.344646345766275,
+          "sample_peak_dbfs": -10.195972486434393,
+          "peak_4x_estimate_dbfs": -10.160301135421692,
+          "lufs": -26.57955646959839,
+          "crest_db": 19.148673859331883,
+          "rms_window_p90_p10_db": 15.231832521917678,
+          "correlation": 0.8580984711123615,
+          "side_mid_db": -11.113506766356887,
+          "relative_band_energy_db": [
+            -5.226562450814836,
+            -3.8073834793523615,
+            -6.621412125586385,
+            -12.10653980356069,
+            -23.731179720177742,
+            -37.379723862209836
+          ]
+        },
+        "matched_lufs_readback": -26.26989305774221,
+        "stage": {
+          "material": "beethoven-denselearn",
+          "file": "02-eq-50",
+          "version": "0.2",
+          "stage": "eq",
+          "enhance": "50",
+          "warmth": "0",
+          "input_rms": "-26.9999998883",
+          "output_rms": "-27.6107922569",
+          "input_peak": "-3.7077862423",
+          "output_peak": "-4.16027041338",
+          "mean_gr": "0",
+          "max_gr": "0",
+          "rms_matched_difference": "-19.5095539645"
+        },
+        "sha256": "7c604da905b03ed300a25fa957e488d63b3cc49fd9e23a85d9d6c516d17f0b33"
+      },
+      "Stufendiagnose-0.2/beethoven-denselearn/02-clarity-50.flac": {
+        "version_group": "Stufendiagnose-0.2",
+        "fixed_file_gain_db": 0.00846179225130328,
+        "raw_metrics": {
+          "rms_dbfs": -28.896132024550365,
+          "sample_peak_dbfs": -10.134761875068225,
+          "peak_4x_estimate_dbfs": -10.09703679892618,
+          "lufs": -26.278354839232772,
+          "crest_db": 18.76137014948214,
+          "rms_window_p90_p10_db": 14.81085298869208,
+          "correlation": 0.8595262387120861,
+          "side_mid_db": -11.147699404412272,
+          "relative_band_energy_db": [
+            -5.361258308425738,
+            -3.279318271990181,
+            -7.099977524783238,
+            -13.84386551149126,
+            -25.758616976576988,
+            -38.6706209927109
+          ]
+        },
+        "matched_lufs_readback": -26.26989303577714,
+        "stage": {
+          "material": "beethoven-denselearn",
+          "file": "02-clarity-50",
+          "version": "0.2",
+          "stage": "clarity",
+          "enhance": "50",
+          "warmth": "0",
+          "input_rms": "-26.9999998883",
+          "output_rms": "-27.0029235617",
+          "input_peak": "-3.7077862423",
+          "output_peak": "-3.70779328067",
+          "mean_gr": "0",
+          "max_gr": "0",
+          "rms_matched_difference": "-54.4789735784"
+        },
+        "sha256": "f7f065c90f78a011540134acba89571f8f94d781577e82fbc2abf5a2fe4fc69d"
+      },
+      "Stufendiagnose-0.2/beethoven-denselearn/02-polish-50.flac": {
+        "version_group": "Stufendiagnose-0.2",
+        "fixed_file_gain_db": 0.0009744464710834677,
+        "raw_metrics": {
+          "rms_dbfs": -28.891959144112974,
+          "sample_peak_dbfs": -10.122622155784335,
+          "peak_4x_estimate_dbfs": -10.091713139176633,
+          "lufs": -26.270867493452553,
+          "crest_db": 18.769336988328636,
+          "rms_window_p90_p10_db": 14.817581942999684,
+          "correlation": 0.8594961419926326,
+          "side_mid_db": -11.14672133824338,
+          "relative_band_energy_db": [
+            -5.364515301210021,
+            -3.281011064186758,
+            -7.103763617849449,
+            -13.785876294899559,
+            -25.73193783807799,
+            -38.6669978187143
+          ]
+        },
+        "matched_lufs_readback": -26.26989304875294,
+        "stage": {
+          "material": "beethoven-denselearn",
+          "file": "02-polish-50",
+          "version": "0.2",
+          "stage": "polish",
+          "enhance": "50",
+          "warmth": "0",
+          "input_rms": "-26.9999998883",
+          "output_rms": "-27.0007945749",
+          "input_peak": "-3.7077862423",
+          "output_peak": "-3.71547633724",
+          "mean_gr": "0",
+          "max_gr": "0",
+          "rms_matched_difference": "-52.7961503455"
+        },
+        "sha256": "23ddf879229873c4745ed95cb084bc4ac323a939f5cf4ca4f2983caf44415419"
+      },
+      "Stufendiagnose-0.2/beethoven-denselearn/02-glue-50.flac": {
+        "version_group": "Stufendiagnose-0.2",
+        "fixed_file_gain_db": 0.7770139659040538,
+        "raw_metrics": {
+          "rms_dbfs": -29.61714057150705,
+          "sample_peak_dbfs": -11.33207035395312,
+          "peak_4x_estimate_dbfs": -11.284164421471681,
+          "lufs": -27.046907012885523,
+          "crest_db": 18.28507021755393,
+          "rms_window_p90_p10_db": 13.859522079325043,
+          "correlation": 0.8527048349288435,
+          "side_mid_db": -10.937421101280462,
+          "relative_band_energy_db": [
+            -5.643043088156812,
+            -3.164926939259277,
+            -6.968614300046816,
+            -13.85989635841167,
+            -25.91614510427135,
+            -38.79197590907942
+          ]
+        },
+        "matched_lufs_readback": -26.269893047486693,
+        "stage": {
+          "material": "beethoven-denselearn",
+          "file": "02-glue-50",
+          "version": "0.2",
+          "stage": "glue",
+          "enhance": "50",
+          "warmth": "0",
+          "input_rms": "-26.9999998883",
+          "output_rms": "-28.7346832182",
+          "input_peak": "-3.7077862423",
+          "output_peak": "-7.03581879496",
+          "mean_gr": "0.48649705586",
+          "max_gr": "4.05295465155",
+          "rms_matched_difference": "-16.2845322126"
+        },
+        "sha256": "d827cfcf340e1d6299293ff71ecb18e097ddff311a184efe1d591dedad485a97"
+      },
+      "Stufendiagnose-0.2/beethoven-denselearn/02-warmth-50.flac": {
+        "version_group": "Stufendiagnose-0.2",
+        "fixed_file_gain_db": 0.43798073878566157,
+        "raw_metrics": {
+          "rms_dbfs": -29.368570610859393,
+          "sample_peak_dbfs": -10.293782887660985,
+          "peak_4x_estimate_dbfs": -10.250994157074935,
+          "lufs": -26.70787378576713,
+          "crest_db": 19.07478772319841,
+          "rms_window_p90_p10_db": 14.440511621749277,
+          "correlation": 0.8534419072761268,
+          "side_mid_db": -10.970527947662198,
+          "relative_band_energy_db": [
+            -5.718682561333326,
+            -3.4104019604407716,
+            -6.52580714062177,
+            -12.982084621149886,
+            -25.252238896378373,
+            -38.190433119539485
+          ]
+        },
+        "matched_lufs_readback": -26.26989306162209,
+        "stage": {
+          "material": "beethoven-denselearn",
+          "file": "02-warmth-50",
+          "version": "0.2",
+          "stage": "warmth",
+          "enhance": "0",
+          "warmth": "50",
+          "input_rms": "-26.9999998883",
+          "output_rms": "-27.762491188",
+          "input_peak": "-3.7077862423",
+          "output_peak": "-5.306048994",
+          "mean_gr": "0",
+          "max_gr": "0",
+          "rms_matched_difference": "-17.9673411413"
+        },
+        "sha256": "28f9dc4ecc32bb55ccde87ccb304f9195a4a7f93c8d134e2ff0a1dd5ad8206fd"
+      },
+      "Stufendiagnose-0.2/beethoven-denselearn/02-full-50.flac": {
+        "version_group": "Stufendiagnose-0.2",
+        "fixed_file_gain_db": 1.1157569097266737,
+        "raw_metrics": {
+          "rms_dbfs": -30.146060953416463,
+          "sample_peak_dbfs": -11.412850039943175,
+          "peak_4x_estimate_dbfs": -11.379322367552254,
+          "lufs": -27.385649956708143,
+          "crest_db": 18.73321091347329,
+          "rms_window_p90_p10_db": 13.990712919627338,
+          "correlation": 0.8510223621630204,
+          "side_mid_db": -10.897162905016595,
+          "relative_band_energy_db": [
+            -5.530057371956748,
+            -3.6821603833734957,
+            -6.461606705891102,
+            -12.101123971753855,
+            -23.886432838333917,
+            -37.445448862302314
+          ]
+        },
+        "matched_lufs_readback": -26.26989305219389,
+        "stage": {
+          "material": "beethoven-denselearn",
+          "file": "02-full-50",
+          "version": "0.2",
+          "stage": "full",
+          "enhance": "50",
+          "warmth": "20",
+          "input_rms": "-26.9999998883",
+          "output_rms": "-29.4496403477",
+          "input_peak": "-3.7077862423",
+          "output_peak": "-7.94224588257",
+          "mean_gr": "0.48649705586",
+          "max_gr": "4.05295465155",
+          "rms_matched_difference": "-13.9461258347"
+        },
+        "sha256": "4e927769e8a8dfb49cab78fb2b798150398d11824dbc791fa916a28b3572cf24"
+      },
+      "Stufendiagnose-0.2/beethoven-denselearn/02-full-100.flac": {
+        "version_group": "Stufendiagnose-0.2",
+        "fixed_file_gain_db": 2.4840011834369626,
+        "raw_metrics": {
+          "rms_dbfs": -32.09248239446239,
+          "sample_peak_dbfs": -13.514281765290763,
+          "peak_4x_estimate_dbfs": -13.504110076371276,
+          "lufs": -28.75389423041843,
+          "crest_db": 18.578200629171626,
+          "rms_window_p90_p10_db": 11.744359202243679,
+          "correlation": 0.8298991933936468,
+          "side_mid_db": -10.306788246507892,
+          "relative_band_energy_db": [
+            -7.180568053630141,
+            -4.95713936795145,
+            -4.568323740012819,
+            -8.79516270327891,
+            -21.13314293096721,
+            -35.46341226646785
+          ]
+        },
+        "matched_lufs_readback": -26.2698930543371,
+        "stage": {
+          "material": "beethoven-denselearn",
+          "file": "02-full-100",
+          "version": "0.2",
+          "stage": "full",
+          "enhance": "100",
+          "warmth": "100",
+          "input_rms": "-26.9999998883",
+          "output_rms": "-32.6469696381",
+          "input_peak": "-3.7077862423",
+          "output_peak": "-12.8536293284",
+          "mean_gr": "1.12268551352",
+          "max_gr": "9.3529722728",
+          "rms_matched_difference": "-3.8761094959"
+        },
+        "sha256": "b8622d59ba9ccce821c347af1dafdca3667658d86e1bffcdf3dc43ff0aa172cb"
+      },
+      "Stufendiagnose-0.2/beethoven-denselearn/02-warmth-100.flac": {
+        "version_group": "Stufendiagnose-0.2",
+        "fixed_file_gain_db": 1.1624933990567143,
+        "raw_metrics": {
+          "rms_dbfs": -30.385061846033494,
+          "sample_peak_dbfs": -10.737246123825297,
+          "peak_4x_estimate_dbfs": -10.730254926831208,
+          "lufs": -27.432386446038183,
+          "crest_db": 19.647815722208193,
+          "rms_window_p90_p10_db": 13.675615735385225,
+          "correlation": 0.8369915076710881,
+          "side_mid_db": -10.497915246579993,
+          "relative_band_energy_db": [
+            -6.998541209065755,
+            -3.9323009099288337,
+            -5.026685501038916,
+            -11.092501857067283,
+            -24.197945790923438,
+            -37.16806952472127
+          ]
+        },
+        "matched_lufs_readback": -26.26989305503185,
+        "stage": {
+          "material": "beethoven-denselearn",
+          "file": "02-warmth-100",
+          "version": "0.2",
+          "stage": "warmth",
+          "enhance": "0",
+          "warmth": "100",
+          "input_rms": "-26.9999998883",
+          "output_rms": "-29.0552500922",
+          "input_peak": "-3.7077862423",
+          "output_peak": "-7.58309024087",
+          "mean_gr": "0",
+          "max_gr": "0",
+          "rms_matched_difference": "-7.86683324354"
+        },
+        "sha256": "186d1e2114fe07f6ff409713a0eee932a95ac5e903d00de66d3c2697c7030855"
+      },
+      "Hoervergleiche-0.3/beethoven-denselearn/03-e25-w0.flac": {
+        "version_group": "Hoervergleiche-0.3",
+        "fixed_file_gain_db": -0.03999722323690236,
+        "raw_metrics": {
+          "rms_dbfs": -28.85312033010618,
+          "sample_peak_dbfs": -10.09244119777552,
+          "peak_4x_estimate_dbfs": -10.0447102906249,
+          "lufs": -26.229895823744567,
+          "crest_db": 18.760679132330665,
+          "rms_window_p90_p10_db": 14.813193353478237,
+          "correlation": 0.859389273254376,
+          "side_mid_db": -11.143407113968527,
+          "relative_band_energy_db": [
+            -5.372030550096618,
+            -3.2806047745088165,
+            -7.091462478325818,
+            -13.79560575253975,
+            -25.73223837093204,
+            -38.66813459682329
+          ]
+        },
+        "matched_lufs_readback": -26.269893030141052,
+        "stage": {
+          "material": "beethoven-denselearn",
+          "file": "03-e25-w0",
+          "version": "0.3",
+          "stage": "enhance",
+          "enhance": "25",
+          "warmth": "0",
+          "input_rms": "-26.9999998883",
+          "output_rms": "-27.035362034",
+          "input_peak": "-3.7077862423",
+          "output_peak": "-3.88161900412",
+          "mean_gr": "0.0117800826598",
+          "max_gr": "0.317646004011",
+          "rms_matched_difference": "-39.87113254"
+        },
+        "sha256": "451e1486b218dfd18d4a65b65f2df62ea9954035215931c29ac0ba3f8e39d6e0"
+      },
+      "Hoervergleiche-0.3/beethoven-denselearn/03-e50-w0.flac": {
+        "version_group": "Hoervergleiche-0.3",
+        "fixed_file_gain_db": -0.08003502364246984,
+        "raw_metrics": {
+          "rms_dbfs": -28.815115437286156,
+          "sample_peak_dbfs": -10.046965486815381,
+          "peak_4x_estimate_dbfs": -9.999234314066458,
+          "lufs": -26.189858023339,
+          "crest_db": 18.76814995047078,
+          "rms_window_p90_p10_db": 14.808377547397683,
+          "correlation": 0.8593106654899086,
+          "side_mid_db": -11.14090169168908,
+          "relative_band_energy_db": [
+            -5.377946849810477,
+            -3.2779502098550077,
+            -7.089285943992364,
+            -13.794498816696745,
+            -25.733335432607866,
+            -38.668400655515356
+          ]
+        },
+        "matched_lufs_readback": -26.269893065300348,
+        "stage": {
+          "material": "beethoven-denselearn",
+          "file": "03-e50-w0",
+          "version": "0.3",
+          "stage": "enhance",
+          "enhance": "50",
+          "warmth": "0",
+          "input_rms": "-26.9999998883",
+          "output_rms": "-27.0689500452",
+          "input_peak": "-3.7077862423",
+          "output_peak": "-4.05545176593",
+          "mean_gr": "0.0235601653197",
+          "max_gr": "0.635292008021",
+          "rms_matched_difference": "-33.8884209919"
+        },
+        "sha256": "bcb5d9531783ee1c8e2b697437764193da77d0557ed9245822414a2590018164"
+      },
+      "Hoervergleiche-0.3/beethoven-denselearn/03-e75-w0.flac": {
+        "version_group": "Hoervergleiche-0.3",
+        "fixed_file_gain_db": -0.1201131126257664,
+        "raw_metrics": {
+          "rms_dbfs": -28.77705720371275,
+          "sample_peak_dbfs": -10.00148919432424,
+          "peak_4x_estimate_dbfs": -9.953758704328626,
+          "lufs": -26.149779934355703,
+          "crest_db": 18.775568009388515,
+          "rms_window_p90_p10_db": 14.803561952542648,
+          "correlation": 0.8592325859869249,
+          "side_mid_db": -11.13841424373074,
+          "relative_band_energy_db": [
+            -5.383832384549429,
+            -3.275313717079266,
+            -7.08712674106227,
+            -13.793400367434419,
+            -25.734427171188262,
+            -38.668666817791895
+          ]
+        },
+        "matched_lufs_readback": -26.269893041455013,
+        "stage": {
+          "material": "beethoven-denselearn",
+          "file": "03-e75-w0",
+          "version": "0.3",
+          "stage": "enhance",
+          "enhance": "75",
+          "warmth": "0",
+          "input_rms": "-26.9999998883",
+          "output_rms": "-27.1007949385",
+          "input_peak": "-3.7077862423",
+          "output_peak": "-4.22928452774",
+          "mean_gr": "0.0353402479795",
+          "max_gr": "0.952938012032",
+          "rms_matched_difference": "-30.4052558893"
+        },
+        "sha256": "d60b1be7e09501e9e245d880e7f2f4d35475fbeb4e90c2fcca964790bfb6ddcc"
+      },
+      "Hoervergleiche-0.3/beethoven-denselearn/03-e100-w0.flac": {
+        "version_group": "Hoervergleiche-0.3",
+        "fixed_file_gain_db": -0.16023120740988617,
+        "raw_metrics": {
+          "rms_dbfs": -28.738945958910627,
+          "sample_peak_dbfs": -9.9560135662156,
+          "peak_4x_estimate_dbfs": -9.90828265871989,
+          "lufs": -26.109661839571583,
+          "crest_db": 18.782932392695027,
+          "rms_window_p90_p10_db": 14.79874656231624,
+          "correlation": 0.8591550329229254,
+          "side_mid_db": -11.135944686967738,
+          "relative_band_energy_db": [
+            -5.389687138287547,
+            -3.27269522261002,
+            -7.084984773461269,
+            -13.7923103668941,
+            -25.735513593906493,
+            -38.66893316638267
+          ]
+        },
+        "matched_lufs_readback": -26.26989302829999,
+        "stage": {
+          "material": "beethoven-denselearn",
+          "file": "03-e100-w0",
+          "version": "0.3",
+          "stage": "enhance",
+          "enhance": "100",
+          "warmth": "0",
+          "input_rms": "-26.9999998883",
+          "output_rms": "-27.1309280097",
+          "input_peak": "-3.7077862423",
+          "output_peak": "-4.40311728956",
+          "mean_gr": "0.0471203306393",
+          "max_gr": "1.27058401604",
+          "rms_matched_difference": "-27.9458923947"
+        },
+        "sha256": "2a9408fb173b2645a8723808d0c17e18066482b5687e4c6de923c4811d93d5ee"
+      },
+      "Hoervergleiche-0.3/beethoven-denselearn/03-e0-w25.flac": {
+        "version_group": "Hoervergleiche-0.3",
+        "fixed_file_gain_db": 0.005303438254191661,
+        "raw_metrics": {
+          "rms_dbfs": -28.89814337409843,
+          "sample_peak_dbfs": -10.100264782015032,
+          "peak_4x_estimate_dbfs": -10.09473740698396,
+          "lufs": -26.27519648523566,
+          "crest_db": 18.797878592083396,
+          "rms_window_p90_p10_db": 14.82292186268926,
+          "correlation": 0.859337580651224,
+          "side_mid_db": -11.141954162228638,
+          "relative_band_energy_db": [
+            -5.375074529913705,
+            -3.28378896779056,
+            -7.08207384525235,
+            -13.783168236527345,
+            -25.724086786347854,
+            -38.66107729914085
+          ]
+        },
+        "matched_lufs_readback": -26.269893056990153,
+        "stage": {
+          "material": "beethoven-denselearn",
+          "file": "03-e0-w25",
+          "version": "0.3",
+          "stage": "warmth",
+          "enhance": "0",
+          "warmth": "25",
+          "input_rms": "-26.9999998883",
+          "output_rms": "-27.0150670669",
+          "input_peak": "-3.7077862423",
+          "output_peak": "-3.84981190914",
+          "mean_gr": "0",
+          "max_gr": "0",
+          "rms_matched_difference": "-39.2860332615"
+        },
+        "sha256": "938649ad861bd8614bfe878a05694074cd46e52bb35833151775559f4079fd70"
+      },
+      "Hoervergleiche-0.3/beethoven-denselearn/03-e0-w50.flac": {
+        "version_group": "Hoervergleiche-0.3",
+        "fixed_file_gain_db": 0.014276161710672142,
+        "raw_metrics": {
+          "rms_dbfs": -28.910314432366864,
+          "sample_peak_dbfs": -10.07786404075745,
+          "peak_4x_estimate_dbfs": -10.07233666572638,
+          "lufs": -26.28416920869214,
+          "crest_db": 18.832450391609413,
+          "rms_window_p90_p10_db": 14.82653739456783,
+          "correlation": 0.8591043055548652,
+          "side_mid_db": -11.134896148361701,
+          "relative_band_energy_db": [
+            -5.38965290445085,
+            -3.2856330040210135,
+            -7.061459424801829,
+            -13.759173377000382,
+            -25.711826394799537,
+            -38.649248722208455
+          ]
+        },
+        "matched_lufs_readback": -26.269893045440615,
+        "stage": {
+          "material": "beethoven-denselearn",
+          "file": "03-e0-w50",
+          "version": "0.3",
+          "stage": "warmth",
+          "enhance": "0",
+          "warmth": "50",
+          "input_rms": "-26.9999998883",
+          "output_rms": "-27.0403778581",
+          "input_peak": "-3.7077862423",
+          "output_peak": "-4.01459175597",
+          "mean_gr": "0",
+          "max_gr": "0",
+          "rms_matched_difference": "-32.4168314726"
+        },
+        "sha256": "724c6e438614c34e9550918aee9becdd39833321b7b2335c9c4225cd74b74c44"
+      },
+      "Hoervergleiche-0.3/beethoven-denselearn/03-e0-w75.flac": {
+        "version_group": "Hoervergleiche-0.3",
+        "fixed_file_gain_db": 0.02708342466424085,
+        "raw_metrics": {
+          "rms_dbfs": -28.927962466940123,
+          "sample_peak_dbfs": -10.05593861660487,
+          "peak_4x_estimate_dbfs": -10.050411241573798,
+          "lufs": -26.29697647164571,
+          "crest_db": 18.872023850335257,
+          "rms_window_p90_p10_db": 14.827566882411052,
+          "correlation": 0.8587496232391834,
+          "side_mid_db": -11.124176980089214,
+          "relative_band_energy_db": [
+            -5.410393299940372,
+            -3.2892920908035563,
+            -7.030416500450114,
+            -13.723231930586104,
+            -25.693905657017368,
+            -38.63197138587091
+          ]
+        },
+        "matched_lufs_readback": -26.269893049384702,
+        "stage": {
+          "material": "beethoven-denselearn",
+          "file": "03-e0-w75",
+          "version": "0.3",
+          "stage": "warmth",
+          "enhance": "0",
+          "warmth": "75",
+          "input_rms": "-26.9999998883",
+          "output_rms": "-27.0761183844",
+          "input_peak": "-3.7077862423",
+          "output_peak": "-4.19341216407",
+          "mean_gr": "0",
+          "max_gr": "0",
+          "rms_matched_difference": "-28.2526897793"
+        },
+        "sha256": "81824004ca8d85fa83a95c7906c1dbac4f354fa003e26c76695e0bc4d74b5426"
+      },
+      "Hoervergleiche-0.3/beethoven-denselearn/03-e0-w100.flac": {
+        "version_group": "Hoervergleiche-0.3",
+        "fixed_file_gain_db": 0.04368964453356483,
+        "raw_metrics": {
+          "rms_dbfs": -28.951191869264928,
+          "sample_peak_dbfs": -10.036876132081185,
+          "peak_4x_estimate_dbfs": -10.031348757050116,
+          "lufs": -26.313582691515034,
+          "crest_db": 18.914315737183742,
+          "rms_window_p90_p10_db": 14.824948997401751,
+          "correlation": 0.8582584850302017,
+          "side_mid_db": -11.109338129486135,
+          "relative_band_energy_db": [
+            -5.437684174270114,
+            -3.295169330919209,
+            -6.988064157577477,
+            -13.674451424269023,
+            -25.67015306686923,
+            -38.6091095646353
+          ]
+        },
+        "matched_lufs_readback": -26.2698930479512,
+        "stage": {
+          "material": "beethoven-denselearn",
+          "file": "03-e0-w100",
+          "version": "0.3",
+          "stage": "warmth",
+          "enhance": "0",
+          "warmth": "100",
+          "input_rms": "-26.9999998883",
+          "output_rms": "-27.1219487364",
+          "input_peak": "-3.7077862423",
+          "output_peak": "-4.38171894148",
+          "mean_gr": "0",
+          "max_gr": "0",
+          "rms_matched_difference": "-25.2432389182"
+        },
+        "sha256": "29d8f7a7b5994cfbdbd1d137076768e1005522ac883818db660d1cf2e8a14c26"
+      },
+      "Hoervergleiche-0.3/beethoven-denselearn/03-e50-w20.flac": {
+        "version_group": "Hoervergleiche-0.3",
+        "fixed_file_gain_db": -0.0760779647017813,
+        "raw_metrics": {
+          "rms_dbfs": -28.820376150044925,
+          "sample_peak_dbfs": -10.051806218695296,
+          "peak_4x_estimate_dbfs": -10.00551064702056,
+          "lufs": -26.193815082279688,
+          "crest_db": 18.76856993134963,
+          "rms_window_p90_p10_db": 14.812366662937933,
+          "correlation": 0.8592131267359416,
+          "side_mid_db": -11.137935079614733,
+          "relative_band_energy_db": [
+            -5.384705115993308,
+            -3.2782796474616944,
+            -7.080710768911952,
+            -13.784451177070249,
+            -25.728095937980804,
+            -38.66335525684128
+          ]
+        },
+        "matched_lufs_readback": -26.269893050147655,
+        "stage": {
+          "material": "beethoven-denselearn",
+          "file": "03-e50-w20",
+          "version": "0.3",
+          "stage": "full",
+          "enhance": "50",
+          "warmth": "20",
+          "input_rms": "-26.9999998883",
+          "output_rms": "-27.0799937182",
+          "input_peak": "-3.7077862423",
+          "output_peak": "-4.16687477853",
+          "mean_gr": "0.0235601653197",
+          "max_gr": "0.635292008021",
+          "rms_matched_difference": "-32.9784036307"
+        },
+        "sha256": "675efe4ca9912eeb3fdba3be740ee5f09ded18a4feee230a8094f5df78461abb"
+      },
+      "Hoervergleiche-0.3/beethoven-denselearn/03-e100-w100.flac": {
+        "version_group": "Hoervergleiche-0.3",
+        "fixed_file_gain_db": -0.11670935838956709,
+        "raw_metrics": {
+          "rms_dbfs": -28.798763661348588,
+          "sample_peak_dbfs": -9.912709001014072,
+          "peak_4x_estimate_dbfs": -9.900904956280772,
+          "lufs": -26.153183688591902,
+          "crest_db": 18.886054660334516,
+          "rms_window_p90_p10_db": 14.80569992566338,
+          "correlation": 0.8579444214604994,
+          "side_mid_db": -11.099372053500328,
+          "relative_band_energy_db": [
+            -5.461016936582565,
+            -3.2847612072515857,
+            -6.979954928061875,
+            -13.670665607823707,
+            -25.674804233121947,
+            -38.61045232145528
+          ]
+        },
+        "matched_lufs_readback": -26.269893034759583,
+        "stage": {
+          "material": "beethoven-denselearn",
+          "file": "03-e100-w100",
+          "version": "0.3",
+          "stage": "full",
+          "enhance": "100",
+          "warmth": "100",
+          "input_rms": "-26.9999998883",
+          "output_rms": "-27.2482309215",
+          "input_peak": "-3.7077862423",
+          "output_peak": "-5.07704998873",
+          "mean_gr": "0.0471203306393",
+          "max_gr": "1.27058401604",
+          "rms_matched_difference": "-22.940734502"
+        },
+        "sha256": "70a5afabd80a7121e6b5e809111d087be661cca4e85340258d012c7b39e0d35f"
+      }
+    }
+  }
+}

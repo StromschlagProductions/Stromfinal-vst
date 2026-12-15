@@ -1,0 +1,1202 @@
+﻿2026-12-15T18:39:11.4280122Z Current runner version: '2.338.2'
+2026-12-15T18:39:11.4302426Z ##[group]Runner Image Provisioner
+2026-12-15T18:39:11.4303240Z Hosted Compute Agent
+2026-12-15T18:39:11.4303915Z Version: 20261111.635
+2026-12-15T18:39:11.4304799Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-15T18:39:11.4305631Z Build Date: 2026-11-11T01:49:01Z
+2026-12-15T18:39:11.4306331Z Worker ID: {fda24b4c-c4da-4986-873b-59e299c127cd}
+2026-12-15T18:39:11.4307045Z Region: us-east-1
+2026-12-15T18:39:11.4307652Z Cloud: AWS
+2026-12-15T18:39:11.4308205Z ##[endgroup]
+2026-12-15T18:39:11.4310042Z ##[group]Operating System
+2026-12-15T18:39:11.4310645Z Ubuntu
+2026-12-15T18:39:11.4311112Z 26.04.1
+2026-12-15T18:39:11.4311651Z LTS
+2026-12-15T18:39:11.4312202Z ##[endgroup]
+2026-12-15T18:39:11.4313033Z ##[group]Runner Image
+2026-12-15T18:39:11.4313634Z Image: ubuntu-26.04
+2026-12-15T18:39:11.4314159Z Version: 20261129.15.1
+2026-12-15T18:39:11.4315459Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-15T18:39:11.4317055Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-15T18:39:11.4318040Z ##[endgroup]
+2026-12-15T18:39:11.4319120Z ##[group]GITHUB_TOKEN Permissions
+2026-12-15T18:39:11.4321496Z Contents: read
+2026-12-15T18:39:11.4322056Z Metadata: read
+2026-12-15T18:39:11.4322600Z ##[endgroup]
+2026-12-15T18:39:11.4324649Z Secret source: Actions
+2026-12-15T18:39:11.4325655Z Cache mode: write
+2026-12-15T18:39:11.4326356Z Prepare workflow directory
+2026-12-15T18:39:11.4657609Z Prepare all required actions
+2026-12-15T18:39:11.4709645Z Getting action download info
+2026-12-15T18:39:11.7343403Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-15T18:39:12.9748327Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-15T18:39:13.2220690Z Complete job name: linux
+2026-12-15T18:39:13.2972679Z ##[group]Run actions/checkout@v4
+2026-12-15T18:39:13.2973833Z with:
+2026-12-15T18:39:13.2974690Z   repository: StromschlagProductions/Stromfinal-vst
+2026-12-15T18:39:13.2982440Z   token: ***
+2026-12-15T18:39:13.2983212Z   ssh-strict: true
+2026-12-15T18:39:13.2984212Z   ssh-user: git
+2026-12-15T18:39:13.2985151Z   persist-credentials: true
+2026-12-15T18:39:13.2986022Z   clean: true
+2026-12-15T18:39:13.2986886Z   sparse-checkout-cone-mode: true
+2026-12-15T18:39:13.2987814Z   fetch-depth: 1
+2026-12-15T18:39:13.2988594Z   fetch-tags: false
+2026-12-15T18:39:13.2989545Z   show-progress: true
+2026-12-15T18:39:13.2990383Z   lfs: false
+2026-12-15T18:39:13.2991180Z   submodules: false
+2026-12-15T18:39:13.2991989Z   set-safe-directory: true
+2026-12-15T18:39:13.2992913Z   allow-unsafe-pr-checkout: false
+2026-12-15T18:39:13.2994061Z ##[endgroup]
+2026-12-15T18:39:16.1484612Z Syncing repository: StromschlagProductions/Stromfinal-vst
+2026-12-15T18:39:16.1486397Z ##[group]Getting Git version info
+2026-12-15T18:39:16.1487043Z Working directory is '/home/runner/work/Stromfinal-vst/Stromfinal-vst'
+2026-12-15T18:39:16.1487671Z [command]/usr/bin/git version
+2026-12-15T18:39:16.1487997Z git version 2.56.1
+2026-12-15T18:39:16.1498888Z ##[endgroup]
+2026-12-15T18:39:16.1509129Z Temporarily overriding HOME='/home/runner/work/_temp/cd5fc1ac-b920-4086-9635-9958d8d706df' before making global git config changes
+2026-12-15T18:39:16.1510396Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-15T18:39:16.1513273Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Stromfinal-vst/Stromfinal-vst
+2026-12-15T18:39:16.1874859Z Deleting the contents of '/home/runner/work/Stromfinal-vst/Stromfinal-vst'
+2026-12-15T18:39:16.1876284Z ##[group]Initializing the repository
+2026-12-15T18:39:16.1880489Z [command]/usr/bin/git init /home/runner/work/Stromfinal-vst/Stromfinal-vst
+2026-12-15T18:39:16.2582892Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-15T18:39:16.2583558Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-15T18:39:16.2584644Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-15T18:39:16.2585099Z hint: call:
+2026-12-15T18:39:16.2585355Z hint:
+2026-12-15T18:39:16.2585716Z hint: 	git config --global init.defaultBranch <name>
+2026-12-15T18:39:16.2586040Z hint:
+2026-12-15T18:39:16.2586380Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-15T18:39:16.2586858Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-15T18:39:16.2587225Z hint:
+2026-12-15T18:39:16.2587505Z hint: 	git branch -m <name>
+2026-12-15T18:39:16.2587785Z hint:
+2026-12-15T18:39:16.2588136Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-15T18:39:16.2598107Z Initialized empty Git repository in /home/runner/work/Stromfinal-vst/Stromfinal-vst/.git/
+2026-12-15T18:39:16.2605937Z [command]/usr/bin/git remote add origin https://github.com/StromschlagProductions/Stromfinal-vst
+2026-12-15T18:39:16.2656407Z ##[endgroup]
+2026-12-15T18:39:16.2657099Z ##[group]Disabling automatic garbage collection
+2026-12-15T18:39:16.2659001Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-15T18:39:16.2679854Z ##[endgroup]
+2026-12-15T18:39:16.2680315Z ##[group]Setting up auth
+2026-12-15T18:39:16.2685514Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-15T18:39:16.2705929Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-15T18:39:16.5748944Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-15T18:39:16.5773427Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-15T18:39:16.5950137Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-15T18:39:16.5973533Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-15T18:39:16.6143941Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-15T18:39:16.6168773Z ##[endgroup]
+2026-12-15T18:39:16.6169812Z ##[group]Fetching the repository
+2026-12-15T18:39:16.6175221Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +57a00626d2e3f091304b09d89e4d0bb3e9724e17:refs/remotes/origin/dev/0.3
+2026-12-15T18:39:21.6912207Z From https://github.com/StromschlagProductions/Stromfinal-vst
+2026-12-15T18:39:21.6913104Z  * [new ref]         57a00626d2e3f091304b09d89e4d0bb3e9724e17 -> origin/dev/0.3
+2026-12-15T18:39:21.6915527Z ##[endgroup]
+2026-12-15T18:39:21.6916175Z ##[group]Determining the checkout info
+2026-12-15T18:39:21.6918083Z ##[endgroup]
+2026-12-15T18:39:21.6923009Z [command]/usr/bin/git sparse-checkout disable
+2026-12-15T18:39:21.6971029Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-15T18:39:21.6991005Z ##[group]Checking out the ref
+2026-12-15T18:39:21.6993308Z [command]/usr/bin/git checkout --progress --force -B dev/0.3 refs/remotes/origin/dev/0.3
+2026-12-15T18:39:22.7065261Z Updating files:  44% (339/755)
+2026-12-15T18:39:22.7248398Z Updating files:  45% (340/755)
+2026-12-15T18:39:22.7431907Z Updating files:  46% (348/755)
+2026-12-15T18:39:22.7630865Z Updating files:  47% (355/755)
+2026-12-15T18:39:22.7770929Z Updating files:  48% (363/755)
+2026-12-15T18:39:22.7816765Z Updating files:  49% (370/755)
+2026-12-15T18:39:22.7830789Z Updating files:  50% (378/755)
+2026-12-15T18:39:22.7910741Z Updating files:  51% (386/755)
+2026-12-15T18:39:22.8110982Z Updating files:  52% (393/755)
+2026-12-15T18:39:22.8283404Z Updating files:  53% (401/755)
+2026-12-15T18:39:22.8485564Z Updating files:  54% (408/755)
+2026-12-15T18:39:22.8662541Z Updating files:  55% (416/755)
+2026-12-15T18:39:22.8863728Z Updating files:  56% (423/755)
+2026-12-15T18:39:22.9039970Z Updating files:  57% (431/755)
+2026-12-15T18:39:22.9240010Z Updating files:  58% (438/755)
+2026-12-15T18:39:22.9391101Z Updating files:  59% (446/755)
+2026-12-15T18:39:22.9595074Z Updating files:  60% (453/755)
+2026-12-15T18:39:22.9797426Z Updating files:  61% (461/755)
+2026-12-15T18:39:22.9984303Z Updating files:  62% (469/755)
+2026-12-15T18:39:23.0186658Z Updating files:  63% (476/755)
+2026-12-15T18:39:23.0364112Z Updating files:  64% (484/755)
+2026-12-15T18:39:23.0566798Z Updating files:  65% (491/755)
+2026-12-15T18:39:23.0742496Z Updating files:  66% (499/755)
+2026-12-15T18:39:23.0942370Z Updating files:  67% (506/755)
+2026-12-15T18:39:23.1120775Z Updating files:  68% (514/755)
+2026-12-15T18:39:23.1323302Z Updating files:  69% (521/755)
+2026-12-15T18:39:23.1528099Z Updating files:  70% (529/755)
+2026-12-15T18:39:23.1706997Z Updating files:  71% (537/755)
+2026-12-15T18:39:23.1848873Z Updating files:  72% (544/755)
+2026-12-15T18:39:23.1966241Z Updating files:  73% (552/755)
+2026-12-15T18:39:23.2168433Z Updating files:  74% (559/755)
+2026-12-15T18:39:23.2346918Z Updating files:  75% (567/755)
+2026-12-15T18:39:23.2523393Z Updating files:  76% (574/755)
+2026-12-15T18:39:23.2672186Z Updating files:  77% (582/755)
+2026-12-15T18:39:23.2876939Z Updating files:  78% (589/755)
+2026-12-15T18:39:23.3056473Z Updating files:  79% (597/755)
+2026-12-15T18:39:23.3232376Z Updating files:  80% (604/755)
+2026-12-15T18:39:23.3284909Z Updating files:  81% (612/755)
+2026-12-15T18:39:23.3291878Z Updating files:  82% (620/755)
+2026-12-15T18:39:23.3293590Z Updating files:  83% (627/755)
+2026-12-15T18:39:23.3294963Z Updating files:  84% (635/755)
+2026-12-15T18:39:23.3296023Z Updating files:  85% (642/755)
+2026-12-15T18:39:23.3297609Z Updating files:  86% (650/755)
+2026-12-15T18:39:23.3298940Z Updating files:  87% (657/755)
+2026-12-15T18:39:23.3300290Z Updating files:  88% (665/755)
+2026-12-15T18:39:23.3301477Z Updating files:  89% (672/755)
+2026-12-15T18:39:23.3303038Z Updating files:  90% (680/755)
+2026-12-15T18:39:23.3303716Z Updating files:  91% (688/755)
+2026-12-15T18:39:23.3305370Z Updating files:  92% (695/755)
+2026-12-15T18:39:23.3306488Z Updating files:  93% (703/755)
+2026-12-15T18:39:23.3315258Z Updating files:  94% (710/755)
+2026-12-15T18:39:23.3324330Z Updating files:  95% (718/755)
+2026-12-15T18:39:23.3330012Z Updating files:  96% (725/755)
+2026-12-15T18:39:23.5750973Z Updating files:  97% (733/755)
+2026-12-15T18:39:23.5751646Z Updating files:  98% (740/755)
+2026-12-15T18:39:23.5754291Z Updating files:  99% (748/755)
+2026-12-15T18:39:23.5754856Z Updating files: 100% (755/755)
+2026-12-15T18:39:23.5755189Z Updating files: 100% (755/755), done.
+2026-12-15T18:39:23.5776488Z Switched to a new branch 'dev/0.3'
+2026-12-15T18:39:23.5782991Z branch 'dev/0.3' set up to track 'origin/dev/0.3'.
+2026-12-15T18:39:23.5835732Z ##[endgroup]
+2026-12-15T18:39:23.5882456Z [command]/usr/bin/git log -1 --format=%H
+2026-12-15T18:39:23.5900907Z 57a00626d2e3f091304b09d89e4d0bb3e9724e17
+2026-12-15T18:39:23.6071590Z ##[group]Run sudo apt-get update
+2026-12-15T18:39:23.6072012Z [36;1msudo apt-get update[0m
+2026-12-15T18:39:23.6072684Z [36;1msudo apt-get install -y libx11-dev libxext-dev libxinerama-dev libxrandr-dev libxcursor-dev libfreetype6-dev libfontconfig1-dev libasound2-dev libgl1-mesa-dev libxtst6 openbox xvfb[0m
+2026-12-15T18:39:23.6095059Z shell: /usr/bin/bash -e {0}
+2026-12-15T18:39:23.6095371Z ##[endgroup]
+2026-12-15T18:39:23.7382364Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [152 B]
+2026-12-15T18:39:23.7903297Z Hit:2 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute InRelease
+2026-12-15T18:39:23.7904201Z Get:6 https://packages.microsoft.com/ubuntu/26.04/prod resolute InRelease [3964 B]
+2026-12-15T18:39:23.8415227Z Get:3 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+2026-12-15T18:39:23.8428271Z Get:4 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+2026-12-15T18:39:23.8441042Z Get:5 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+2026-12-15T18:39:23.8941127Z Get:7 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main arm64 Packages [207 kB]
+2026-12-15T18:39:23.8970474Z Get:8 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 Packages [992 kB]
+2026-12-15T18:39:23.9092970Z Get:9 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main Translation-en [220 kB]
+2026-12-15T18:39:23.9167561Z Get:10 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/universe amd64v3 Packages [488 kB]
+2026-12-15T18:39:23.9170219Z Get:17 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main armhf Packages [1186 B]
+2026-12-15T18:39:23.9171601Z Get:18 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main amd64 Packages [222 kB]
+2026-12-15T18:39:23.9194704Z Get:11 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/universe Translation-en [164 kB]
+2026-12-15T18:39:23.9228850Z Get:12 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/restricted amd64v3 Packages [708 kB]
+2026-12-15T18:39:23.9293819Z Get:13 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/restricted Translation-en [145 kB]
+2026-12-15T18:39:23.9318133Z Get:14 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64v3 Packages [34.5 kB]
+2026-12-15T18:39:23.9345883Z Get:15 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/multiverse Translation-en [6780 B]
+2026-12-15T18:39:23.9376210Z Get:16 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-backports/universe amd64v3 Packages [3144 B]
+2026-12-15T18:39:23.9393548Z Get:19 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 Packages [861 kB]
+2026-12-15T18:39:23.9479543Z Get:20 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security/main Translation-en [187 kB]
+2026-12-15T18:39:23.9515962Z Get:21 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security/universe amd64v3 Packages [615 kB]
+2026-12-15T18:39:23.9574060Z Get:22 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security/universe Translation-en [123 kB]
+2026-12-15T18:39:23.9610896Z Get:23 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security/restricted amd64v3 Packages [684 kB]
+2026-12-15T18:39:23.9670666Z Get:24 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security/restricted Translation-en [142 kB]
+2026-12-15T18:39:23.9698626Z Get:25 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security/multiverse amd64v3 Packages [28.7 kB]
+2026-12-15T18:39:23.9722440Z Get:26 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security/multiverse Translation-en [4024 B]
+2026-12-15T18:39:33.2974162Z Fetched 6253 kB in 1s (12.1 MB/s)
+2026-12-15T18:39:33.8671182Z Reading package lists...
+2026-12-15T18:39:33.8926539Z Reading package lists...
+2026-12-15T18:39:34.0013576Z Building dependency tree...
+2026-12-15T18:39:34.0018364Z Reading state information...
+2026-12-15T18:39:34.0290472Z libxtst6 is already the newest version (2:1.2.5-1ubuntu0.1).
+2026-12-15T18:39:34.0291565Z xvfb is already the newest version (2:21.1.22-1ubuntu1.3).
+2026-12-15T18:39:34.0761896Z Solving dependencies...
+2026-12-15T18:39:34.1563125Z The following additional packages will be installed:
+2026-12-15T18:39:34.1563855Z   bsdextrautils bsdutils bzip2-doc eject fdisk fonts-droid-fallback
+2026-12-15T18:39:34.1564402Z   fonts-noto-mono fonts-urw-base35 libasound2-data libasound2t64 libblkid1
+2026-12-15T18:39:34.1564854Z   libbrotli-dev libbz2-dev libdrm-amdgpu1 libdrm-common libdrm-intel1 libdrm2
+2026-12-15T18:39:34.1565292Z   libegl-dev libegl-mesa0 libegl1 libfdisk1 libfontconfig-dev libgbm1 libgif7
+2026-12-15T18:39:34.1565734Z   libgl-dev libgl1-mesa-dri libgles-dev libgles1 libgles2 libglvnd-core-dev
+2026-12-15T18:39:34.1566165Z   libglvnd-dev libglx-dev libglx-mesa0 libgs-common libgs10 libgs10-common
+2026-12-15T18:39:34.1566948Z   libid3tag0 libidn12 libijs-0.35 libimlib2t64 libjbig2dec0 liblastlog2-2
+2026-12-15T18:39:34.1567405Z   libmount1 libobrender32 libobt2 libopengl-dev libopengl0 libpango-1.0-0
+2026-12-15T18:39:34.1567891Z   libpangocairo-1.0-0 libpangoft2-1.0-0 libpangoxft-1.0-0 libpaper-utils
+2026-12-15T18:39:34.1568305Z   libpaper2 libpng-dev libpng-tools libsmartcols1 libspectre1
+2026-12-15T18:39:34.1568740Z   libstartup-notification0 libuuid1 libxau-dev libxcb-util1 libxcb1-dev
+2026-12-15T18:39:34.1569409Z   libxdmcp-dev libxfixes-dev libxrender-dev login mesa-libgallium mount obconf
+2026-12-15T18:39:34.1570203Z   poppler-data util-linux util-linux-extra uuid-dev uuid-runtime x11proto-dev
+2026-12-15T18:39:34.1570632Z   xfonts-encodings xfonts-utils xorg-sgml-doctools xtrans-dev
+2026-12-15T18:39:34.1577128Z Suggested packages:
+2026-12-15T18:39:34.1577445Z   fonts-noto fonts-freefont-otf | fonts-freefont-ttf fonts-texgyre
+2026-12-15T18:39:34.1577850Z   libasound2-doc freetype2-doc libx11-doc libxcb-doc libxext-doc fonts-dejavu
+2026-12-15T18:39:34.1578256Z   tint2 scrot openbox-gnome-session openbox-kde-session poppler-utils
+2026-12-15T18:39:34.1578687Z   ghostscript fonts-japanese-mincho | fonts-ipafont-mincho
+2026-12-15T18:39:34.1579072Z   fonts-japanese-gothic | fonts-ipafont-gothic fonts-arphic-ukai
+2026-12-15T18:39:34.1579586Z   fonts-arphic-uming fonts-nanum
+2026-12-15T18:39:34.1934182Z The following NEW packages will be installed:
+2026-12-15T18:39:34.1934644Z   bzip2-doc fonts-droid-fallback fonts-noto-mono fonts-urw-base35
+2026-12-15T18:39:34.1935060Z   libasound2-dev libbrotli-dev libbz2-dev libegl-dev libegl-mesa0 libegl1
+2026-12-15T18:39:34.1935517Z   libfontconfig-dev libfontconfig1-dev libfreetype-dev libgif7 libgl-dev
+2026-12-15T18:39:34.1935981Z   libgl1-mesa-dev libgles-dev libgles1 libgles2 libglvnd-core-dev libglvnd-dev
+2026-12-15T18:39:34.1936434Z   libglx-dev libgs-common libgs10 libgs10-common libid3tag0 libidn12
+2026-12-15T18:39:34.1936935Z   libijs-0.35 libimlib2t64 libjbig2dec0 libobrender32 libobt2 libopengl-dev
+2026-12-15T18:39:34.1937449Z   libopengl0 libpangoxft-1.0-0 libpaper-utils libpaper2 libpng-dev
+2026-12-15T18:39:34.1938038Z   libpng-tools libspectre1 libstartup-notification0 libx11-dev libxau-dev
+2026-12-15T18:39:34.1938556Z   libxcb-util1 libxcb1-dev libxcursor-dev libxdmcp-dev libxext-dev
+2026-12-15T18:39:34.1939076Z   libxfixes-dev libxinerama-dev libxrandr-dev libxrender-dev obconf openbox
+2026-12-15T18:39:34.1939887Z   poppler-data uuid-dev x11proto-dev xfonts-encodings xfonts-utils
+2026-12-15T18:39:34.1950451Z   xorg-sgml-doctools xtrans-dev
+2026-12-15T18:39:34.1951030Z The following packages will be upgraded:
+2026-12-15T18:39:34.1951410Z   bsdextrautils bsdutils eject fdisk libasound2-data libasound2t64 libblkid1
+2026-12-15T18:39:34.1951843Z   libdrm-amdgpu1 libdrm-common libdrm-intel1 libdrm2 libfdisk1 libgbm1
+2026-12-15T18:39:34.1952285Z   libgl1-mesa-dri libglx-mesa0 liblastlog2-2 libmount1 libpango-1.0-0
+2026-12-15T18:39:34.1952688Z   libpangocairo-1.0-0 libpangoft2-1.0-0 libsmartcols1 libuuid1 login
+2026-12-15T18:39:34.1953089Z   mesa-libgallium mount util-linux util-linux-extra uuid-runtime
+2026-12-15T18:39:34.2111734Z 28 upgraded, 61 newly installed, 0 to remove and 192 not upgraded.
+2026-12-15T18:39:34.2112254Z Need to get 42.8 MB of archives.
+2026-12-15T18:39:34.2112804Z After this operation, 93.8 MB of additional disk space will be used.
+2026-12-15T18:39:34.2113375Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [152 B]
+2026-12-15T18:39:34.2252295Z Get:2 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 bsdextrautils amd64 2.41.3-3ubuntu2.4 [86.9 kB]
+2026-12-15T18:39:34.2285044Z Get:3 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 util-linux-extra amd64 2.41.3-3ubuntu2.4 [348 kB]
+2026-12-15T18:39:34.2356620Z Get:4 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 liblastlog2-2 amd64 2.41.3-3ubuntu2.4 [27.7 kB]
+2026-12-15T18:39:34.2385369Z Get:5 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 eject amd64 2.41.3-3ubuntu2.4 [40.6 kB]
+2026-12-15T18:39:34.2418920Z Get:6 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 fdisk amd64 2.41.3-3ubuntu2.4 [140 kB]
+2026-12-15T18:39:34.2464831Z Get:7 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libblkid1 amd64 2.41.3-3ubuntu2.4 [127 kB]
+2026-12-15T18:39:34.2500257Z Get:8 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libmount1 amd64 2.41.3-3ubuntu2.4 [160 kB]
+2026-12-15T18:39:34.2538210Z Get:9 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libsmartcols1 amd64 2.41.3-3ubuntu2.4 [85.4 kB]
+2026-12-15T18:39:34.2572026Z Get:10 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libuuid1 amd64 2.41.3-3ubuntu2.4 [36.9 kB]
+2026-12-15T18:39:34.2602550Z Get:11 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 util-linux amd64 2.41.3-3ubuntu2.4 [1073 kB]
+2026-12-15T18:39:34.2727442Z Get:12 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 mount amd64 2.41.3-3ubuntu2.4 [136 kB]
+2026-12-15T18:39:34.2772521Z Get:13 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 uuid-runtime amd64 2.41.3-3ubuntu2.4 [48.9 kB]
+2026-12-15T18:39:34.2803748Z Get:14 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libfdisk1 amd64 2.41.3-3ubuntu2.4 [164 kB]
+2026-12-15T18:39:34.2835203Z Get:15 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 login amd64 1:4.16.0-2+really2.41.3-3ubuntu2.4 [86.1 kB]
+2026-12-15T18:39:34.2866295Z Get:16 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 poppler-data all 0.4.12-1build1 [2000 kB]
+2026-12-15T18:39:34.3008861Z Get:17 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 bsdutils amd64 1:2.41.3-3ubuntu2.4 [81.3 kB]
+2026-12-15T18:39:34.3040182Z Get:18 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm-common all 2.4.134-3~ubuntu0.26.04.1 [8438 B]
+2026-12-15T18:39:34.3074330Z Get:19 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm2 amd64 2.4.134-3~ubuntu0.26.04.1 [41.1 kB]
+2026-12-15T18:39:34.3104485Z Get:20 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 bzip2-doc all 1.0.8-6ubuntu0.1 [498 kB]
+2026-12-15T18:39:34.3150187Z Get:21 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 fonts-droid-fallback all 1:8.1.0r7-1~1.gbp36536bbuild1 [2011 kB]
+2026-12-15T18:39:34.3282381Z Get:22 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 fonts-noto-mono all 20201225-2build1 [434 kB]
+2026-12-15T18:39:34.3340444Z Get:23 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 xfonts-encodings all 1:1.0.5-0ubuntu3 [576 kB]
+2026-12-15T18:39:34.3407342Z Get:24 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 xfonts-utils amd64 1:7.7+7build1 [97.3 kB]
+2026-12-15T18:39:34.3444076Z Get:25 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 fonts-urw-base35 all 20200910-8build1 [10.9 MB]
+2026-12-15T18:39:34.4277099Z Get:26 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libasound2t64 amd64 1.2.15.3-1ubuntu1.3 [418 kB]
+2026-12-15T18:39:34.4321062Z Get:27 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libasound2-data all 1.2.15.3-1ubuntu1.3 [19.9 kB]
+2026-12-15T18:39:34.4343474Z Get:28 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libasound2-dev amd64 1.2.15.3-1ubuntu1.3 [121 kB]
+2026-12-15T18:39:34.4378361Z Get:29 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libbrotli-dev amd64 1.2.0-3ubuntu0.1 [371 kB]
+2026-12-15T18:39:34.4437299Z Get:30 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libbz2-dev amd64 1.0.8-6ubuntu0.1 [37.2 kB]
+2026-12-15T18:39:34.4468637Z Get:31 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm-amdgpu1 amd64 2.4.134-3~ubuntu0.26.04.1 [23.6 kB]
+2026-12-15T18:39:34.4494683Z Get:32 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm-intel1 amd64 2.4.134-3~ubuntu0.26.04.1 [67.5 kB]
+2026-12-15T18:39:34.4529422Z Get:33 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libgl1-mesa-dri amd64 26.2.4-1ubuntu1~26.04.1 [31.5 kB]
+2026-12-15T18:39:34.4565482Z Get:34 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libglx-mesa0 amd64 26.2.4-1ubuntu1~26.04.1 [127 kB]
+2026-12-15T18:39:34.4601609Z Get:35 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libgbm1 amd64 26.2.4-1ubuntu1~26.04.1 [50.4 kB]
+2026-12-15T18:39:34.4646052Z Get:36 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 mesa-libgallium amd64 26.2.4-1ubuntu1~26.04.1 [12.4 MB]
+2026-12-15T18:39:34.5612554Z Get:37 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libegl-mesa0 amd64 26.2.4-1ubuntu1~26.04.1 [135 kB]
+2026-12-15T18:39:34.5653068Z Get:38 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libegl1 amd64 1.7.0-3 [29.8 kB]
+2026-12-15T18:39:34.5681772Z Get:39 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 xorg-sgml-doctools all 1:1.11-1.1build1 [10.3 kB]
+2026-12-15T18:39:34.5706030Z Get:40 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 x11proto-dev all 2025.1-1 [608 kB]
+2026-12-15T18:39:34.5791384Z Get:41 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libxau-dev amd64 1:1.0.11-1build2 [9780 B]
+2026-12-15T18:39:34.5814268Z Get:42 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libxdmcp-dev amd64 1:1.1.5-2 [25.7 kB]
+2026-12-15T18:39:34.5835919Z Get:43 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 xtrans-dev all 1.6.0-1build1 [66.2 kB]
+2026-12-15T18:39:34.5872166Z Get:44 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libxcb1-dev amd64 1.17.0-2ubuntu1 [86.4 kB]
+2026-12-15T18:39:34.5909468Z Get:45 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libx11-dev amd64 2:1.8.13-1ubuntu0.1 [743 kB]
+2026-12-15T18:39:34.6011556Z Get:46 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libglx-dev amd64 1.7.0-3 [14.1 kB]
+2026-12-15T18:39:34.6035541Z Get:47 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libgl-dev amd64 1.7.0-3 [103 kB]
+2026-12-15T18:39:34.6072335Z Get:48 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libegl-dev amd64 1.7.0-3 [18.2 kB]
+2026-12-15T18:39:34.6099359Z Get:49 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libpng-dev amd64 1.6.57-1ubuntu0.1 [276 kB]
+2026-12-15T18:39:34.6148131Z Get:50 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libfreetype-dev amd64 2.14.2+dfsg-1ubuntu0.2 [591 kB]
+2026-12-15T18:39:34.6225482Z Get:51 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 uuid-dev amd64 2.41.3-3ubuntu2.4 [49.3 kB]
+2026-12-15T18:39:34.6262012Z Get:52 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libfontconfig-dev amd64 2.17.1-3ubuntu1 [167 kB]
+2026-12-15T18:39:34.6302713Z Get:53 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libfontconfig1-dev amd64 2.17.1-3ubuntu1 [1844 B]
+2026-12-15T18:39:34.6323467Z Get:54 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libgif7 amd64 5.2.2-1ubuntu3.2 [34.9 kB]
+2026-12-15T18:39:34.6360494Z Get:55 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libgles1 amd64 1.7.0-3 [11.5 kB]
+2026-12-15T18:39:34.6385103Z Get:56 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libgles2 amd64 1.7.0-3 [17.5 kB]
+2026-12-15T18:39:34.6415210Z Get:57 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libgles-dev amd64 1.7.0-3 [50.6 kB]
+2026-12-15T18:39:34.6451289Z Get:58 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libgs-common all 10.06.0~dfsg-3ubuntu1.2 [170 kB]
+2026-12-15T18:39:34.6495624Z Get:59 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libgs10-common all 10.06.0~dfsg-3ubuntu1.2 [492 kB]
+2026-12-15T18:39:34.6553448Z Get:60 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libidn12 amd64 1.43-2ubuntu0.26.04.1 [58.0 kB]
+2026-12-15T18:39:34.6583991Z Get:61 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libijs-0.35 amd64 0.35-16 [15.6 kB]
+2026-12-15T18:39:34.6612511Z Get:62 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libjbig2dec0 amd64 0.20-1ubuntu0.26.04.1 [64.0 kB]
+2026-12-15T18:39:34.6642655Z Get:63 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libpaper2 amd64 2.2.5-0.3maysync1 [17.3 kB]
+2026-12-15T18:39:34.6668276Z Get:64 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libgs10 amd64 10.06.0~dfsg-3ubuntu1.2 [4452 kB]
+2026-12-15T18:39:34.7024885Z Get:65 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libid3tag0 amd64 0.16.3-4 [37.2 kB]
+2026-12-15T18:39:34.7052465Z Get:66 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libspectre1 amd64 0.2.12-2 [31.3 kB]
+2026-12-15T18:39:34.7076445Z Get:67 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libimlib2t64 amd64 1.12.6-1 [217 kB]
+2026-12-15T18:39:34.7121630Z Get:68 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libobt2 amd64 3.6.1-12ubuntu3 [33.9 kB]
+2026-12-15T18:39:34.7152874Z Get:69 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 libpangocairo-1.0-0 amd64 1.57.0-1ubuntu0.1 [29.3 kB]
+2026-12-15T18:39:34.7183383Z Get:70 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 libpangoft2-1.0-0 amd64 1.57.0-1ubuntu0.1 [52.9 kB]
+2026-12-15T18:39:34.7220458Z Get:71 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 libpango-1.0-0 amd64 1.57.0-1ubuntu0.1 [236 kB]
+2026-12-15T18:39:34.7274911Z Get:72 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 libpangoxft-1.0-0 amd64 1.57.0-1ubuntu0.1 [20.6 kB]
+2026-12-15T18:39:34.7305916Z Get:73 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libobrender32 amd64 3.6.1-12ubuntu3 [43.4 kB]
+2026-12-15T18:39:34.7340520Z Get:74 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libopengl0 amd64 1.7.0-3 [32.8 kB]
+2026-12-15T18:39:34.7363610Z Get:75 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libopengl-dev amd64 1.7.0-3 [3408 B]
+2026-12-15T18:39:34.7382927Z Get:76 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libpaper-utils amd64 2.2.5-0.3maysync1 [15.6 kB]
+2026-12-15T18:39:34.7406555Z Get:77 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libpng-tools amd64 1.6.57-1ubuntu0.1 [28.8 kB]
+2026-12-15T18:39:34.7436652Z Get:78 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libxcb-util1 amd64 0.4.1-1build1 [11.1 kB]
+2026-12-15T18:39:34.7465348Z Get:79 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libstartup-notification0 amd64 0.12-8build1 [19.2 kB]
+2026-12-15T18:39:34.7494536Z Get:80 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libxrender-dev amd64 1:0.9.12-1ubuntu0.26.04.1 [29.7 kB]
+2026-12-15T18:39:34.7525039Z Get:81 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libxfixes-dev amd64 1:6.0.0-2build2 [12.5 kB]
+2026-12-15T18:39:34.7552244Z Get:82 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libxcursor-dev amd64 1:1.2.3-1build1 [33.3 kB]
+2026-12-15T18:39:34.7581525Z Get:83 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libxext-dev amd64 2:1.3.4-1build3 [84.0 kB]
+2026-12-15T18:39:34.7618447Z Get:84 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libxinerama-dev amd64 2:1.1.4-3build2 [8036 B]
+2026-12-15T18:39:34.7646659Z Get:85 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libxrandr-dev amd64 2:1.5.4-1build1 [26.6 kB]
+2026-12-15T18:39:34.7672448Z Get:86 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 obconf amd64 1:2.0.4+git20150213-3build4 [134 kB]
+2026-12-15T18:39:34.7703368Z Get:87 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 openbox amd64 3.6.1-12ubuntu3 [309 kB]
+2026-12-15T18:39:34.7752434Z Get:88 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libglvnd-core-dev amd64 1.7.0-3 [13.7 kB]
+2026-12-15T18:39:34.7779354Z Get:89 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libglvnd-dev amd64 1.7.0-3 [3156 B]
+2026-12-15T18:39:34.7810245Z Get:90 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libgl1-mesa-dev amd64 26.2.4-1ubuntu1~26.04.1 [16.5 kB]
+2026-12-15T18:39:35.6967887Z Preconfiguring packages ...
+2026-12-15T18:39:35.7365080Z Fetched 42.8 MB in 1s (73.8 MB/s)
+2026-12-15T18:39:35.9300592Z (Reading database ... 
+2026-12-15T18:39:35.9300974Z (Reading database ... 5%
+2026-12-15T18:39:35.9301383Z (Reading database ... 10%
+2026-12-15T18:39:35.9301631Z (Reading database ... 15%
+2026-12-15T18:39:35.9301894Z (Reading database ... 20%
+2026-12-15T18:39:35.9302153Z (Reading database ... 25%
+2026-12-15T18:39:35.9302387Z (Reading database ... 30%
+2026-12-15T18:39:35.9302620Z (Reading database ... 35%
+2026-12-15T18:39:35.9302860Z (Reading database ... 40%
+2026-12-15T18:39:35.9303113Z (Reading database ... 45%
+2026-12-15T18:39:35.9303352Z (Reading database ... 50%
+2026-12-15T18:39:36.5406029Z (Reading database ... 55%
+2026-12-15T18:39:36.5927185Z (Reading database ... 60%
+2026-12-15T18:39:36.6980958Z (Reading database ... 65%
+2026-12-15T18:39:36.7638892Z (Reading database ... 70%
+2026-12-15T18:39:36.8930633Z (Reading database ... 75%
+2026-12-15T18:39:37.9578940Z (Reading database ... 80%
+2026-12-15T18:39:38.9564654Z (Reading database ... 85%
+2026-12-15T18:39:39.5975083Z (Reading database ... 90%
+2026-12-15T18:39:40.5105443Z (Reading database ... 95%
+2026-12-15T18:39:40.5106094Z (Reading database ... 100%
+2026-12-15T18:39:40.5106459Z (Reading database ... 214064 files and directories currently installed.)
+2026-12-15T18:39:40.5146897Z Preparing to unpack .../0-bsdextrautils_2.41.3-3ubuntu2.4_amd64v3.deb ...
+2026-12-15T18:39:40.5175646Z Unpacking bsdextrautils (2.41.3-3ubuntu2.4) over (2.41.3-3ubuntu2.2) ...
+2026-12-15T18:39:40.7323992Z Preparing to unpack .../1-util-linux-extra_2.41.3-3ubuntu2.4_amd64v3.deb ...
+2026-12-15T18:39:40.7434349Z No diversion 'diversion of /sbin/ctrlaltdel to /sbin/ctrlaltdel.usr-is-merged by util-linux-extra', none removed.
+2026-12-15T18:39:40.7499829Z No diversion 'diversion of /sbin/fsck.cramfs to /sbin/fsck.cramfs.usr-is-merged by util-linux-extra', none removed.
+2026-12-15T18:39:40.7563237Z No diversion 'diversion of /sbin/fsck.minix to /sbin/fsck.minix.usr-is-merged by util-linux-extra', none removed.
+2026-12-15T18:39:40.7626303Z No diversion 'diversion of /sbin/mkfs.bfs to /sbin/mkfs.bfs.usr-is-merged by util-linux-extra', none removed.
+2026-12-15T18:39:40.7689444Z No diversion 'diversion of /sbin/mkfs.cramfs to /sbin/mkfs.cramfs.usr-is-merged by util-linux-extra', none removed.
+2026-12-15T18:39:40.7752217Z No diversion 'diversion of /sbin/mkfs.minix to /sbin/mkfs.minix.usr-is-merged by util-linux-extra', none removed.
+2026-12-15T18:39:40.7755353Z Unpacking util-linux-extra (2.41.3-3ubuntu2.4) over (2.41.3-3ubuntu2.2) ...
+2026-12-15T18:39:40.8881114Z Preparing to unpack .../2-liblastlog2-2_2.41.3-3ubuntu2.4_amd64v3.deb ...
+2026-12-15T18:39:40.9318362Z Unpacking liblastlog2-2:amd64 (2.41.3-3ubuntu2.4) over (2.41.3-3ubuntu2.2) ...
+2026-12-15T18:39:40.9560263Z Preparing to unpack .../3-eject_2.41.3-3ubuntu2.4_amd64v3.deb ...
+2026-12-15T18:39:40.9571614Z Unpacking eject (2.41.3-3ubuntu2.4) over (2.41.3-3ubuntu2.2) ...
+2026-12-15T18:39:40.9821568Z Preparing to unpack .../4-fdisk_2.41.3-3ubuntu2.4_amd64v3.deb ...
+2026-12-15T18:39:40.9832290Z Unpacking fdisk (2.41.3-3ubuntu2.4) over (2.41.3-3ubuntu2.2) ...
+2026-12-15T18:39:41.0093965Z Preparing to unpack .../5-libblkid1_2.41.3-3ubuntu2.4_amd64v3.deb ...
+2026-12-15T18:39:41.0491024Z Unpacking libblkid1:amd64 (2.41.3-3ubuntu2.4) over (2.41.3-3ubuntu2.2) ...
+2026-12-15T18:39:41.0758233Z Setting up libblkid1:amd64 (2.41.3-3ubuntu2.4) ...
+2026-12-15T18:39:41.0958070Z (Reading database ... 
+2026-12-15T18:39:41.0958444Z (Reading database ... 5%
+2026-12-15T18:39:41.0958746Z (Reading database ... 10%
+2026-12-15T18:39:41.0959396Z (Reading database ... 15%
+2026-12-15T18:39:41.0959755Z (Reading database ... 20%
+2026-12-15T18:39:41.0960128Z (Reading database ... 25%
+2026-12-15T18:39:41.0960431Z (Reading database ... 30%
+2026-12-15T18:39:41.0960732Z (Reading database ... 35%
+2026-12-15T18:39:41.0961091Z (Reading database ... 40%
+2026-12-15T18:39:41.0961424Z (Reading database ... 45%
+2026-12-15T18:39:41.0961733Z (Reading database ... 50%
+2026-12-15T18:39:41.1041477Z (Reading database ... 55%
+2026-12-15T18:39:41.1054904Z (Reading database ... 60%
+2026-12-15T18:39:41.1069824Z (Reading database ... 65%
+2026-12-15T18:39:41.1082607Z (Reading database ... 70%
+2026-12-15T18:39:41.1123066Z (Reading database ... 75%
+2026-12-15T18:39:41.1152333Z (Reading database ... 80%
+2026-12-15T18:39:41.1275028Z (Reading database ... 85%
+2026-12-15T18:39:41.1437306Z (Reading database ... 90%
+2026-12-15T18:39:41.1527168Z (Reading database ... 95%
+2026-12-15T18:39:41.1527714Z (Reading database ... 100%
+2026-12-15T18:39:41.1528098Z (Reading database ... 214064 files and directories currently installed.)
+2026-12-15T18:39:41.1558655Z Preparing to unpack .../libmount1_2.41.3-3ubuntu2.4_amd64v3.deb ...
+2026-12-15T18:39:41.1920214Z Unpacking libmount1:amd64 (2.41.3-3ubuntu2.4) over (2.41.3-3ubuntu2.2) ...
+2026-12-15T18:39:41.2445946Z Setting up libmount1:amd64 (2.41.3-3ubuntu2.4) ...
+2026-12-15T18:39:41.2648813Z (Reading database ... 
+2026-12-15T18:39:41.2649160Z (Reading database ... 5%
+2026-12-15T18:39:41.2649819Z (Reading database ... 10%
+2026-12-15T18:39:41.2650141Z (Reading database ... 15%
+2026-12-15T18:39:41.2650411Z (Reading database ... 20%
+2026-12-15T18:39:41.2650703Z (Reading database ... 25%
+2026-12-15T18:39:41.2650934Z (Reading database ... 30%
+2026-12-15T18:39:41.2651203Z (Reading database ... 35%
+2026-12-15T18:39:41.2651434Z (Reading database ... 40%
+2026-12-15T18:39:41.2651652Z (Reading database ... 45%
+2026-12-15T18:39:41.2651920Z (Reading database ... 50%
+2026-12-15T18:39:41.2736068Z (Reading database ... 55%
+2026-12-15T18:39:41.2749480Z (Reading database ... 60%
+2026-12-15T18:39:41.2764148Z (Reading database ... 65%
+2026-12-15T18:39:41.2777212Z (Reading database ... 70%
+2026-12-15T18:39:41.2817981Z (Reading database ... 75%
+2026-12-15T18:39:41.2845542Z (Reading database ... 80%
+2026-12-15T18:39:41.2970481Z (Reading database ... 85%
+2026-12-15T18:39:41.3118893Z (Reading database ... 90%
+2026-12-15T18:39:41.3199111Z (Reading database ... 95%
+2026-12-15T18:39:41.3199852Z (Reading database ... 100%
+2026-12-15T18:39:41.3200366Z (Reading database ... 214064 files and directories currently installed.)
+2026-12-15T18:39:41.3233330Z Preparing to unpack .../libsmartcols1_2.41.3-3ubuntu2.4_amd64v3.deb ...
+2026-12-15T18:39:41.3586225Z Unpacking libsmartcols1:amd64 (2.41.3-3ubuntu2.4) over (2.41.3-3ubuntu2.2) ...
+2026-12-15T18:39:41.3842571Z Setting up libsmartcols1:amd64 (2.41.3-3ubuntu2.4) ...
+2026-12-15T18:39:41.4047304Z (Reading database ... 
+2026-12-15T18:39:41.4047719Z (Reading database ... 5%
+2026-12-15T18:39:41.4048162Z (Reading database ... 10%
+2026-12-15T18:39:41.4048554Z (Reading database ... 15%
+2026-12-15T18:39:41.4048883Z (Reading database ... 20%
+2026-12-15T18:39:41.4049504Z (Reading database ... 25%
+2026-12-15T18:39:41.4049828Z (Reading database ... 30%
+2026-12-15T18:39:41.4050147Z (Reading database ... 35%
+2026-12-15T18:39:41.4050458Z (Reading database ... 40%
+2026-12-15T18:39:41.4050772Z (Reading database ... 45%
+2026-12-15T18:39:41.4051111Z (Reading database ... 50%
+2026-12-15T18:39:41.4131073Z (Reading database ... 55%
+2026-12-15T18:39:41.4143946Z (Reading database ... 60%
+2026-12-15T18:39:41.4158695Z (Reading database ... 65%
+2026-12-15T18:39:41.4171506Z (Reading database ... 70%
+2026-12-15T18:39:41.4211976Z (Reading database ... 75%
+2026-12-15T18:39:41.4239941Z (Reading database ... 80%
+2026-12-15T18:39:41.4358064Z (Reading database ... 85%
+2026-12-15T18:39:41.4506707Z (Reading database ... 90%
+2026-12-15T18:39:41.4582633Z (Reading database ... 95%
+2026-12-15T18:39:41.4582966Z (Reading database ... 100%
+2026-12-15T18:39:41.4583364Z (Reading database ... 214064 files and directories currently installed.)
+2026-12-15T18:39:41.4615680Z Preparing to unpack .../libuuid1_2.41.3-3ubuntu2.4_amd64v3.deb ...
+2026-12-15T18:39:41.4909883Z Unpacking libuuid1:amd64 (2.41.3-3ubuntu2.4) over (2.41.3-3ubuntu2.2) ...
+2026-12-15T18:39:41.5159370Z Setting up libuuid1:amd64 (2.41.3-3ubuntu2.4) ...
+2026-12-15T18:39:41.5361990Z (Reading database ... 
+2026-12-15T18:39:41.5362465Z (Reading database ... 5%
+2026-12-15T18:39:41.5362840Z (Reading database ... 10%
+2026-12-15T18:39:41.5363150Z (Reading database ... 15%
+2026-12-15T18:39:41.5363496Z (Reading database ... 20%
+2026-12-15T18:39:41.5363784Z (Reading database ... 25%
+2026-12-15T18:39:41.5364077Z (Reading database ... 30%
+2026-12-15T18:39:41.5364407Z (Reading database ... 35%
+2026-12-15T18:39:41.5364733Z (Reading database ... 40%
+2026-12-15T18:39:41.5365070Z (Reading database ... 45%
+2026-12-15T18:39:41.5365381Z (Reading database ... 50%
+2026-12-15T18:39:41.5448161Z (Reading database ... 55%
+2026-12-15T18:39:41.5461387Z (Reading database ... 60%
+2026-12-15T18:39:41.5475991Z (Reading database ... 65%
+2026-12-15T18:39:41.5488849Z (Reading database ... 70%
+2026-12-15T18:39:41.5530346Z (Reading database ... 75%
+2026-12-15T18:39:41.5558888Z (Reading database ... 80%
+2026-12-15T18:39:41.5686824Z (Reading database ... 85%
+2026-12-15T18:39:41.5836591Z (Reading database ... 90%
+2026-12-15T18:39:41.5914980Z (Reading database ... 95%
+2026-12-15T18:39:41.5915263Z (Reading database ... 100%
+2026-12-15T18:39:41.5915640Z (Reading database ... 214064 files and directories currently installed.)
+2026-12-15T18:39:41.5946339Z Preparing to unpack .../util-linux_2.41.3-3ubuntu2.4_amd64v3.deb ...
+2026-12-15T18:39:41.5981269Z Unpacking util-linux (2.41.3-3ubuntu2.4) over (2.41.3-3ubuntu2.2) ...
+2026-12-15T18:39:41.6494757Z Setting up util-linux (2.41.3-3ubuntu2.4) ...
+2026-12-15T18:39:42.1488653Z fstrim.service is a disabled or a static unit not running, not starting it.
+2026-12-15T18:39:42.1710720Z (Reading database ... 
+2026-12-15T18:39:42.1711113Z (Reading database ... 5%
+2026-12-15T18:39:42.1711484Z (Reading database ... 10%
+2026-12-15T18:39:42.1711750Z (Reading database ... 15%
+2026-12-15T18:39:42.1711972Z (Reading database ... 20%
+2026-12-15T18:39:42.1712225Z (Reading database ... 25%
+2026-12-15T18:39:42.1712477Z (Reading database ... 30%
+2026-12-15T18:39:42.1712706Z (Reading database ... 35%
+2026-12-15T18:39:42.1712946Z (Reading database ... 40%
+2026-12-15T18:39:42.1713177Z (Reading database ... 45%
+2026-12-15T18:39:42.1713447Z (Reading database ... 50%
+2026-12-15T18:39:42.1795519Z (Reading database ... 55%
+2026-12-15T18:39:42.1808999Z (Reading database ... 60%
+2026-12-15T18:39:42.1823478Z (Reading database ... 65%
+2026-12-15T18:39:42.1836919Z (Reading database ... 70%
+2026-12-15T18:39:42.1877855Z (Reading database ... 75%
+2026-12-15T18:39:42.1908058Z (Reading database ... 80%
+2026-12-15T18:39:42.2037882Z (Reading database ... 85%
+2026-12-15T18:39:42.2189969Z (Reading database ... 90%
+2026-12-15T18:39:42.2270674Z (Reading database ... 95%
+2026-12-15T18:39:42.2271121Z (Reading database ... 100%
+2026-12-15T18:39:42.2271567Z (Reading database ... 214064 files and directories currently installed.)
+2026-12-15T18:39:42.2303576Z Preparing to unpack .../00-mount_2.41.3-3ubuntu2.4_amd64v3.deb ...
+2026-12-15T18:39:42.2315376Z Unpacking mount (2.41.3-3ubuntu2.4) over (2.41.3-3ubuntu2.2) ...
+2026-12-15T18:39:42.2592654Z Preparing to unpack .../01-uuid-runtime_2.41.3-3ubuntu2.4_amd64v3.deb ...
+2026-12-15T18:39:42.2646904Z Unpacking uuid-runtime (2.41.3-3ubuntu2.4) over (2.41.3-3ubuntu2.2) ...
+2026-12-15T18:39:42.2935186Z Preparing to unpack .../02-libfdisk1_2.41.3-3ubuntu2.4_amd64v3.deb ...
+2026-12-15T18:39:42.2950948Z Unpacking libfdisk1:amd64 (2.41.3-3ubuntu2.4) over (2.41.3-3ubuntu2.2) ...
+2026-12-15T18:39:42.3211363Z Preparing to unpack .../03-login_1%3a4.16.0-2+really2.41.3-3ubuntu2.4_amd64v3.deb ...
+2026-12-15T18:39:42.3422321Z Unpacking login (1:4.16.0-2+really2.41.3-3ubuntu2.4) over (1:4.16.0-2+really2.41.3-3ubuntu2.2) ...
+2026-12-15T18:39:42.3738614Z Selecting previously unselected package poppler-data.
+2026-12-15T18:39:42.3832203Z Preparing to unpack .../04-poppler-data_0.4.12-1build1_all.deb ...
+2026-12-15T18:39:42.3837256Z Unpacking poppler-data (0.4.12-1build1) ...
+2026-12-15T18:39:42.4602708Z Preparing to unpack .../05-bsdutils_1%3a2.41.3-3ubuntu2.4_amd64v3.deb ...
+2026-12-15T18:39:42.4613184Z Unpacking bsdutils (1:2.41.3-3ubuntu2.4) over (1:2.41.3-3ubuntu2.2) ...
+2026-12-15T18:39:42.4862729Z Preparing to unpack .../06-libdrm-common_2.4.134-3~ubuntu0.26.04.1_all.deb ...
+2026-12-15T18:39:42.4873550Z Unpacking libdrm-common (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+2026-12-15T18:39:42.5113241Z Preparing to unpack .../07-libdrm2_2.4.134-3~ubuntu0.26.04.1_amd64v3.deb ...
+2026-12-15T18:39:42.5417406Z Unpacking libdrm2:amd64 (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+2026-12-15T18:39:42.5558854Z Selecting previously unselected package bzip2-doc.
+2026-12-15T18:39:42.5648706Z Preparing to unpack .../08-bzip2-doc_1.0.8-6ubuntu0.1_all.deb ...
+2026-12-15T18:39:42.5653461Z Unpacking bzip2-doc (1.0.8-6ubuntu0.1) ...
+2026-12-15T18:39:42.5816572Z Selecting previously unselected package fonts-droid-fallback.
+2026-12-15T18:39:42.5905048Z Preparing to unpack .../09-fonts-droid-fallback_1%3a8.1.0r7-1~1.gbp36536bbuild1_all.deb ...
+2026-12-15T18:39:42.5910510Z Unpacking fonts-droid-fallback (1:8.1.0r7-1~1.gbp36536bbuild1) ...
+2026-12-15T18:39:42.6689784Z Selecting previously unselected package fonts-noto-mono.
+2026-12-15T18:39:42.6785994Z Preparing to unpack .../10-fonts-noto-mono_20201225-2build1_all.deb ...
+2026-12-15T18:39:42.6790420Z Unpacking fonts-noto-mono (20201225-2build1) ...
+2026-12-15T18:39:42.6969594Z Selecting previously unselected package xfonts-encodings.
+2026-12-15T18:39:42.7063573Z Preparing to unpack .../11-xfonts-encodings_1%3a1.0.5-0ubuntu3_all.deb ...
+2026-12-15T18:39:42.7067573Z Unpacking xfonts-encodings (1:1.0.5-0ubuntu3) ...
+2026-12-15T18:39:42.7235677Z Selecting previously unselected package xfonts-utils.
+2026-12-15T18:39:42.7324521Z Preparing to unpack .../12-xfonts-utils_1%3a7.7+7build1_amd64v3.deb ...
+2026-12-15T18:39:42.7328434Z Unpacking xfonts-utils (1:7.7+7build1) ...
+2026-12-15T18:39:42.7506670Z Selecting previously unselected package fonts-urw-base35.
+2026-12-15T18:39:42.7596720Z Preparing to unpack .../13-fonts-urw-base35_20200910-8build1_all.deb ...
+2026-12-15T18:39:42.8217481Z Unpacking fonts-urw-base35 (20200910-8build1) ...
+2026-12-15T18:39:42.9257116Z Preparing to unpack .../14-libasound2t64_1.2.15.3-1ubuntu1.3_amd64v3.deb ...
+2026-12-15T18:39:42.9277115Z Unpacking libasound2t64:amd64 (1.2.15.3-1ubuntu1.3) over (1.2.15.3-1ubuntu1.2) ...
+2026-12-15T18:39:42.9905813Z Preparing to unpack .../15-libasound2-data_1.2.15.3-1ubuntu1.3_all.deb ...
+2026-12-15T18:39:42.9915903Z Unpacking libasound2-data (1.2.15.3-1ubuntu1.3) over (1.2.15.3-1ubuntu1.2) ...
+2026-12-15T18:39:43.0117410Z Selecting previously unselected package libasound2-dev:amd64.
+2026-12-15T18:39:43.0215749Z Preparing to unpack .../16-libasound2-dev_1.2.15.3-1ubuntu1.3_amd64v3.deb ...
+2026-12-15T18:39:43.0240802Z Unpacking libasound2-dev:amd64 (1.2.15.3-1ubuntu1.3) ...
+2026-12-15T18:39:43.0432832Z Selecting previously unselected package libbrotli-dev:amd64.
+2026-12-15T18:39:43.0531298Z Preparing to unpack .../17-libbrotli-dev_1.2.0-3ubuntu0.1_amd64v3.deb ...
+2026-12-15T18:39:43.0535674Z Unpacking libbrotli-dev:amd64 (1.2.0-3ubuntu0.1) ...
+2026-12-15T18:39:43.0710675Z Selecting previously unselected package libbz2-dev:amd64.
+2026-12-15T18:39:43.0807332Z Preparing to unpack .../18-libbz2-dev_1.0.8-6ubuntu0.1_amd64v3.deb ...
+2026-12-15T18:39:43.0811735Z Unpacking libbz2-dev:amd64 (1.0.8-6ubuntu0.1) ...
+2026-12-15T18:39:43.1048915Z Preparing to unpack .../19-libdrm-amdgpu1_2.4.134-3~ubuntu0.26.04.1_amd64v3.deb ...
+2026-12-15T18:39:43.1378957Z Unpacking libdrm-amdgpu1:amd64 (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+2026-12-15T18:39:43.2013989Z Preparing to unpack .../20-libdrm-intel1_2.4.134-3~ubuntu0.26.04.1_amd64v3.deb ...
+2026-12-15T18:39:43.2033005Z Unpacking libdrm-intel1:amd64 (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+2026-12-15T18:39:43.2642934Z Preparing to unpack .../21-libgl1-mesa-dri_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+2026-12-15T18:39:43.2774669Z Unpacking libgl1-mesa-dri:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+2026-12-15T18:39:43.4061420Z Preparing to unpack .../22-libglx-mesa0_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+2026-12-15T18:39:43.4076183Z Unpacking libglx-mesa0:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+2026-12-15T18:39:43.4349555Z Preparing to unpack .../23-libgbm1_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+2026-12-15T18:39:43.4365356Z Unpacking libgbm1:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+2026-12-15T18:39:43.4621323Z Preparing to unpack .../24-mesa-libgallium_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+2026-12-15T18:39:43.4637470Z Unpacking mesa-libgallium:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+2026-12-15T18:39:43.6279395Z Selecting previously unselected package libegl-mesa0:amd64.
+2026-12-15T18:39:43.6381310Z Preparing to unpack .../25-libegl-mesa0_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+2026-12-15T18:39:43.6386111Z Unpacking libegl-mesa0:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+2026-12-15T18:39:43.6551645Z Selecting previously unselected package libegl1:amd64.
+2026-12-15T18:39:43.6650246Z Preparing to unpack .../26-libegl1_1.7.0-3_amd64v3.deb ...
+2026-12-15T18:39:43.6654486Z Unpacking libegl1:amd64 (1.7.0-3) ...
+2026-12-15T18:39:43.6796172Z Selecting previously unselected package xorg-sgml-doctools.
+2026-12-15T18:39:43.6892682Z Preparing to unpack .../27-xorg-sgml-doctools_1%3a1.11-1.1build1_all.deb ...
+2026-12-15T18:39:43.6896675Z Unpacking xorg-sgml-doctools (1:1.11-1.1build1) ...
+2026-12-15T18:39:43.7044521Z Selecting previously unselected package x11proto-dev.
+2026-12-15T18:39:43.7138925Z Preparing to unpack .../28-x11proto-dev_2025.1-1_all.deb ...
+2026-12-15T18:39:43.7142926Z Unpacking x11proto-dev (2025.1-1) ...
+2026-12-15T18:39:43.7388269Z Selecting previously unselected package libxau-dev:amd64.
+2026-12-15T18:39:43.7481836Z Preparing to unpack .../29-libxau-dev_1%3a1.0.11-1build2_amd64v3.deb ...
+2026-12-15T18:39:43.7485780Z Unpacking libxau-dev:amd64 (1:1.0.11-1build2) ...
+2026-12-15T18:39:43.7680428Z Selecting previously unselected package libxdmcp-dev:amd64.
+2026-12-15T18:39:43.7772463Z Preparing to unpack .../30-libxdmcp-dev_1%3a1.1.5-2_amd64v3.deb ...
+2026-12-15T18:39:43.7776845Z Unpacking libxdmcp-dev:amd64 (1:1.1.5-2) ...
+2026-12-15T18:39:43.7906740Z Selecting previously unselected package xtrans-dev.
+2026-12-15T18:39:43.7994842Z Preparing to unpack .../31-xtrans-dev_1.6.0-1build1_all.deb ...
+2026-12-15T18:39:43.7998947Z Unpacking xtrans-dev (1.6.0-1build1) ...
+2026-12-15T18:39:43.8140976Z Selecting previously unselected package libxcb1-dev:amd64.
+2026-12-15T18:39:43.8228074Z Preparing to unpack .../32-libxcb1-dev_1.17.0-2ubuntu1_amd64v3.deb ...
+2026-12-15T18:39:43.8232224Z Unpacking libxcb1-dev:amd64 (1.17.0-2ubuntu1) ...
+2026-12-15T18:39:43.8383142Z Selecting previously unselected package libx11-dev:amd64.
+2026-12-15T18:39:43.8470830Z Preparing to unpack .../33-libx11-dev_2%3a1.8.13-1ubuntu0.1_amd64v3.deb ...
+2026-12-15T18:39:43.8474865Z Unpacking libx11-dev:amd64 (2:1.8.13-1ubuntu0.1) ...
+2026-12-15T18:39:43.8692239Z Selecting previously unselected package libglx-dev:amd64.
+2026-12-15T18:39:43.8781362Z Preparing to unpack .../34-libglx-dev_1.7.0-3_amd64v3.deb ...
+2026-12-15T18:39:43.8786028Z Unpacking libglx-dev:amd64 (1.7.0-3) ...
+2026-12-15T18:39:43.8919149Z Selecting previously unselected package libgl-dev:amd64.
+2026-12-15T18:39:43.9007879Z Preparing to unpack .../35-libgl-dev_1.7.0-3_amd64v3.deb ...
+2026-12-15T18:39:43.9012639Z Unpacking libgl-dev:amd64 (1.7.0-3) ...
+2026-12-15T18:39:43.9183272Z Selecting previously unselected package libegl-dev:amd64.
+2026-12-15T18:39:43.9272246Z Preparing to unpack .../36-libegl-dev_1.7.0-3_amd64v3.deb ...
+2026-12-15T18:39:43.9276743Z Unpacking libegl-dev:amd64 (1.7.0-3) ...
+2026-12-15T18:39:43.9410469Z Selecting previously unselected package libpng-dev:amd64.
+2026-12-15T18:39:43.9501161Z Preparing to unpack .../37-libpng-dev_1.6.57-1ubuntu0.1_amd64v3.deb ...
+2026-12-15T18:39:43.9505064Z Unpacking libpng-dev:amd64 (1.6.57-1ubuntu0.1) ...
+2026-12-15T18:39:43.9689858Z Selecting previously unselected package libfreetype-dev:amd64.
+2026-12-15T18:39:43.9778118Z Preparing to unpack .../38-libfreetype-dev_2.14.2+dfsg-1ubuntu0.2_amd64v3.deb ...
+2026-12-15T18:39:43.9782489Z Unpacking libfreetype-dev:amd64 (2.14.2+dfsg-1ubuntu0.2) ...
+2026-12-15T18:39:44.0009619Z Selecting previously unselected package uuid-dev:amd64.
+2026-12-15T18:39:44.0098286Z Preparing to unpack .../39-uuid-dev_2.41.3-3ubuntu2.4_amd64v3.deb ...
+2026-12-15T18:39:44.0102710Z Unpacking uuid-dev:amd64 (2.41.3-3ubuntu2.4) ...
+2026-12-15T18:39:44.0246677Z Selecting previously unselected package libfontconfig-dev:amd64.
+2026-12-15T18:39:44.0336650Z Preparing to unpack .../40-libfontconfig-dev_2.17.1-3ubuntu1_amd64v3.deb ...
+2026-12-15T18:39:44.0341415Z Unpacking libfontconfig-dev:amd64 (2.17.1-3ubuntu1) ...
+2026-12-15T18:39:44.0501907Z Selecting previously unselected package libfontconfig1-dev:amd64.
+2026-12-15T18:39:44.0591067Z Preparing to unpack .../41-libfontconfig1-dev_2.17.1-3ubuntu1_amd64v3.deb ...
+2026-12-15T18:39:44.0600210Z Unpacking libfontconfig1-dev:amd64 (2.17.1-3ubuntu1) ...
+2026-12-15T18:39:44.0725429Z Selecting previously unselected package libgif7:amd64.
+2026-12-15T18:39:44.0814226Z Preparing to unpack .../42-libgif7_5.2.2-1ubuntu3.2_amd64v3.deb ...
+2026-12-15T18:39:44.0819007Z Unpacking libgif7:amd64 (5.2.2-1ubuntu3.2) ...
+2026-12-15T18:39:44.0968204Z Selecting previously unselected package libgles1:amd64.
+2026-12-15T18:39:44.1056564Z Preparing to unpack .../43-libgles1_1.7.0-3_amd64v3.deb ...
+2026-12-15T18:39:44.1060859Z Unpacking libgles1:amd64 (1.7.0-3) ...
+2026-12-15T18:39:44.1204456Z Selecting previously unselected package libgles2:amd64.
+2026-12-15T18:39:44.1291913Z Preparing to unpack .../44-libgles2_1.7.0-3_amd64v3.deb ...
+2026-12-15T18:39:44.1296107Z Unpacking libgles2:amd64 (1.7.0-3) ...
+2026-12-15T18:39:44.1434202Z Selecting previously unselected package libgles-dev:amd64.
+2026-12-15T18:39:44.1520910Z Preparing to unpack .../45-libgles-dev_1.7.0-3_amd64v3.deb ...
+2026-12-15T18:39:44.1524369Z Unpacking libgles-dev:amd64 (1.7.0-3) ...
+2026-12-15T18:39:44.1686710Z Selecting previously unselected package libgs-common.
+2026-12-15T18:39:44.1772559Z Preparing to unpack .../46-libgs-common_10.06.0~dfsg-3ubuntu1.2_all.deb ...
+2026-12-15T18:39:44.1777034Z Unpacking libgs-common (10.06.0~dfsg-3ubuntu1.2) ...
+2026-12-15T18:39:44.1928690Z Selecting previously unselected package libgs10-common.
+2026-12-15T18:39:44.2019353Z Preparing to unpack .../47-libgs10-common_10.06.0~dfsg-3ubuntu1.2_all.deb ...
+2026-12-15T18:39:44.2023611Z Unpacking libgs10-common (10.06.0~dfsg-3ubuntu1.2) ...
+2026-12-15T18:39:44.2330501Z Selecting previously unselected package libidn12:amd64.
+2026-12-15T18:39:44.2421652Z Preparing to unpack .../48-libidn12_1.43-2ubuntu0.26.04.1_amd64v3.deb ...
+2026-12-15T18:39:44.2426503Z Unpacking libidn12:amd64 (1.43-2ubuntu0.26.04.1) ...
+2026-12-15T18:39:44.2571433Z Selecting previously unselected package libijs-0.35:amd64.
+2026-12-15T18:39:44.2660055Z Preparing to unpack .../49-libijs-0.35_0.35-16_amd64v3.deb ...
+2026-12-15T18:39:44.2664548Z Unpacking libijs-0.35:amd64 (0.35-16) ...
+2026-12-15T18:39:44.2796527Z Selecting previously unselected package libjbig2dec0:amd64.
+2026-12-15T18:39:44.2883714Z Preparing to unpack .../50-libjbig2dec0_0.20-1ubuntu0.26.04.1_amd64v3.deb ...
+2026-12-15T18:39:44.2887823Z Unpacking libjbig2dec0:amd64 (0.20-1ubuntu0.26.04.1) ...
+2026-12-15T18:39:44.3033302Z Selecting previously unselected package libpaper2:amd64.
+2026-12-15T18:39:44.3119169Z Preparing to unpack .../51-libpaper2_2.2.5-0.3maysync1_amd64v3.deb ...
+2026-12-15T18:39:44.3123862Z Unpacking libpaper2:amd64 (2.2.5-0.3maysync1) ...
+2026-12-15T18:39:44.3268429Z Selecting previously unselected package libgs10:amd64.
+2026-12-15T18:39:44.3354480Z Preparing to unpack .../52-libgs10_10.06.0~dfsg-3ubuntu1.2_amd64v3.deb ...
+2026-12-15T18:39:44.3358858Z Unpacking libgs10:amd64 (10.06.0~dfsg-3ubuntu1.2) ...
+2026-12-15T18:39:44.4260499Z Selecting previously unselected package libid3tag0:amd64.
+2026-12-15T18:39:44.4359387Z Preparing to unpack .../53-libid3tag0_0.16.3-4_amd64v3.deb ...
+2026-12-15T18:39:44.4364496Z Unpacking libid3tag0:amd64 (0.16.3-4) ...
+2026-12-15T18:39:44.4511568Z Selecting previously unselected package libspectre1:amd64.
+2026-12-15T18:39:44.4610842Z Preparing to unpack .../54-libspectre1_0.2.12-2_amd64v3.deb ...
+2026-12-15T18:39:44.4616561Z Unpacking libspectre1:amd64 (0.2.12-2) ...
+2026-12-15T18:39:44.4761006Z Selecting previously unselected package libimlib2t64:amd64.
+2026-12-15T18:39:44.4859960Z Preparing to unpack .../55-libimlib2t64_1.12.6-1_amd64v3.deb ...
+2026-12-15T18:39:44.4864929Z Unpacking libimlib2t64:amd64 (1.12.6-1) ...
+2026-12-15T18:39:44.5037628Z Selecting previously unselected package libobt2:amd64.
+2026-12-15T18:39:44.5128102Z Preparing to unpack .../56-libobt2_3.6.1-12ubuntu3_amd64v3.deb ...
+2026-12-15T18:39:44.5133906Z Unpacking libobt2:amd64 (3.6.1-12ubuntu3) ...
+2026-12-15T18:39:44.5365740Z Preparing to unpack .../57-libpangocairo-1.0-0_1.57.0-1ubuntu0.1_amd64v3.deb ...
+2026-12-15T18:39:44.5381811Z Unpacking libpangocairo-1.0-0:amd64 (1.57.0-1ubuntu0.1) over (1.57.0-1) ...
+2026-12-15T18:39:44.5625869Z Preparing to unpack .../58-libpangoft2-1.0-0_1.57.0-1ubuntu0.1_amd64v3.deb ...
+2026-12-15T18:39:44.5642796Z Unpacking libpangoft2-1.0-0:amd64 (1.57.0-1ubuntu0.1) over (1.57.0-1) ...
+2026-12-15T18:39:44.5881335Z Preparing to unpack .../59-libpango-1.0-0_1.57.0-1ubuntu0.1_amd64v3.deb ...
+2026-12-15T18:39:44.5898752Z Unpacking libpango-1.0-0:amd64 (1.57.0-1ubuntu0.1) over (1.57.0-1) ...
+2026-12-15T18:39:44.6063225Z Selecting previously unselected package libpangoxft-1.0-0:amd64.
+2026-12-15T18:39:44.6150779Z Preparing to unpack .../60-libpangoxft-1.0-0_1.57.0-1ubuntu0.1_amd64v3.deb ...
+2026-12-15T18:39:44.6155860Z Unpacking libpangoxft-1.0-0:amd64 (1.57.0-1ubuntu0.1) ...
+2026-12-15T18:39:44.6294369Z Selecting previously unselected package libobrender32.
+2026-12-15T18:39:44.6383513Z Preparing to unpack .../61-libobrender32_3.6.1-12ubuntu3_amd64v3.deb ...
+2026-12-15T18:39:44.6388627Z Unpacking libobrender32 (3.6.1-12ubuntu3) ...
+2026-12-15T18:39:44.6535992Z Selecting previously unselected package libopengl0:amd64.
+2026-12-15T18:39:44.6624866Z Preparing to unpack .../62-libopengl0_1.7.0-3_amd64v3.deb ...
+2026-12-15T18:39:44.6629968Z Unpacking libopengl0:amd64 (1.7.0-3) ...
+2026-12-15T18:39:44.6767354Z Selecting previously unselected package libopengl-dev:amd64.
+2026-12-15T18:39:44.6853259Z Preparing to unpack .../63-libopengl-dev_1.7.0-3_amd64v3.deb ...
+2026-12-15T18:39:44.6857094Z Unpacking libopengl-dev:amd64 (1.7.0-3) ...
+2026-12-15T18:39:44.7034837Z Selecting previously unselected package libpaper-utils.
+2026-12-15T18:39:44.7122408Z Preparing to unpack .../64-libpaper-utils_2.2.5-0.3maysync1_amd64v3.deb ...
+2026-12-15T18:39:44.7125603Z Unpacking libpaper-utils (2.2.5-0.3maysync1) ...
+2026-12-15T18:39:44.7257075Z Selecting previously unselected package libpng-tools.
+2026-12-15T18:39:44.7344605Z Preparing to unpack .../65-libpng-tools_1.6.57-1ubuntu0.1_amd64v3.deb ...
+2026-12-15T18:39:44.7348265Z Unpacking libpng-tools (1.6.57-1ubuntu0.1) ...
+2026-12-15T18:39:44.7483369Z Selecting previously unselected package libxcb-util1:amd64.
+2026-12-15T18:39:44.7570373Z Preparing to unpack .../66-libxcb-util1_0.4.1-1build1_amd64v3.deb ...
+2026-12-15T18:39:44.7574142Z Unpacking libxcb-util1:amd64 (0.4.1-1build1) ...
+2026-12-15T18:39:44.7713633Z Selecting previously unselected package libstartup-notification0:amd64.
+2026-12-15T18:39:44.7803329Z Preparing to unpack .../67-libstartup-notification0_0.12-8build1_amd64v3.deb ...
+2026-12-15T18:39:44.7807184Z Unpacking libstartup-notification0:amd64 (0.12-8build1) ...
+2026-12-15T18:39:44.7937951Z Selecting previously unselected package libxrender-dev:amd64.
+2026-12-15T18:39:44.8026651Z Preparing to unpack .../68-libxrender-dev_1%3a0.9.12-1ubuntu0.26.04.1_amd64v3.deb ...
+2026-12-15T18:39:44.8030647Z Unpacking libxrender-dev:amd64 (1:0.9.12-1ubuntu0.26.04.1) ...
+2026-12-15T18:39:44.8164478Z Selecting previously unselected package libxfixes-dev:amd64.
+2026-12-15T18:39:44.8254159Z Preparing to unpack .../69-libxfixes-dev_1%3a6.0.0-2build2_amd64v3.deb ...
+2026-12-15T18:39:44.8259126Z Unpacking libxfixes-dev:amd64 (1:6.0.0-2build2) ...
+2026-12-15T18:39:44.8390709Z Selecting previously unselected package libxcursor-dev:amd64.
+2026-12-15T18:39:44.8481077Z Preparing to unpack .../70-libxcursor-dev_1%3a1.2.3-1build1_amd64v3.deb ...
+2026-12-15T18:39:44.8484735Z Unpacking libxcursor-dev:amd64 (1:1.2.3-1build1) ...
+2026-12-15T18:39:44.8632422Z Selecting previously unselected package libxext-dev:amd64.
+2026-12-15T18:39:44.8721436Z Preparing to unpack .../71-libxext-dev_2%3a1.3.4-1build3_amd64v3.deb ...
+2026-12-15T18:39:44.8724468Z Unpacking libxext-dev:amd64 (2:1.3.4-1build3) ...
+2026-12-15T18:39:44.8883035Z Selecting previously unselected package libxinerama-dev:amd64.
+2026-12-15T18:39:44.8972105Z Preparing to unpack .../72-libxinerama-dev_2%3a1.1.4-3build2_amd64v3.deb ...
+2026-12-15T18:39:44.8975225Z Unpacking libxinerama-dev:amd64 (2:1.1.4-3build2) ...
+2026-12-15T18:39:44.9106371Z Selecting previously unselected package libxrandr-dev:amd64.
+2026-12-15T18:39:44.9194773Z Preparing to unpack .../73-libxrandr-dev_2%3a1.5.4-1build1_amd64v3.deb ...
+2026-12-15T18:39:44.9199951Z Unpacking libxrandr-dev:amd64 (2:1.5.4-1build1) ...
+2026-12-15T18:39:44.9341375Z Selecting previously unselected package obconf.
+2026-12-15T18:39:44.9431023Z Preparing to unpack .../74-obconf_1%3a2.0.4+git20150213-3build4_amd64v3.deb ...
+2026-12-15T18:39:44.9433879Z Unpacking obconf (1:2.0.4+git20150213-3build4) ...
+2026-12-15T18:39:45.0734154Z Selecting previously unselected package openbox.
+2026-12-15T18:39:45.0831595Z Preparing to unpack .../75-openbox_3.6.1-12ubuntu3_amd64v3.deb ...
+2026-12-15T18:39:45.0854568Z Unpacking openbox (3.6.1-12ubuntu3) ...
+2026-12-15T18:39:45.1150163Z Selecting previously unselected package libglvnd-core-dev:amd64.
+2026-12-15T18:39:45.1246621Z Preparing to unpack .../76-libglvnd-core-dev_1.7.0-3_amd64v3.deb ...
+2026-12-15T18:39:45.1249413Z Unpacking libglvnd-core-dev:amd64 (1.7.0-3) ...
+2026-12-15T18:39:45.1388401Z Selecting previously unselected package libglvnd-dev:amd64.
+2026-12-15T18:39:45.1484742Z Preparing to unpack .../77-libglvnd-dev_1.7.0-3_amd64v3.deb ...
+2026-12-15T18:39:45.1488790Z Unpacking libglvnd-dev:amd64 (1.7.0-3) ...
+2026-12-15T18:39:45.1618456Z Selecting previously unselected package libgl1-mesa-dev:amd64.
+2026-12-15T18:39:45.1712911Z Preparing to unpack .../78-libgl1-mesa-dev_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+2026-12-15T18:39:45.1715561Z Unpacking libgl1-mesa-dev:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+2026-12-15T18:39:45.1972947Z Setting up bzip2-doc (1.0.8-6ubuntu0.1) ...
+2026-12-15T18:39:45.1984815Z Setting up fonts-noto-mono (20201225-2build1) ...
+2026-12-15T18:39:45.1999706Z Setting up bsdextrautils (2.41.3-3ubuntu2.4) ...
+2026-12-15T18:39:45.2007149Z Setting up libglvnd-core-dev:amd64 (1.7.0-3) ...
+2026-12-15T18:39:45.2017911Z Setting up bsdutils (1:2.41.3-3ubuntu2.4) ...
+2026-12-15T18:39:45.2026642Z Setting up libpng-tools (1.6.57-1ubuntu0.1) ...
+2026-12-15T18:39:45.2034833Z Setting up liblastlog2-2:amd64 (2.41.3-3ubuntu2.4) ...
+2026-12-15T18:39:45.2043625Z Setting up libijs-0.35:amd64 (0.35-16) ...
+2026-12-15T18:39:45.2054161Z Setting up libgs-common (10.06.0~dfsg-3ubuntu1.2) ...
+2026-12-15T18:39:45.2064259Z Setting up libpango-1.0-0:amd64 (1.57.0-1ubuntu0.1) ...
+2026-12-15T18:39:45.2073235Z Setting up libpng-dev:amd64 (1.6.57-1ubuntu0.1) ...
+2026-12-15T18:39:45.2081957Z Setting up libopengl0:amd64 (1.7.0-3) ...
+2026-12-15T18:39:45.2090375Z Setting up libxcb-util1:amd64 (0.4.1-1build1) ...
+2026-12-15T18:39:45.2098697Z Setting up poppler-data (0.4.12-1build1) ...
+2026-12-15T18:39:45.2131755Z Setting up eject (2.41.3-3ubuntu2.4) ...
+2026-12-15T18:39:45.2142958Z Setting up libasound2-data (1.2.15.3-1ubuntu1.3) ...
+2026-12-15T18:39:45.2152469Z Setting up libid3tag0:amd64 (0.16.3-4) ...
+2026-12-15T18:39:45.2162016Z Setting up xtrans-dev (1.6.0-1build1) ...
+2026-12-15T18:39:45.2172113Z Setting up libgles2:amd64 (1.7.0-3) ...
+2026-12-15T18:39:45.2180784Z Setting up libasound2t64:amd64 (1.2.15.3-1ubuntu1.3) ...
+2026-12-15T18:39:45.2190417Z Setting up libjbig2dec0:amd64 (0.20-1ubuntu0.26.04.1) ...
+2026-12-15T18:39:45.2198779Z Setting up uuid-dev:amd64 (2.41.3-3ubuntu2.4) ...
+2026-12-15T18:39:45.2208115Z Setting up libgles1:amd64 (1.7.0-3) ...
+2026-12-15T18:39:45.2217974Z Setting up xfonts-encodings (1:1.0.5-0ubuntu3) ...
+2026-12-15T18:39:45.2228057Z Setting up libidn12:amd64 (1.43-2ubuntu0.26.04.1) ...
+2026-12-15T18:39:45.2237925Z Setting up libfdisk1:amd64 (2.41.3-3ubuntu2.4) ...
+2026-12-15T18:39:45.2247973Z Setting up libgif7:amd64 (5.2.2-1ubuntu3.2) ...
+2026-12-15T18:39:45.2262320Z Setting up mount (2.41.3-3ubuntu2.4) ...
+2026-12-15T18:39:45.2272421Z Setting up uuid-runtime (2.41.3-3ubuntu2.4) ...
+2026-12-15T18:39:45.7766969Z uuidd.service is a disabled or a static unit not running, not starting it.
+2026-12-15T18:39:45.7892153Z Setting up xorg-sgml-doctools (1:1.11-1.1build1) ...
+2026-12-15T18:39:45.7903441Z Setting up fonts-droid-fallback (1:8.1.0r7-1~1.gbp36536bbuild1) ...
+2026-12-15T18:39:45.7918003Z Setting up libpaper2:amd64 (2.2.5-0.3maysync1) ...
+2026-12-15T18:39:45.8524115Z Setting up libopengl-dev:amd64 (1.7.0-3) ...
+2026-12-15T18:39:45.8532091Z Setting up libpangoft2-1.0-0:amd64 (1.57.0-1ubuntu0.1) ...
+2026-12-15T18:39:45.8543993Z Setting up libasound2-dev:amd64 (1.2.15.3-1ubuntu1.3) ...
+2026-12-15T18:39:45.8551772Z Setting up libdrm-common (2.4.134-3~ubuntu0.26.04.1) ...
+2026-12-15T18:39:45.8560237Z Setting up libbrotli-dev:amd64 (1.2.0-3ubuntu0.1) ...
+2026-12-15T18:39:45.8568570Z Setting up libobt2:amd64 (3.6.1-12ubuntu3) ...
+2026-12-15T18:39:45.8577186Z Setting up util-linux-extra (2.41.3-3ubuntu2.4) ...
+2026-12-15T18:39:45.8585016Z Setting up libpangocairo-1.0-0:amd64 (1.57.0-1ubuntu0.1) ...
+2026-12-15T18:39:45.8595179Z Setting up libbz2-dev:amd64 (1.0.8-6ubuntu0.1) ...
+2026-12-15T18:39:45.8603472Z Setting up libstartup-notification0:amd64 (0.12-8build1) ...
+2026-12-15T18:39:45.8615829Z Setting up login (1:4.16.0-2+really2.41.3-3ubuntu2.4) ...
+2026-12-15T18:39:45.8731896Z Setting up libpangoxft-1.0-0:amd64 (1.57.0-1ubuntu0.1) ...
+2026-12-15T18:39:45.8739553Z Setting up libpaper-utils (2.2.5-0.3maysync1) ...
+2026-12-15T18:39:45.8748396Z Setting up xfonts-utils (1:7.7+7build1) ...
+2026-12-15T18:39:45.8783613Z Setting up fdisk (2.41.3-3ubuntu2.4) ...
+2026-12-15T18:39:45.8795332Z Setting up libfreetype-dev:amd64 (2.14.2+dfsg-1ubuntu0.2) ...
+2026-12-15T18:39:45.8805432Z Setting up libdrm2:amd64 (2.4.134-3~ubuntu0.26.04.1) ...
+2026-12-15T18:39:45.8814773Z Setting up libdrm-amdgpu1:amd64 (2.4.134-3~ubuntu0.26.04.1) ...
+2026-12-15T18:39:45.8823972Z Setting up libfontconfig-dev:amd64 (2.17.1-3ubuntu1) ...
+2026-12-15T18:39:45.8833743Z Setting up libdrm-intel1:amd64 (2.4.134-3~ubuntu0.26.04.1) ...
+2026-12-15T18:39:45.8843833Z Setting up fonts-urw-base35 (20200910-8build1) ...
+2026-12-15T18:39:46.0704515Z Setting up libgs10-common (10.06.0~dfsg-3ubuntu1.2) ...
+2026-12-15T18:39:46.0715593Z Setting up mesa-libgallium:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+2026-12-15T18:39:46.0724818Z Setting up libfontconfig1-dev:amd64 (2.17.1-3ubuntu1) ...
+2026-12-15T18:39:46.0733799Z Setting up libgbm1:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+2026-12-15T18:39:46.0742079Z Setting up libgl1-mesa-dri:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+2026-12-15T18:39:46.0800391Z Setting up libegl-mesa0:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+2026-12-15T18:39:46.0807726Z Setting up libegl1:amd64 (1.7.0-3) ...
+2026-12-15T18:39:46.0817347Z Setting up libgs10:amd64 (10.06.0~dfsg-3ubuntu1.2) ...
+2026-12-15T18:39:46.0826138Z Setting up libglx-mesa0:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+2026-12-15T18:39:46.0835434Z Setting up libspectre1:amd64 (0.2.12-2) ...
+2026-12-15T18:39:46.0844407Z Setting up libimlib2t64:amd64 (1.12.6-1) ...
+2026-12-15T18:39:46.0853433Z Setting up libobrender32 (3.6.1-12ubuntu3) ...
+2026-12-15T18:39:46.0861304Z Setting up obconf (1:2.0.4+git20150213-3build4) ...
+2026-12-15T18:39:46.0869919Z Setting up openbox (3.6.1-12ubuntu3) ...
+2026-12-15T18:39:46.0921499Z update-alternatives: using /usr/bin/openbox to provide /usr/bin/x-window-manager (x-window-manager) in auto mode
+2026-12-15T18:39:46.0946092Z update-alternatives: using /usr/bin/openbox-session to provide /usr/bin/x-session-manager (x-session-manager) in auto mode
+2026-12-15T18:39:46.1051038Z Processing triggers for sgml-base (1.31+nmu1build1) ...
+2026-12-15T18:39:46.1540861Z Processing triggers for install-info (7.2-5ubuntu2) ...
+2026-12-15T18:39:46.3978561Z Setting up x11proto-dev (2025.1-1) ...
+2026-12-15T18:39:46.3995117Z Processing triggers for fontconfig (2.17.1-3ubuntu1) ...
+2026-12-15T18:39:46.5702931Z Setting up libxau-dev:amd64 (1:1.0.11-1build2) ...
+2026-12-15T18:39:46.5722142Z Processing triggers for libc-bin (2.43-2ubuntu2.7) ...
+2026-12-15T18:39:51.2807154Z Processing triggers for man-db (2.13.1-1build1) ...
+2026-12-15T18:39:51.2828509Z Not building database; man-db/auto-update is not 'true'.
+2026-12-15T18:39:51.2837613Z Setting up libxdmcp-dev:amd64 (1:1.1.5-2) ...
+2026-12-15T18:39:51.2852060Z Processing triggers for shared-mime-info (2.4-5build3) ...
+2026-12-15T18:39:51.7596795Z Setting up libxcb1-dev:amd64 (1.17.0-2ubuntu1) ...
+2026-12-15T18:39:51.7614335Z Setting up libx11-dev:amd64 (2:1.8.13-1ubuntu0.1) ...
+2026-12-15T18:39:51.7629355Z Setting up libxfixes-dev:amd64 (1:6.0.0-2build2) ...
+2026-12-15T18:39:51.7695641Z Setting up libxext-dev:amd64 (2:1.3.4-1build3) ...
+2026-12-15T18:39:51.7713162Z Setting up libglx-dev:amd64 (1.7.0-3) ...
+2026-12-15T18:39:51.7727442Z Setting up libxrender-dev:amd64 (1:0.9.12-1ubuntu0.26.04.1) ...
+2026-12-15T18:39:51.7741306Z Setting up libgl-dev:amd64 (1.7.0-3) ...
+2026-12-15T18:39:51.7754050Z Setting up libegl-dev:amd64 (1.7.0-3) ...
+2026-12-15T18:39:51.7763690Z Setting up libxcursor-dev:amd64 (1:1.2.3-1build1) ...
+2026-12-15T18:39:51.7776605Z Setting up libxrandr-dev:amd64 (2:1.5.4-1build1) ...
+2026-12-15T18:39:51.7786286Z Setting up libxinerama-dev:amd64 (2:1.1.4-3build2) ...
+2026-12-15T18:39:51.7801712Z Setting up libgles-dev:amd64 (1.7.0-3) ...
+2026-12-15T18:39:51.7815344Z Setting up libglvnd-dev:amd64 (1.7.0-3) ...
+2026-12-15T18:39:51.7831152Z Setting up libgl1-mesa-dev:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+2026-12-15T18:39:52.1462060Z 
+2026-12-15T18:39:52.1463060Z Running kernel seems to be up-to-date.
+2026-12-15T18:39:52.1463379Z 
+2026-12-15T18:39:52.1464251Z Restarting services...
+2026-12-15T18:39:52.1975915Z  /etc/needrestart/restart.d/systemd-manager
+2026-12-15T18:39:52.7696119Z  /etc/needrestart/restart.d/systemd-user
+2026-12-15T18:39:52.7848630Z  systemctl restart multipathd.service packagekit.service polkit.service rsyslog.service systemd-networkd.service systemd-udevd.service udisks2.service
+2026-12-15T18:39:52.9600086Z 
+2026-12-15T18:39:52.9600984Z Service restarts being deferred:
+2026-12-15T18:39:52.9601533Z  systemctl restart ModemManager.service
+2026-12-15T18:39:52.9602056Z  systemctl restart getty@tty1.service
+2026-12-15T18:39:52.9602474Z  systemctl restart hosted-compute-agent.service
+2026-12-15T18:39:52.9602948Z  systemctl restart networkd-dispatcher.service
+2026-12-15T18:39:52.9603414Z  systemctl restart serial-getty@ttyS0.service
+2026-12-15T18:39:52.9603726Z 
+2026-12-15T18:39:52.9603907Z No containers need to be restarted.
+2026-12-15T18:39:52.9604182Z 
+2026-12-15T18:39:52.9604467Z No user sessions are running outdated binaries.
+2026-12-15T18:39:52.9608770Z 
+2026-12-15T18:39:52.9609738Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-15T18:39:53.6683992Z ##[group]Run cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DSTROMFINAL_PROCESSOR_SANITIZERS=ON
+2026-12-15T18:39:53.6684550Z [36;1mcmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DSTROMFINAL_PROCESSOR_SANITIZERS=ON[0m
+2026-12-15T18:39:53.6702633Z shell: /usr/bin/bash -e {0}
+2026-12-15T18:39:53.6702988Z ##[endgroup]
+2026-12-15T18:39:56.2827390Z -- The C compiler identification is GNU 15.2.0
+2026-12-15T18:39:57.0877265Z -- The CXX compiler identification is GNU 15.2.0
+2026-12-15T18:39:57.1386517Z -- Detecting C compiler ABI info
+2026-12-15T18:39:57.3639633Z -- Detecting C compiler ABI info - done
+2026-12-15T18:39:57.3760569Z -- Check for working C compiler: /usr/bin/cc - skipped
+2026-12-15T18:39:57.3767303Z -- Detecting C compile features
+2026-12-15T18:39:57.3774284Z -- Detecting C compile features - done
+2026-12-15T18:39:57.4292773Z -- Detecting CXX compiler ABI info
+2026-12-15T18:39:57.4761147Z -- Detecting CXX compiler ABI info - done
+2026-12-15T18:39:57.4877538Z -- Check for working CXX compiler: /usr/bin/c++ - skipped
+2026-12-15T18:39:57.4880576Z -- Detecting CXX compile features
+2026-12-15T18:39:57.4884725Z -- Detecting CXX compile features - done
+2026-12-15T18:39:57.5402386Z CMake Warning (author) at /usr/local/share/cmake-4.5/Modules/FetchContent.cmake:1386 (message):
+2026-12-15T18:39:57.5403053Z   The DOWNLOAD_EXTRACT_TIMESTAMP option was not given and policy CMP0135 is
+2026-12-15T18:39:57.5403502Z   not set.  The policy's OLD behavior will be used.  When using a URL
+2026-12-15T18:39:57.5403884Z   download, the timestamps of extracted files should preferably be that of
+2026-12-15T18:39:57.5404280Z   the time of extraction, otherwise code that depends on the extracted
+2026-12-15T18:39:57.5404650Z   contents might not be rebuilt if the URL changes.  The OLD behavior
+2026-12-15T18:39:57.5405023Z   preserves the timestamps from the archive instead, but this is usually not
+2026-12-15T18:39:57.5405460Z   what you want.  Update your project to the NEW behavior or specify the
+2026-12-15T18:39:57.5405867Z   DOWNLOAD_EXTRACT_TIMESTAMP option with a value of true to avoid this
+2026-12-15T18:39:57.5406187Z   robustness issue.
+2026-12-15T18:39:57.5406418Z Call Stack (most recent call first):
+2026-12-15T18:39:57.5406673Z   CMakeLists.txt:41 (FetchContent_Declare)
+2026-12-15T18:39:57.5407161Z This warning is for project developers.  Use -Wno-author to suppress it.
+2026-12-15T18:39:57.5407436Z 
+2026-12-15T18:40:01.1543940Z -- Found PkgConfig: /usr/bin/pkg-config (found version "2.5.1")
+2026-12-15T18:40:01.1547939Z -- Checking for module 'alsa'
+2026-12-15T18:40:01.1602742Z --   Found alsa, version 1.2.15.3
+2026-12-15T18:40:01.2106072Z -- Checking for modules 'freetype2;fontconfig'
+2026-12-15T18:40:01.2169661Z --   Found freetype2, version 26.5.20
+2026-12-15T18:40:01.2211370Z --   Found fontconfig, version 2.17.1
+2026-12-15T18:40:01.2411991Z -- Checking for module 'gl'
+2026-12-15T18:40:01.2466971Z --   Found gl, version 1.2
+2026-12-15T18:40:01.2602396Z -- Checking for module 'libcurl'
+2026-12-15T18:40:01.3649863Z --   Package 'libcurl' not found
+2026-12-15T18:40:01.3758422Z -- Checking for modules 'webkit2gtk-4.0;gtk+-x11-3.0'
+2026-12-15T18:40:01.3792299Z --   Package 'webkit2gtk-4.0' not found
+2026-12-15T18:40:01.3824496Z --   Package 'gtk+-x11-3.0' not found
+2026-12-15T18:40:01.3849090Z -- Configuring juceaide
+2026-12-15T18:40:01.8330538Z -- Building juceaide
+2026-12-15T18:40:56.1613149Z -- Exporting juceaide
+2026-12-15T18:40:56.1615794Z -- Testing juceaide
+2026-12-15T18:40:56.1641070Z -- Finished setting up juceaide
+2026-12-15T18:40:56.1862141Z -- Configuring done (62.0s)
+2026-12-15T18:40:56.2178157Z -- Generating done (0.0s)
+2026-12-15T18:40:56.2182144Z -- Build files have been written to: /home/runner/work/Stromfinal-vst/Stromfinal-vst/build
+2026-12-15T18:40:56.2275609Z ##[group]Run cmake --build build --parallel 2
+2026-12-15T18:40:56.2275952Z [36;1mcmake --build build --parallel 2[0m
+2026-12-15T18:40:56.2293306Z shell: /usr/bin/bash -e {0}
+2026-12-15T18:40:56.2293587Z ##[endgroup]
+2026-12-15T18:40:56.2667546Z [  1%] Building CXX object CMakeFiles/DSPTests.dir/Tests/DSPTests.cpp.o
+2026-12-15T18:40:56.2670464Z [  3%] Building CXX object CMakeFiles/EffectTests.dir/Tests/EffectTests.cpp.o
+2026-12-15T18:40:57.4217176Z [  4%] Linking CXX executable EffectTests
+2026-12-15T18:40:57.4664953Z [  4%] Built target EffectTests
+2026-12-15T18:40:57.4716724Z [  6%] Building CXX object CMakeFiles/Measurements.dir/tools/measure.cpp.o
+2026-12-15T18:40:58.6802232Z [  7%] Linking CXX executable DSPTests
+2026-12-15T18:40:58.7323987Z [  7%] Built target DSPTests
+2026-12-15T18:40:58.7378565Z [  9%] Building CXX object CMakeFiles/LegacyIntegrity.dir/Tests/LegacyIntegrity.cpp.o
+2026-12-15T18:40:58.9337473Z [ 10%] Linking CXX executable Measurements
+2026-12-15T18:40:58.9812026Z [ 10%] Built target Measurements
+2026-12-15T18:40:58.9865593Z [ 12%] Building CXX object CMakeFiles/StageAudit.dir/tools/stage_audit.cpp.o
+2026-12-15T18:41:00.1893358Z [ 13%] Linking CXX executable LegacyIntegrity
+2026-12-15T18:41:00.2364774Z [ 13%] Built target LegacyIntegrity
+2026-12-15T18:41:00.2393222Z [ 15%] Generating juce_binarydata_StromfinalAssets/JuceLibraryCode/BinaryData1.cpp, juce_binarydata_StromfinalAssets/JuceLibraryCode/BinaryData2.cpp, juce_binarydata_StromfinalAssets/JuceLibraryCode/BinaryData.h
+2026-12-15T18:41:00.2515155Z [ 16%] Building CXX object CMakeFiles/StromfinalAssets.dir/juce_binarydata_StromfinalAssets/JuceLibraryCode/BinaryData1.cpp.o
+2026-12-15T18:41:00.2782228Z [ 18%] Building CXX object CMakeFiles/StromfinalAssets.dir/juce_binarydata_StromfinalAssets/JuceLibraryCode/BinaryData2.cpp.o
+2026-12-15T18:41:00.2950861Z [ 19%] Linking CXX static library libStromfinalAssets.a
+2026-12-15T18:41:01.1940498Z [ 21%] Linking CXX executable StageAudit
+2026-12-15T18:41:01.2463766Z [ 21%] Built target StageAudit
+2026-12-15T18:41:01.2520170Z [ 22%] Building CXX object CMakeFiles/Stromfinal_vst3_helper.dir/_deps/juce-src/modules/juce_audio_plugin_client/VST3/juce_VST3ManifestHelper.cpp.o
+2026-12-15T18:41:03.9748620Z [ 24%] Linking CXX executable Stromfinal_vst3_helper
+2026-12-15T18:41:04.0258554Z [ 24%] Built target Stromfinal_vst3_helper
+2026-12-15T18:41:10.1374336Z [ 24%] Built target StromfinalAssets
+2026-12-15T18:41:10.1435672Z [ 25%] Building CXX object CMakeFiles/Stromfinal.dir/Source/PluginProcessor.cpp.o
+2026-12-15T18:41:10.1437597Z [ 27%] Building CXX object CMakeFiles/Stromfinal.dir/Source/PluginEditor.cpp.o
+2026-12-15T18:41:13.3568514Z [ 28%] Building CXX object CMakeFiles/Stromfinal.dir/Source/ProductTypography.cpp.o
+2026-12-15T18:41:13.6224442Z [ 30%] Building CXX object CMakeFiles/Stromfinal.dir/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.cpp.o
+2026-12-15T18:41:14.6960043Z [ 31%] Building CXX object CMakeFiles/Stromfinal.dir/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors_ara.cpp.o
+2026-12-15T18:41:14.7064080Z [ 33%] Building CXX object CMakeFiles/Stromfinal.dir/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors_lv2_libs.cpp.o
+2026-12-15T18:41:14.7157596Z [ 34%] Building CXX object CMakeFiles/Stromfinal.dir/_deps/juce-src/modules/juce_gui_extra/juce_gui_extra.cpp.o
+2026-12-15T18:41:21.9969653Z [ 36%] Building CXX object CMakeFiles/Stromfinal.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.cpp.o
+2026-12-15T18:41:24.1908908Z [ 37%] Building CXX object CMakeFiles/Stromfinal.dir/_deps/juce-src/modules/juce_graphics/juce_graphics.cpp.o
+2026-12-15T18:42:06.7661260Z [ 39%] Building CXX object CMakeFiles/Stromfinal.dir/_deps/juce-src/modules/juce_graphics/juce_graphics_Harfbuzz.cpp.o
+2026-12-15T18:42:13.8740935Z [ 40%] Building C object CMakeFiles/Stromfinal.dir/_deps/juce-src/modules/juce_graphics/juce_graphics_Sheenbidi.c.o
+2026-12-15T18:42:14.4673049Z In file included from /home/runner/work/Stromfinal-vst/Stromfinal-vst/build/_deps/juce-src/modules/juce_graphics/unicode/sheenbidi/Source/SheenBidi.c:33,
+2026-12-15T18:42:14.4674661Z                  from /home/runner/work/Stromfinal-vst/Stromfinal-vst/build/_deps/juce-src/modules/juce_graphics/juce_graphics_Sheenbidi.c:50:
+2026-12-15T18:42:14.4676282Z In function ‘InitializeRuns’,
+2026-12-15T18:42:14.4677373Z     inlined from ‘SBLineCreate’ at /home/runner/work/Stromfinal-vst/Stromfinal-vst/build/_deps/juce-src/modules/juce_graphics/unicode/sheenbidi/Source/SBLine.c:270:30,
+2026-12-15T18:42:14.4679068Z     inlined from ‘SBParagraphCreateLine’ at /home/runner/work/Stromfinal-vst/Stromfinal-vst/build/_deps/juce-src/modules/juce_graphics/unicode/sheenbidi/Source/SBParagraph.c:681:16:
+2026-12-15T18:42:14.4681117Z /home/runner/work/Stromfinal-vst/Stromfinal-vst/build/_deps/juce-src/modules/juce_graphics/unicode/sheenbidi/Source/SBLine.c:188:27: warning: ‘((const SBLevel *)pointer)[32]’ may be used uninitialized [-Wmaybe-uninitialized]
+2026-12-15T18:42:14.4682288Z   188 |     (*runs).level = levels[0];
+2026-12-15T18:42:14.4682773Z       |                     ~~~~~~^~~
+2026-12-15T18:42:14.6077262Z [ 42%] Building CXX object CMakeFiles/Stromfinal.dir/_deps/juce-src/modules/juce_events/juce_events.cpp.o
+2026-12-15T18:42:18.0273710Z [ 43%] Building CXX object CMakeFiles/Stromfinal.dir/_deps/juce-src/modules/juce_core/juce_core.cpp.o
+2026-12-15T18:42:37.5048082Z In file included from /home/runner/work/Stromfinal-vst/Stromfinal-vst/build/_deps/juce-src/modules/juce_core/juce_core.cpp:193:
+2026-12-15T18:42:37.5057772Z In constructor ‘juce::var::var(juce::var&&)’,
+2026-12-15T18:42:37.5060266Z     inlined from ‘void juce::ArrayBase<ElementType, TypeOfCriticalSectionToUse>::addAssumingCapacityIsReady(Elements&& ...) [with Elements = {juce::var}; ElementType = juce::var; TypeOfCriticalSectionToUse = juce::DummyCriticalSection]’ at /home/runner/work/Stromfinal-vst/Stromfinal-vst/build/_deps/juce-src/modules/juce_core/containers/juce_ArrayBase.h:568:10,
+2026-12-15T18:42:37.5063504Z     inlined from ‘void juce::ArrayBase<ElementType, TypeOfCriticalSectionToUse>::addImpl(Elements&& ...) [with Elements = {juce::var}; ElementType = juce::var; TypeOfCriticalSectionToUse = juce::DummyCriticalSection]’ at /home/runner/work/Stromfinal-vst/Stromfinal-vst/build/_deps/juce-src/modules/juce_core/containers/juce_ArrayBase.h:562:36,
+2026-12-15T18:42:37.5066583Z     inlined from ‘void juce::ArrayBase<ElementType, TypeOfCriticalSectionToUse>::add(ElementType&&) [with ElementType = juce::var; TypeOfCriticalSectionToUse = juce::DummyCriticalSection]’ at /home/runner/work/Stromfinal-vst/Stromfinal-vst/build/_deps/juce-src/modules/juce_core/containers/juce_ArrayBase.h:278:17,
+2026-12-15T18:42:37.5069877Z     inlined from ‘void juce::Array<ElementType, TypeOfCriticalSectionToUse, minimumAllocatedSize>::add(ElementType&&) [with ElementType = juce::var; TypeOfCriticalSectionToUse = juce::DummyCriticalSection; int minimumAllocatedSize = 0]’ at /home/runner/work/Stromfinal-vst/Stromfinal-vst/build/_deps/juce-src/modules/juce_core/containers/juce_Array.h:443:20,
+2026-12-15T18:42:37.5072387Z     inlined from ‘static std::optional<juce::var> juce::JSONUtils::setPointer(const juce::var&, juce::String, const juce::var&)’ at /home/runner/work/Stromfinal-vst/Stromfinal-vst/build/_deps/juce-src/modules/juce_core/json/juce_JSONUtils.cpp:114:28:
+2026-12-15T18:42:37.5074443Z /home/runner/work/Stromfinal-vst/Stromfinal-vst/build/_deps/juce-src/modules/juce_core/containers/juce_Variant.cpp:599:7: warning: ‘<unnamed>.juce::var::value’ may be used uninitialized [-Wmaybe-uninitialized]
+2026-12-15T18:42:37.5075543Z   599 |       value (other.value)
+2026-12-15T18:42:37.5075907Z       |       ^~~~~~~~~~~~~~~~~~~
+2026-12-15T18:42:37.5076603Z In file included from /home/runner/work/Stromfinal-vst/Stromfinal-vst/build/_deps/juce-src/modules/juce_core/juce_core.cpp:195:
+2026-12-15T18:42:37.5078716Z /home/runner/work/Stromfinal-vst/Stromfinal-vst/build/_deps/juce-src/modules/juce_core/json/juce_JSONUtils.cpp: In static member function ‘static std::optional<juce::var> juce::JSONUtils::setPointer(const juce::var&, juce::String, const juce::var&)’:
+2026-12-15T18:42:37.5080703Z /home/runner/work/Stromfinal-vst/Stromfinal-vst/build/_deps/juce-src/modules/juce_core/json/juce_JSONUtils.cpp:114:28: note: ‘<anonymous>’ declared here
+2026-12-15T18:42:37.5081714Z   114 |                 copied.add ({});
+2026-12-15T18:42:37.5082137Z       |                 ~~~~~~~~~~~^~~~
+2026-12-15T18:42:38.3449696Z [ 45%] Building CXX object CMakeFiles/Stromfinal.dir/_deps/juce-src/modules/juce_core/juce_core_CompilationTime.cpp.o
+2026-12-15T18:42:38.3554568Z [ 46%] Building CXX object CMakeFiles/Stromfinal.dir/_deps/juce-src/modules/juce_data_structures/juce_data_structures.cpp.o
+2026-12-15T18:42:39.0901088Z [ 48%] Building CXX object CMakeFiles/Stromfinal.dir/_deps/juce-src/modules/juce_audio_basics/juce_audio_basics.cpp.o
+2026-12-15T18:42:47.6609146Z [ 50%] Linking CXX static library Stromfinal_artefacts/Release/libStromfinal_SharedCode.a
+2026-12-15T18:42:47.8205865Z [ 50%] Built target Stromfinal
+2026-12-15T18:42:47.8262009Z [ 51%] Building CXX object CMakeFiles/ProcessorTests.dir/Tests/ProcessorTests.cpp.o
+2026-12-15T18:42:47.8264121Z [ 53%] Building CXX object CMakeFiles/Stromfinal_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.cpp.o
+2026-12-15T18:42:47.8323006Z <command-line>: warning: ‘JUCE_STANDALONE_APPLICATION’ redefined
+2026-12-15T18:42:47.8323642Z <command-line>: note: this is the location of the previous definition
+2026-12-15T18:42:47.8373493Z [ 54%] Building CXX object CMakeFiles/Stromfinal_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
+2026-12-15T18:42:47.8465510Z [ 56%] Building CXX object CMakeFiles/Stromfinal_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
+2026-12-15T18:42:47.8555495Z [ 57%] Building CXX object CMakeFiles/Stromfinal_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.cpp.o
+2026-12-15T18:42:47.8647809Z [ 59%] Building CXX object CMakeFiles/Stromfinal_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
+2026-12-15T18:42:47.8733750Z [ 60%] Building CXX object CMakeFiles/Stromfinal_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
+2026-12-15T18:42:47.8821366Z [ 62%] Building CXX object CMakeFiles/Stromfinal_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.cpp.o
+2026-12-15T18:42:47.8912257Z [ 63%] Building CXX object CMakeFiles/Stromfinal_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.cpp.o
+2026-12-15T18:42:50.4213404Z [ 65%] Linking CXX executable ProcessorTests_artefacts/Release/ProcessorTests
+2026-12-15T18:42:50.7088571Z [ 65%] Built target ProcessorTests
+2026-12-15T18:42:50.7144286Z [ 66%] Building CXX object CMakeFiles/StromfinalScreenshot.dir/tools/screenshot.cpp.o
+2026-12-15T18:42:50.7202716Z <command-line>: warning: ‘JUCE_STANDALONE_APPLICATION’ redefined
+2026-12-15T18:42:50.7203419Z <command-line>: note: this is the location of the previous definition
+2026-12-15T18:42:53.0351944Z [ 68%] Linking CXX executable StromfinalScreenshot_artefacts/Release/StromfinalScreenshot
+2026-12-15T18:42:53.3198838Z [ 68%] Built target StromfinalScreenshot
+2026-12-15T18:42:53.3253552Z [ 69%] Building CXX object CMakeFiles/ProcessorSanitizers.dir/Tests/ProcessorTests.cpp.o
+2026-12-15T18:42:53.3318760Z <command-line>: warning: ‘JUCE_STANDALONE_APPLICATION’ redefined
+2026-12-15T18:42:53.3319714Z <command-line>: note: this is the location of the previous definition
+2026-12-15T18:42:56.7066074Z [ 71%] Building CXX object CMakeFiles/ProcessorSanitizers.dir/Source/PluginProcessor.cpp.o
+2026-12-15T18:42:56.7127056Z <command-line>: warning: ‘JUCE_STANDALONE_APPLICATION’ redefined
+2026-12-15T18:42:56.7127782Z <command-line>: note: this is the location of the previous definition
+2026-12-15T18:43:02.2401551Z [ 72%] Building CXX object CMakeFiles/ProcessorSanitizers.dir/Source/PluginEditor.cpp.o
+2026-12-15T18:43:02.2461857Z <command-line>: warning: ‘JUCE_STANDALONE_APPLICATION’ redefined
+2026-12-15T18:43:02.2462905Z <command-line>: note: this is the location of the previous definition
+2026-12-15T18:43:02.4781717Z [ 74%] Linking CXX shared module Stromfinal_artefacts/Release/VST3/Stromfinal.vst3/Contents/x86_64-linux/Stromfinal.so
+2026-12-15T18:43:03.1015225Z removing moduleinfo.json
+2026-12-15T18:43:03.1043339Z creating /home/runner/work/Stromfinal-vst/Stromfinal-vst/build/Stromfinal_artefacts/Release/VST3/Stromfinal.vst3
+2026-12-15T18:43:03.1091621Z [ 74%] Built target Stromfinal_VST3
+2026-12-15T18:43:03.1109592Z [ 75%] Building CXX object CMakeFiles/ProcessorSanitizers.dir/Source/ProductTypography.cpp.o
+2026-12-15T18:43:03.1172327Z <command-line>: warning: ‘JUCE_STANDALONE_APPLICATION’ redefined
+2026-12-15T18:43:03.1173013Z <command-line>: note: this is the location of the previous definition
+2026-12-15T18:43:04.5979108Z [ 77%] Building CXX object CMakeFiles/Vst3Integration.dir/tools/vst_host.cpp.o
+2026-12-15T18:43:07.0605550Z [ 78%] Linking CXX executable ProcessorSanitizers_artefacts/Release/ProcessorSanitizers
+2026-12-15T18:43:07.7416659Z [ 80%] Building CXX object CMakeFiles/Vst3Integration.dir/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.cpp.o
+2026-12-15T18:43:07.9778875Z [ 80%] Built target ProcessorSanitizers
+2026-12-15T18:43:07.9798540Z [ 81%] Building CXX object CMakeFiles/Vst3Integration.dir/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors_ara.cpp.o
+2026-12-15T18:43:07.9891460Z [ 83%] Building CXX object CMakeFiles/Vst3Integration.dir/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors_lv2_libs.cpp.o
+2026-12-15T18:43:07.9975310Z [ 84%] Building CXX object CMakeFiles/Vst3Integration.dir/_deps/juce-src/modules/juce_gui_extra/juce_gui_extra.cpp.o
+2026-12-15T18:43:15.4207238Z [ 86%] Building CXX object CMakeFiles/Vst3Integration.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.cpp.o
+2026-12-15T18:43:31.0611806Z [ 87%] Building CXX object CMakeFiles/Vst3Integration.dir/_deps/juce-src/modules/juce_graphics/juce_graphics.cpp.o
+2026-12-15T18:44:05.6543510Z [ 89%] Building CXX object CMakeFiles/Vst3Integration.dir/_deps/juce-src/modules/juce_graphics/juce_graphics_Harfbuzz.cpp.o
+2026-12-15T18:44:12.9853519Z [ 90%] Building C object CMakeFiles/Vst3Integration.dir/_deps/juce-src/modules/juce_graphics/juce_graphics_Sheenbidi.c.o
+2026-12-15T18:44:13.5209457Z [ 92%] Building CXX object CMakeFiles/Vst3Integration.dir/_deps/juce-src/modules/juce_events/juce_events.cpp.o
+2026-12-15T18:44:16.8316059Z [ 93%] Building CXX object CMakeFiles/Vst3Integration.dir/_deps/juce-src/modules/juce_core/juce_core.cpp.o
+2026-12-15T18:44:36.6949631Z [ 95%] Building CXX object CMakeFiles/Vst3Integration.dir/_deps/juce-src/modules/juce_core/juce_core_CompilationTime.cpp.o
+2026-12-15T18:44:36.7046880Z [ 96%] Building CXX object CMakeFiles/Vst3Integration.dir/_deps/juce-src/modules/juce_data_structures/juce_data_structures.cpp.o
+2026-12-15T18:44:37.2513636Z [ 98%] Building CXX object CMakeFiles/Vst3Integration.dir/_deps/juce-src/modules/juce_audio_basics/juce_audio_basics.cpp.o
+2026-12-15T18:44:45.6711400Z [100%] Linking CXX executable Vst3Integration_artefacts/Release/Vst3Integration
+2026-12-15T18:44:45.9884990Z [100%] Built target Vst3Integration
+2026-12-15T18:44:45.9949158Z ##[group]Run xvfb-run -a sh -c 'openbox >/tmp/openbox-stromfinal.log 2>&1 & ctest --test-dir build --output-on-failure -V --output-log linux-tests.txt'
+2026-12-15T18:44:45.9950140Z [36;1mxvfb-run -a sh -c 'openbox >/tmp/openbox-stromfinal.log 2>&1 & ctest --test-dir build --output-on-failure -V --output-log linux-tests.txt'[0m
+2026-12-15T18:44:45.9967765Z shell: /usr/bin/bash -e {0}
+2026-12-15T18:44:45.9968028Z ##[endgroup]
+2026-12-15T18:44:46.8593322Z UpdateCTestConfiguration  from :/home/runner/work/Stromfinal-vst/Stromfinal-vst/build/DartConfiguration.tcl
+2026-12-15T18:44:46.8593991Z Parse Config file:/home/runner/work/Stromfinal-vst/Stromfinal-vst/build/DartConfiguration.tcl
+2026-12-15T18:44:46.8994259Z Test project /home/runner/work/Stromfinal-vst/Stromfinal-vst/build
+2026-12-15T18:44:46.8994657Z Constructing a list of tests
+2026-12-15T18:44:46.9007479Z Done constructing a list of tests
+2026-12-15T18:44:46.9007756Z Updating test list for fixtures
+2026-12-15T18:44:46.9008188Z Added 0 tests to meet fixture requirements
+2026-12-15T18:44:46.9029157Z Checking test dependency graph...
+2026-12-15T18:44:46.9030210Z Checking test dependency graph end
+2026-12-15T18:44:46.9048546Z test 1
+2026-12-15T18:44:46.9052959Z     Start 1: DSP
+2026-12-15T18:44:46.9053201Z 
+2026-12-15T18:44:46.9053623Z 1: Test command: /home/runner/work/Stromfinal-vst/Stromfinal-vst/build/DSPTests
+2026-12-15T18:44:46.9054166Z 1: Working Directory: /home/runner/work/Stromfinal-vst/Stromfinal-vst/build
+2026-12-15T18:44:46.9054580Z 1: Test timeout computed to be: 1500
+2026-12-15T18:44:47.3894186Z 1: PASS exact neutral float/double; mono/stereo; six rates; five block sizes; no allocations
+2026-12-15T18:44:47.3894660Z 1: PASS impulse begins on sample zero; bypass exact
+2026-12-15T18:44:47.3895098Z 1: PASS SVF frequency response and stable bounded coefficients
+2026-12-15T18:44:47.3895468Z 1: PASS 2:1 curve, soft knee, attack and programme release
+2026-12-15T18:44:47.3895807Z 1: PASS exact linked antiphase symmetry / mono integrity
+2026-12-15T18:44:47.3896178Z 1: PASS smoothing, silence and nonfinite recovery
+2026-12-15T18:44:47.3896582Z 1: PASS learn statistics, short/silent/clipped/cancel/reset, calibration bounds
+2026-12-15T18:44:47.3897048Z 1: PASS end-to-end 30s learning from generated audio, including quiet/medium/loud sections
+2026-12-15T18:44:47.3897441Z 1: PASS block partition invariance (1 vs 512 samples)
+2026-12-15T18:44:47.3897799Z 1: BENCHMARK stereo 48k / 512: 0.983436 % of one core (includes signal generation)
+2026-12-15T18:44:47.3898180Z 1: SUCCESS 2247078 checks
+2026-12-15T18:44:47.3901213Z 1/7 Test #1: DSP ..............................   Passed    0.48 sec
+2026-12-15T18:44:47.3930545Z test 2
+2026-12-15T18:44:47.3930991Z     Start 2: Effects
+2026-12-15T18:44:47.3931151Z 
+2026-12-15T18:44:47.3931415Z 2: Test command: /home/runner/work/Stromfinal-vst/Stromfinal-vst/build/EffectTests
+2026-12-15T18:44:47.3932034Z 2: Working Directory: /home/runner/work/Stromfinal-vst/Stromfinal-vst/build
+2026-12-15T18:44:47.3932404Z 2: Test timeout computed to be: 1500
+2026-12-15T18:44:56.0742379Z 2: -35,0,0,0,0,-240
+2026-12-15T18:44:56.0742739Z 2: -35,0.25,0,0.102875202,0.174504878,-46.4404213
+2026-12-15T18:44:56.0743487Z 2: -35,0.5,0,0.205750404,0.349009755,-40.4177995
+2026-12-15T18:44:56.0743825Z 2: -35,0.75,0,0.308625606,0.523514633,-36.8941763
+2026-12-15T18:44:56.0744196Z 2: -35,1,0,0.411500808,0.698019511,-34.3938276
+2026-12-15T18:44:56.0744635Z 2: -35,0,0,0,0,-240
+2026-12-15T18:44:56.0744935Z 2: -35,0,0.25,0,0,-40.2153718
+2026-12-15T18:44:56.0745239Z 2: -35,0,0.5,0,0,-33.163615
+2026-12-15T18:44:56.0745505Z 2: -35,0,0.75,0,0,-28.8910387
+2026-12-15T18:44:56.0745815Z 2: -35,0,1,0,0,-25.8377597
+2026-12-15T18:44:56.0746093Z 2: -25,0,0,0,0,-240
+2026-12-15T18:44:56.0746373Z 2: -25,0.25,0,0.102875616,0.174504893,-46.4404387
+2026-12-15T18:44:56.0746743Z 2: -25,0.5,0,0.205751233,0.349009785,-40.4178169
+2026-12-15T18:44:56.0747109Z 2: -25,0.75,0,0.308626849,0.523514678,-36.8941936
+2026-12-15T18:44:56.0747912Z 2: -25,1,0,0.411502465,0.69801957,-34.3938448
+2026-12-15T18:44:56.0748228Z 2: -25,0,0,0,0,-240
+2026-12-15T18:44:56.0748517Z 2: -25,0,0.25,0,0,-40.2153718
+2026-12-15T18:44:56.0748806Z 2: -25,0,0.5,0,0,-33.163615
+2026-12-15T18:44:56.0749095Z 2: -25,0,0.75,0,0,-28.8910387
+2026-12-15T18:44:56.0749615Z 2: -25,0,1,0,0,-25.8377597
+2026-12-15T18:44:56.0749902Z 2: -18,0,0,0,0,-240
+2026-12-15T18:44:56.0750176Z 2: -18,0.25,0,0.10287887,0.174505009,-46.4405757
+2026-12-15T18:44:56.0750622Z 2: -18,0.5,0,0.20575774,0.349010018,-40.4179532
+2026-12-15T18:44:56.0750980Z 2: -18,0.75,0,0.30863661,0.523515026,-36.8943293
+2026-12-15T18:44:56.0751379Z 2: -18,1,0,0.411515481,0.698020035,-34.3939798
+2026-12-15T18:44:56.0751709Z 2: -18,0,0,0,0,-240
+2026-12-15T18:44:56.0751990Z 2: -18,0,0.25,0,0,-40.2153718
+2026-12-15T18:44:56.0752320Z 2: -18,0,0.5,0,0,-33.163615
+2026-12-15T18:44:56.0752641Z 2: -18,0,0.75,0,0,-28.8910387
+2026-12-15T18:44:56.0753090Z 2: -18,0,1,0,0,-25.8377597
+2026-12-15T18:44:56.0753386Z 2: -12,0,0,0,0,-240
+2026-12-15T18:44:56.0753710Z 2: -12,0.25,0,0.102886938,0.174505297,-46.4409143
+2026-12-15T18:44:56.0754087Z 2: -12,0.5,0,0.205773875,0.349010593,-40.4182903
+2026-12-15T18:44:56.0754470Z 2: -12,0.75,0,0.308660813,0.52351589,-36.8946649
+2026-12-15T18:44:56.0754826Z 2: -12,1,0,0.411547751,0.698021187,-34.3943138
+2026-12-15T18:44:56.0755179Z 2: -12,0,0,0,0,-240
+2026-12-15T18:44:56.0755482Z 2: -12,0,0.25,0,0,-40.2153718
+2026-12-15T18:44:56.0755770Z 2: -12,0,0.5,0,0,-33.163615
+2026-12-15T18:44:56.0756023Z 2: -12,0,0.75,0,0,-28.8910387
+2026-12-15T18:44:56.0756266Z 2: -12,0,1,0,0,-25.8377597
+2026-12-15T18:44:56.0756840Z 2: SUCCESS effect 6168421 checks; neutral EQ, bounded GR, work-level invariance and optional colour (no minimum ENHANCE effect required)
+2026-12-15T18:44:56.0761345Z 2/7 Test #2: Effects ..........................   Passed    8.68 sec
+2026-12-15T18:44:56.0763644Z test 3
+2026-12-15T18:44:56.0763912Z     Start 3: LegacyIntegrity
+2026-12-15T18:44:56.0764058Z 
+2026-12-15T18:44:56.0764289Z 3: Test command: /home/runner/work/Stromfinal-vst/Stromfinal-vst/build/LegacyIntegrity
+2026-12-15T18:44:56.0764778Z 3: Working Directory: /home/runner/work/Stromfinal-vst/Stromfinal-vst/build
+2026-12-15T18:44:56.0765163Z 3: Test timeout computed to be: 1500
+2026-12-15T18:44:56.5046474Z 3: SUCCESS legacy isolation 1383424 checks; all-enabled diagnostic engine bit-identical to frozen v0.2, all-disabled exact dry
+2026-12-15T18:44:56.5047326Z 3/7 Test #3: LegacyIntegrity ..................   Passed    0.43 sec
+2026-12-15T18:44:56.5047751Z test 4
+2026-12-15T18:44:56.5048045Z     Start 4: Processor
+2026-12-15T18:44:56.5048287Z 
+2026-12-15T18:44:56.5048671Z 4: Test command: /home/runner/work/Stromfinal-vst/Stromfinal-vst/build/ProcessorTests_artefacts/Release/ProcessorTests
+2026-12-15T18:44:56.5049597Z 4: Working Directory: /home/runner/work/Stromfinal-vst/Stromfinal-vst/build
+2026-12-15T18:44:56.5050068Z 4: Test timeout computed to be: 1500
+2026-12-15T18:44:58.5206266Z 4: SUCCESS processor 13031 checks; zero host latency, state, bypass, layout, recall
+2026-12-15T18:44:58.5210333Z 4/7 Test #4: Processor ........................   Passed    2.02 sec
+2026-12-15T18:44:58.5212042Z test 5
+2026-12-15T18:44:58.5212308Z     Start 5: VST3Native
+2026-12-15T18:44:58.5212573Z 
+2026-12-15T18:44:58.5213590Z 5: Test command: /home/runner/work/Stromfinal-vst/Stromfinal-vst/build/Vst3Integration_artefacts/Release/Vst3Integration "/home/runner/work/Stromfinal-vst/Stromfinal-vst/build/Stromfinal_artefacts/Release/VST3/Stromfinal.vst3" "/home/runner/work/Stromfinal-vst/Stromfinal-vst/build/vst3-integration"
+2026-12-15T18:44:58.5214919Z 5: Working Directory: /home/runner/work/Stromfinal-vst/Stromfinal-vst/build
+2026-12-15T18:44:58.5215285Z 5: Test timeout computed to be: 240
+2026-12-15T18:44:59.3251868Z 5: VST3 0.3.0 level -35 editor 25 25 660 804
+2026-12-15T18:45:00.6186735Z 5: Retrying OS LEARN input after desktop startup
+2026-12-15T18:45:04.9431423Z 5: VST3 0.3.0 level -25 editor 25 25 660 804
+2026-12-15T18:45:08.7697219Z 5: VST3 0.3.0 level -18 editor 25 25 660 804
+2026-12-15T18:45:12.6143758Z 5: VST3 0.3.0 level -12 editor 25 25 660 804
+2026-12-15T18:45:15.6650580Z 5: SUCCESS actual VST3 0.3.0; real editor LEARN input, actual state, all macro positions and all non-clipping work levels; host latency 0
+2026-12-15T18:45:15.6667073Z 5/7 Test #5: VST3Native .......................   Passed   17.15 sec
+2026-12-15T18:45:15.6668564Z test 6
+2026-12-15T18:45:15.6668978Z     Start 6: VST3Orchestra
+2026-12-15T18:45:15.6669166Z 
+2026-12-15T18:45:15.6670504Z 6: Test command: /home/runner/work/Stromfinal-vst/Stromfinal-vst/build/Vst3Integration_artefacts/Release/Vst3Integration "/home/runner/work/Stromfinal-vst/Stromfinal-vst/build/Stromfinal_artefacts/Release/VST3/Stromfinal.vst3" "/home/runner/work/Stromfinal-vst/Stromfinal-vst/build/vst3-orchestra" "/home/runner/work/Stromfinal-vst/Stromfinal-vst/Tests/fixtures/orchestra-reference.f32"
+2026-12-15T18:45:15.6671976Z 6: Working Directory: /home/runner/work/Stromfinal-vst/Stromfinal-vst/build
+2026-12-15T18:45:15.6672363Z 6: Test timeout computed to be: 240
+2026-12-15T18:45:16.3048974Z 6: VST3 0.3.0 level -35 editor 25 25 660 804
+2026-12-15T18:45:19.9554078Z 6: VST3 0.3.0 level -25 editor 25 25 660 804
+2026-12-15T18:45:23.1903735Z 6: SKIP real material at -18 dBFS RMS: would clip
+2026-12-15T18:45:23.1904769Z 6: SKIP real material at -12 dBFS RMS: would clip
+2026-12-15T18:45:23.1905604Z 6: SUCCESS actual VST3 0.3.0; real editor LEARN input, actual state, all macro positions and all non-clipping work levels; host latency 0
+2026-12-15T18:45:23.1956999Z 6/7 Test #6: VST3Orchestra ....................   Passed    7.53 sec
+2026-12-15T18:45:23.1958717Z test 7
+2026-12-15T18:45:23.1959017Z     Start 7: ProcessorSanitizers
+2026-12-15T18:45:23.1959414Z 
+2026-12-15T18:45:23.1959889Z 7: Test command: /home/runner/work/Stromfinal-vst/Stromfinal-vst/build/ProcessorSanitizers_artefacts/Release/ProcessorSanitizers
+2026-12-15T18:45:23.1960508Z 7: Working Directory: /home/runner/work/Stromfinal-vst/Stromfinal-vst/build
+2026-12-15T18:45:23.1960869Z 7: Test timeout computed to be: 1500
+2026-12-15T18:45:24.1054968Z 7: SUCCESS processor 13031 checks; zero host latency, state, bypass, layout, recall
+2026-12-15T18:45:24.1100849Z 7/7 Test #7: ProcessorSanitizers ..............   Passed    0.91 sec
+2026-12-15T18:45:24.1103466Z 
+2026-12-15T18:45:24.1103581Z 100% tests passed out of 7
+2026-12-15T18:45:24.1103776Z 
+2026-12-15T18:45:24.1103897Z Total Test time (real) =  37.21 sec
+2026-12-15T18:45:24.1492534Z ##[group]Run mkdir -p docs/validation/linux
+2026-12-15T18:45:24.1492919Z [36;1mmkdir -p docs/validation/linux[0m
+2026-12-15T18:45:24.1493327Z [36;1mfor folder in build/vst3-*; do [ ! -d "$folder" ] || cp -r "$folder" docs/validation/linux/; done[0m
+2026-12-15T18:45:24.1493827Z [36;1mif [ -f linux-tests.txt ]; then cp linux-tests.txt docs/validation/linux/; fi[0m
+2026-12-15T18:45:24.1511008Z shell: /usr/bin/bash -e {0}
+2026-12-15T18:45:24.1511375Z ##[endgroup]
+2026-12-15T18:45:24.1622609Z ##[group]Run curl -fsSL https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_Linux.zip -o pluginval.zip
+2026-12-15T18:45:24.1623285Z [36;1mcurl -fsSL https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_Linux.zip -o pluginval.zip[0m
+2026-12-15T18:45:24.1623918Z [36;1mecho 'c01c49d8063965c4c2dea8324468336768f5c9139e0b1caebde14c2400b55352  pluginval.zip' | sha256sum -c -[0m
+2026-12-15T18:45:24.1624398Z [36;1munzip -q pluginval.zip -d pluginval[0m
+2026-12-15T18:45:24.1624826Z [36;1mchmod +x pluginval/pluginval[0m
+2026-12-15T18:45:24.1625160Z [36;1mmkdir -p docs/validation/linux-pluginval[0m
+2026-12-15T18:45:24.1625915Z [36;1mxvfb-run -a pluginval/pluginval --strictness-level 8 --output-dir "$PWD/docs/validation/linux-pluginval" --validate "$PWD/build/Stromfinal_artefacts/Release/VST3/Stromfinal.vst3" > docs/validation/linux-pluginval/stdout.txt 2>&1[0m
+2026-12-15T18:45:24.1626842Z [36;1mpython3 tools/check_pluginval.py docs/validation/linux-pluginval[0m
+2026-12-15T18:45:24.1641483Z shell: /usr/bin/bash -e {0}
+2026-12-15T18:45:24.1641760Z ##[endgroup]
+2026-12-15T18:45:24.3558019Z pluginval.zip: OK
+2026-12-15T18:45:37.3377799Z Confirmed pluginval SUCCESS
+2026-12-15T18:45:37.3459567Z ##[group]Run actions/upload-artifact@v4
+2026-12-15T18:45:37.3459926Z with:
+2026-12-15T18:45:37.3460317Z   name: Stromfinal-0.3-DEV-Linux-validation
+2026-12-15T18:45:37.3460713Z   path: linux-tests.txt
+docs/validation/linux-pluginval/
+docs/validation/linux/
+
+2026-12-15T18:45:37.3461089Z   if-no-files-found: warn
+2026-12-15T18:45:37.3461343Z   compression-level: 6
+2026-12-15T18:45:37.3461575Z   overwrite: false
+2026-12-15T18:45:37.3461842Z   include-hidden-files: false
+2026-12-15T18:45:37.3462107Z ##[endgroup]
+2026-12-15T18:45:37.4753676Z (node:5352) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-15T18:45:37.4754288Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-15T18:45:37.4921778Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-15T18:45:37.4923668Z The least common ancestor is /home/runner/work/Stromfinal-vst/Stromfinal-vst. This will be the root directory of the artifact
+2026-12-15T18:45:37.4924642Z With the provided path, there will be 24 files uploaded
+2026-12-15T18:45:37.4925438Z Artifact name is valid!
+2026-12-15T18:45:37.4925855Z Root directory input is valid!
+2026-12-15T18:45:37.7782906Z Beginning upload of artifact content to blob storage
+2026-12-15T18:45:37.8865318Z (node:5352) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-15T18:45:37.9379903Z Uploaded bytes 24081
+2026-12-15T18:45:37.9565565Z Finished uploading artifact content to blob storage!
+2026-12-15T18:45:37.9566268Z SHA256 digest of uploaded artifact zip is 99fa0ae8a383f314a2f7a0f036a6e8b979f8f09941d2cb0ef2acca9dfd75dd1c
+2026-12-15T18:45:37.9567106Z Finalizing artifact upload
+2026-12-15T18:45:38.3045801Z Artifact Stromfinal-0.3-DEV-Linux-validation.zip successfully finalized. Artifact ID 16917621482
+2026-12-15T18:45:38.3046527Z Artifact Stromfinal-0.3-DEV-Linux-validation has been successfully uploaded! Final size is 24081 bytes. Artifact ID is 16917621482
+2026-12-15T18:45:38.3051193Z Artifact download URL: https://github.com/StromschlagProductions/Stromfinal-vst/actions/runs/49617480267/artifacts/16917621482
+2026-12-15T18:45:38.3236254Z Post job cleanup.
+2026-12-15T18:45:38.3935242Z [command]/usr/bin/git version
+2026-12-15T18:45:38.3971619Z git version 2.56.1
+2026-12-15T18:45:38.4002439Z Temporarily overriding HOME='/home/runner/work/_temp/75d8fda3-4668-40b9-b320-39bec6dcff77' before making global git config changes
+2026-12-15T18:45:38.4003168Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-15T18:45:38.4006822Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Stromfinal-vst/Stromfinal-vst
+2026-12-15T18:45:38.4037114Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-15T18:45:38.4063956Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-15T18:45:38.4270976Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-15T18:45:38.4284596Z http.https://github.com/.extraheader
+2026-12-15T18:45:38.4292479Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-15T18:45:38.4329802Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-15T18:45:38.4513055Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-15T18:45:38.4533355Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-15T18:45:38.4948321Z Cleaning up orphan processes
+2026-12-15T18:45:38.5218160Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+

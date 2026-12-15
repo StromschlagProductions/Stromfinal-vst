@@ -1,0 +1,9 @@
+{
+  "test_input": "Licensed Beethoven reference fixture, NOT actual STROMSCORE",
+  "passed": true,
+  "native_sample_rate": 48000,
+  "files": 24,
+  "saved_state02_import": true,
+  "fixed_lufs_readback_tolerance": 0.005,
+  "uploads": false
+}

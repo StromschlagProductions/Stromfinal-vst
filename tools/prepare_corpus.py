@@ -23,6 +23,7 @@ for name,segments in specs.items():
   fade=np.linspace(0,1,480);x[:480]*=fade[:,None];x[-480:]*=fade[::-1,None];parts.append(x)
  x=np.concatenate(parts);scale=10**(-27/20)/np.sqrt(np.mean(x*x));x*=scale
  # Retain relative dynamics; use only a common extra attenuation if a high crest factor needs it.
- if np.max(np.abs(x))>10**(-3/20):x*=10**(-3/20)/np.max(np.abs(x))
+ if np.max(np.abs(x))>10**(-3/20):
+  extra=10**(-3/20)/np.max(np.abs(x));x*=extra;scale*=extra
  data=x.astype('<f4').tobytes();f=out/(name+'.f32');f.write_bytes(data);manifest[name]={'file':f.name,'sample_rate':48000,'channels':2,'seconds':36,'segments':segments,'gain_db':float(20*np.log10(scale)),'rms_dbfs':float(10*np.log10(np.mean(x*x))),'peak_dbfs':float(20*np.log10(np.max(np.abs(x)))),'sha256':hashlib.sha256(data).hexdigest(),'edits':'12 s regions joined, 10 ms fades, one common fixed gain; no section normalization. Peak guard uses another common attenuation only.'}
 (out/'CORPUS.json').write_text(json.dumps(manifest,indent=2)+'\n');(out/'ORIGINAL-AUDIO-TAGS.json').write_text(json.dumps(tags,indent=2)+'\n');print(json.dumps(manifest,indent=2))

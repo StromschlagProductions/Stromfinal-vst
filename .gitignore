@@ -6,3 +6,7 @@ __pycache__/
 # Reproducible intermediate measurement waveforms; retain CSV/JSON/plots.
 /docs/messungen/*.f32
 /docs/messungen/*.f64
+
+/work/
+/private/
+/local-audio/

@@ -1,0 +1,9 @@
+{
+  "render_input": "Tests/fixtures/orchestra-reference.f32",
+  "learn_window_seconds": [
+    24,
+    36
+  ],
+  "gain_relative_to_full_input_db": 0,
+  "note": "Dense third region only; no separate normalization. Contrasts whole-mixture vs dense-only learning."
+}

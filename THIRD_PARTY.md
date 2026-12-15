@@ -12,3 +12,11 @@
 - Keine proprietären DSP-Implementierungen, Herstellerlogos oder Zielkurven übernommen. SSL, Waves, Brainworx, Studio One und weitere genannte Produkte bleiben Marken ihrer jeweiligen Rechteinhaber.
 
 - Orchester-Messfixture und abgeleitete Audiobeispiele: **(O) EFF Open Audio License v1.0**, keine AGPL-Audiodateien. Vollständige Zuschreibung, Original-Tags, Quellen und Lizenztext in `Tests/fixtures/AUDIO-LICENSE.md`, `ORIGINAL-AUDIO-TAGS.json` und `OAL-1.0.html`. Aufführung: Fulda Symphonic Orchestra / Simon Schindler, Beethoven Symphonie Nr. 5, 2002.
+
+## Zusätzliche Forschungsaufnahmen in v0.3 DEV
+
+- Vivaldi, Frühling RV 269, I/II: John Harrison (Violine), Robert Turizziani (Dirigent), Wichita State University Chamber Players, 06.02.2000. Aufnahme-Copyright John Harrison; gewählte Lizenz CC BY-SA 4.0 aus der gewährten 1.0+-Lizenz. Ableitungen bleiben entsprechend lizenziert.
+- Tschaikowski, Romeo and Juliet — overture fantasy: Skidmore College Orchestra / Musopen, Januar 2008. Aufnahme ausdrücklich gemeinfrei gewidmet (PD-author), mit dokumentierter Rechtefreigabe. Musopen-Zuschreibung bleibt erhalten.
+- Fulda / Beethoven bleibt (O) EFF Open Audio License v1.0; keine Gleichsetzung mit der Lizenz anderer Aufnahmen.
+
+Vollständige Quellen, Künstler, Lizenzlinks/-texte, Originalmetadaten, Revisions-IDs und SHA256 in Tests/fixtures/corpus03 und den Audioarchiven. Verschiedene Lizenzaufnahmen bleiben getrennte Audiodateien. Die Audio-Zusammenstellung ändert weder ihre Lizenzen noch die AGPL der Software. Historische 0.2-DSP-Kopien sind ausschließlich interne AGPL-Diagnose-/Referenzwerkzeuge und werden nicht in den ausgelieferten VST3-Prozessor eingebunden.

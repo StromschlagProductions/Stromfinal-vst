@@ -1,0 +1,87 @@
+UpdateCTestConfiguration  from :/workspace/work/source-check03/DartConfiguration.tcl
+Parse Config file:/workspace/work/source-check03/DartConfiguration.tcl
+Test project /workspace/work/source-check03
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: DSP
+
+1: Test command: /workspace/work/source-check03/DSPTests
+1: Working Directory: /workspace/work/source-check03
+1: Test timeout computed to be: 1500
+1: PASS exact neutral float/double; mono/stereo; six rates; five block sizes; no allocations
+1: PASS impulse begins on sample zero; bypass exact
+1: PASS SVF frequency response and stable bounded coefficients
+1: PASS 2:1 curve, soft knee, attack and programme release
+1: PASS exact linked antiphase symmetry / mono integrity
+1: PASS smoothing, silence and nonfinite recovery
+1: PASS learn statistics, short/silent/clipped/cancel/reset, calibration bounds
+1: PASS end-to-end 30s learning from generated audio, including quiet/medium/loud sections
+1: PASS block partition invariance (1 vs 512 samples)
+1: BENCHMARK stereo 48k / 512: 1.31502 % of one core (includes signal generation)
+1: SUCCESS 2247078 checks
+1/3 Test #1: DSP ..............................   Passed    0.68 sec
+test 2
+    Start 2: Effects
+
+2: Test command: /workspace/work/source-check03/EffectTests
+2: Working Directory: /workspace/work/source-check03
+2: Test timeout computed to be: 1500
+2: -35,0,0,0,0,-240
+2: -35,0.25,0,0.102875202,0.174504878,-46.4404213
+2: -35,0.5,0,0.205750404,0.349009755,-40.4177995
+2: -35,0.75,0,0.308625606,0.523514633,-36.8941763
+2: -35,1,0,0.411500808,0.698019511,-34.3938276
+2: -35,0,0,0,0,-240
+2: -35,0,0.25,0,0,-40.2153718
+2: -35,0,0.5,0,0,-33.163615
+2: -35,0,0.75,0,0,-28.8910387
+2: -35,0,1,0,0,-25.8377597
+2: -25,0,0,0,0,-240
+2: -25,0.25,0,0.102875616,0.174504893,-46.4404387
+2: -25,0.5,0,0.205751233,0.349009785,-40.4178169
+2: -25,0.75,0,0.308626849,0.523514678,-36.8941936
+2: -25,1,0,0.411502465,0.69801957,-34.3938448
+2: -25,0,0,0,0,-240
+2: -25,0,0.25,0,0,-40.2153718
+2: -25,0,0.5,0,0,-33.163615
+2: -25,0,0.75,0,0,-28.8910387
+2: -25,0,1,0,0,-25.8377597
+2: -18,0,0,0,0,-240
+2: -18,0.25,0,0.10287887,0.174505009,-46.4405757
+2: -18,0.5,0,0.20575774,0.349010018,-40.4179532
+2: -18,0.75,0,0.30863661,0.523515026,-36.8943293
+2: -18,1,0,0.411515481,0.698020035,-34.3939798
+2: -18,0,0,0,0,-240
+2: -18,0,0.25,0,0,-40.2153718
+2: -18,0,0.5,0,0,-33.163615
+2: -18,0,0.75,0,0,-28.8910387
+2: -18,0,1,0,0,-25.8377597
+2: -12,0,0,0,0,-240
+2: -12,0.25,0,0.102886938,0.174505297,-46.4409143
+2: -12,0.5,0,0.205773875,0.349010593,-40.4182903
+2: -12,0.75,0,0.308660813,0.52351589,-36.8946649
+2: -12,1,0,0.411547751,0.698021187,-34.3943138
+2: -12,0,0,0,0,-240
+2: -12,0,0.25,0,0,-40.2153718
+2: -12,0,0.5,0,0,-33.163615
+2: -12,0,0.75,0,0,-28.8910387
+2: -12,0,1,0,0,-25.8377597
+2: SUCCESS effect 6168421 checks; neutral EQ, bounded GR, work-level invariance and optional colour (no minimum ENHANCE effect required)
+2/3 Test #2: Effects ..........................   Passed   12.92 sec
+test 3
+    Start 3: LegacyIntegrity
+
+3: Test command: /workspace/work/source-check03/LegacyIntegrity
+3: Working Directory: /workspace/work/source-check03
+3: Test timeout computed to be: 1500
+3: SUCCESS legacy isolation 1383424 checks; all-enabled diagnostic engine bit-identical to frozen v0.2, all-disabled exact dry
+3/3 Test #3: LegacyIntegrity ..................   Passed    0.58 sec
+
+100% tests passed out of 3
+
+Total Test time (real) =  14.18 sec

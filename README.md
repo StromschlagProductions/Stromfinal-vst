@@ -8,7 +8,8 @@ Zero Latency Mix Finalizer · Stromschlag Audio · LIVE SERIES
 
 - [Windows x64 VST3](https://github.com/StromschlagProductions/Stromfinal-vst/raw/refs/heads/dev/0.3/downloads/Stromfinal-0.3-DEV-Windows-x64-VST3.zip)
 - [Vollständiger Quellcode mit JUCE](https://github.com/StromschlagProductions/Stromfinal-vst/raw/refs/heads/dev/0.3/downloads/Stromfinal-0.3-DEV-Source.zip)
-- Hörvergleiche und Diagnosepakete: [downloads](https://github.com/StromschlagProductions/Stromfinal-vst/tree/dev/0.3/downloads)
+- [Lautheitsangepasste Hörvergleiche 0.3](https://github.com/StromschlagProductions/Stromfinal-vst/raw/refs/heads/dev/0.3/downloads/Stromfinal-0.3-DEV-Hoervergleiche-0.3.zip)
+- [Getrennte Stufendiagnose 0.2](https://github.com/StromschlagProductions/Stromfinal-vst/raw/refs/heads/dev/0.3/downloads/Stromfinal-0.3-DEV-Stufendiagnose-0.2.zip)
 - [Prüfsummen](downloads/SHA256SUMS-0.3.txt), [Untersuchung](docs/UNTERSUCHUNG-0.3.md), [Technik](docs/TECHNIK.md), [Testprotokoll](docs/TESTPROTOKOLL.md)
 
 ## Bedienung
