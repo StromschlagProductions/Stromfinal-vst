@@ -3,93 +3,84 @@
 #include <iomanip>
 int main() {
     using namespace stromfinal;
-    std::cout << std::setprecision(8);
-    double referenceGr = -1, referenceDifference = -999;
-    std::cout << "input_rms_dbfs,input_p70,detector_p70,threshold,work_gain_db,enhance_percent,warmth_"
-                 "percent,gr_db,matched_difference_db\n";
+    std::cout << std::setprecision(9);
+    double referenceGr = -1, referenceWarm = -999;
     for (double level : {-35., -25., -18., -12.}) {
         auto input = fixture::music(32, 48000, level);
-        double peak = 0;
-        for (double v : input.left)
-            peak = std::max(peak, std::abs(v));
-        CHECK(peak < 1);
         auto c = fixture::learn(input);
         CHECK(c.learned && c.valid());
-        NEAR(c.threshold, std::max(c.detectorP70 - 7., c.detectorP90 - 9.), 1e-10);
-        NEAR(c.workGainDb, -12 - std::max(c.inputP70, c.inputP90 - 4.), 1e-10);
+        for (double v : c.eq)
+            CHECK(v == 0);
+        NEAR(c.threshold, std::clamp(c.detectorP90 - 1., -95., 0.), 1e-10);
+        NEAR(c.workGainDb, -16 - std::max(c.bodyP90, c.inputP90 - 18.), 1e-10);
         auto alternate = fixture::learn(input, 1, 1);
         NEAR(alternate.threshold, c.threshold, 1e-10);
         NEAR(alternate.workGainDb, c.workGainDb, 1e-10);
         auto test = fixture::dense(input);
-        for (int mode = 0; mode < 2; ++mode) {
-            double previous = -200;
-            for (double percent : {0., 25., 50., 75., 100.}) {
-                double e = mode == 0 ? percent / 100 : 0, w = mode == 1 ? percent / 100 : 0;
+        for (int mode = 0; mode < 2; ++mode)
+            for (double p : {0., .25, .5, .75, 1.}) {
+                double e = mode ? 0 : p, w = mode ? p : 0;
                 auto result = fixture::render(test, c, e, w);
                 double difference = fixture::matchedDifference(test, result.output);
-                std::cout << level << "," << c.inputP70 << "," << c.detectorP70 << "," << c.threshold << ","
-                          << c.workGainDb << "," << e * 100 << "," << w * 100 << "," << result.meanGr << ","
-                          << difference << "\n";
-                if (percent == 0) {
-                    for (std::size_t i = 0; i < test.left.size(); ++i)
+                std::cout << level << "," << e << "," << w << "," << result.meanGr << "," << result.maxGr
+                          << "," << difference << "\n";
+                CHECK(std::isfinite(difference));
+                CHECK(result.maxGr <= 3 * e + 1e-9);
+                for (double eq : result.meanEq)
+                    CHECK(eq == 0);
+                if (p == 0)
+                    for (std::size_t i = 0; i < test.left.size(); ++i) {
                         CHECK(test.left[i] == result.output.left[i]);
-                } else {
-                    CHECK(difference > previous);
-                    CHECK(difference > -65);
-                }
-                if (percent == 50) {
-                    if (mode == 0) {
-                        CHECK(result.meanGr >= 1 && result.meanGr <= 3.5);
-                        CHECK(difference > -28);
-                        if (referenceGr < 0)
-                            referenceGr = result.meanGr;
-                        else
-                            NEAR(result.meanGr, referenceGr, 0.02);
-                    } else
-                        CHECK(difference > -36);
-                }
-                if (percent == 100) {
-                    CHECK(difference > -24);
-                    if (mode == 0) {
-                        CHECK(result.meanGr > 4);
-                        if (referenceDifference == -999)
-                            referenceDifference = difference;
-                        else
-                            NEAR(difference, referenceDifference, 0.03);
+                        CHECK(test.right[i] == result.output.right[i]);
                     }
+                if (p == 1 && mode == 0) {
+                    if (referenceGr < 0)
+                        referenceGr = result.meanGr;
+                    else
+                        NEAR(referenceGr, result.meanGr, .005);
+                    CHECK(result.meanGr < 1.5);
                 }
-                previous = difference;
-            }
-        }
-        if (level == -35)
-            CHECK(c.threshold < -35);
-    }
-    // A useful factory character must exist before learning at normal studio levels.
-    for (double level : {-25., -18.}) {
-        auto input = fixture::dense(fixture::music(32, 48000, level));
-        auto enhance = fixture::render(input, Calibration{}, 1, 0);
-        auto warmth = fixture::render(input, Calibration{}, 0, 1);
-        CHECK(fixture::matchedDifference(input, enhance.output) > -28);
-        CHECK(fixture::matchedDifference(input, warmth.output) > -32);
-    }
-    // Minimum-phase low/high shelves and bell measurements, including boosts.
-    for (auto shape : {Shape::lowShelf, Shape::bell, Shape::highShelf})
-        for (double d : {-4., -2., 0., 2., 4.})
-            for (double frequency : {35., 110., 500., 1000., 5000., 15000.}) {
-                ToneFilter filter;
-                filter.prepare(48000, 1000);
-                filter.set(d, 0.70710678, shape);
-                double in = 0, out = 0;
-                for (int i = 0; i < 24000; ++i) {
-                    double x = 0.1 * std::sin(2 * pi * frequency * i / 48000), y = filter.tick(x);
-                    if (i > 12000) {
-                        in += x * x;
-                        out += y * y;
-                    }
-                    CHECK(std::isfinite(y));
+                if (p == 1 && mode == 1) {
+                    CHECK(difference > -45);
+                    if (referenceWarm == -999)
+                        referenceWarm = difference;
+                    else
+                        NEAR(referenceWarm, difference, .001);
                 }
-                NEAR(10 * std::log10(out / in), db(filter.magnitude(48000, frequency)), 0.03);
             }
+    }
+    // A stable, narrow-band source is not classified as a spectral defect.
+    auto steady = fixture::music(12);
+    for (std::size_t i = 0; i < steady.left.size(); ++i)
+        steady.left[i] = steady.right[i] = .1 * std::sin(2 * pi * 1000 * i / steady.rate);
+    auto c = fixture::learn(steady);
+    CHECK(c.learned);
+    for (double v : c.eq)
+        CHECK(v == 0);
+    auto rendered = fixture::render(steady, c, 1, 0);
+    CHECK(fixture::matchedDifference(steady, rendered.output) < -45);
+    // Instrumentation changes do not create any automatic static or dynamic EQ.
+    for (double frequency : {110., 330., 1000., 3000., 8000.}) {
+        auto signal = steady;
+        for (std::size_t i = 0; i < signal.left.size(); ++i)
+            signal.left[i] = signal.right[i] = .1 * std::sin(2 * pi * frequency * i / signal.rate);
+        auto learned = fixture::learn(signal);
+        CHECK(learned.learned);
+        for (double v : learned.eq)
+            CHECK(v == 0);
+    }
+    // Zero colour is exact independently of the compressor and filter history.
+    WarmthBody body;
+    WarmColour colour;
+    body.prepare(48000);
+    colour.prepare(48000);
+    for (int i = 0; i < 48000; ++i) {
+        double x = .2 * std::sin(i * .1), b = body.tick(x);
+        double y = colour.tick(x, b, i < 24000 ? 1 : 0, 4);
+        if (i >= 24000)
+            CHECK(y == x);
+    }
     std::cout << "SUCCESS effect " << checks
-              << " checks; substantial matched differences, 4 levels, macro grids, shelf response\n";
+              << " checks; neutral EQ, bounded GR, work-level invariance and optional colour (no minimum "
+                 "ENHANCE effect required)\n";
 }

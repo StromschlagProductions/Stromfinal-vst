@@ -1,57 +1,33 @@
-# Stromfinal v0.2 DEV · Technik
+# Stromfinal v0.3 DEV · Technisches Klangkonzept
 
-## Signalweg und Latenz
+## Konsequenz der Untersuchung
 
-Eingang → sechs breite Tonal-/Clarity-Filter → Harmonic Polish → WARMTH → British Glue → OUTPUT → kurz überblendeter vollständiger Bypass → Ausgang. Ein separater kausaler Analysepfad erhält den unbearbeiteten Eingang. Der stereo-gekoppelte Kompressordetektor erhält ebenfalls den Eingang, unabhängig von Makros, EQ und OUTPUT.
+Eine absolute Verteilung von sechs breiten Frequenzgruppen kann Instrumentierung, Mikrofonierung, musikalische Absicht und echte Mängel nicht zuverlässig unterscheiden. 0.2 verwendete dennoch feste Zielanteile, zusätzliche Charakteroffsets und eine Mindestkonfidenz von 75 %. Keine Referenzaufnahme oder belastbare Fehlerklassifikation rechtfertigte diese Korrekturen. 0.3 erzeugt deshalb **keine statischen oder dynamischen EQ-Korrekturen**. Die 32 Analysebänder dienen weiterhin der Beobachtung und Diagnose, nicht einer ästhetischen Sollkurve. Harmonic Polish und Clarity sind im Produktpfad entfernt. Historischer Code bleibt ausschließlich im Offline-Diagnosewerkzeug für getrennte Vorher/Nachher-Vergleiche.
 
-Alle Filter sind kausal und minimumphasig. Kein Lookahead, keine Audio-Delayline, kein Blockversatz, kein linearphasiger Filter, keine FFT-Resynthese und kein Oversampling. Das trockene Signal wird auch in den Nichtlinearitäten ohne Transportpuffer weitergegeben. ADAA verwendet den vorherigen **internen Bandwert** zur Berechnung der Residuale; es verzögert nicht den Dry-Pfad. Filterphase und frequenzabhängige Gruppenlaufzeit sind nicht als zusätzliche Transportlatenz zu verstehen. Hostmeldung `setLatencySamples(0)` und erste Impulsantwort bei Sample 0 werden sowohl in der Engine als auch im unabhängig geladenen VST3 geprüft.
+## Signalweg
 
-## Tonal Balance
+Unverzögerter Eingang → optionale WARMTH-Residuale → begrenzter stereo-gekoppelter British Glue → OUTPUT → geglätteter vollständiger Bypass. Kein Lookahead, kein Oversampling, kein Audio-Transportpuffer, keine FFT-Resynthese, kein linearphasiger Filter. Hostmeldung 0 Samples. Kausale Filterphase und gespeicherte Nichtlinearitätszustände sind keine zusätzliche Transportverzögerung; die erste Impulsantwort beginnt bei Sample 0.
 
-32 logarithmisch verteilte SVF-Analysebänder von 35 Hz bis 18 kHz, Q=3, Fensterstatistik alle 100 ms. Die feinere Filterbank bleibt ausschließlich im Analysepfad. Sechs breite musikalische Bereiche fassen diese Merkmale für die sechs steuerbaren Korrekturfilter zusammen. Das ist eine höhere spektrale Messauflösung, keine Behauptung von 32 unabhängigen EQ-Reglern.
+## ENHANCE / British Glue
 
-Korrekturen: Low Shelf 110 Hz; Bells 330 / 1050 / 2900 / 6200 Hz; High Shelf 10 kHz. Breite TPT-Filter mit Q 0,6–0,75. Die Werkseinstellung besitzt bereits ein moderates Fundament, unteren Mittenabzug, Präsenz und Luft; positive Korrekturen werden anhand tatsächlich vorhandener Bandenergie und Dominanz langsam freigegeben. Eine bassdominante Passage erhält keine pauschale Bassanhebung. Fehlende Höhen werden nicht aus Stille hochgezogen.
+Identischer physischer Eingangssidechain-Detektor für Lernen und Kompression: 80-Hz-Hochpass je Kanal, Maximum der Kanalenergien, 3-ms-RMS-Leistungsdetektor. LEARN speichert Pegelverteilungen und setzt den festen Threshold auf `clamp(Detektor-P90 − 1 dB, −95, 0 dBFS)`. Keine dauerhafte Threshold-Nachführung innerhalb der Musik.
 
-LEARN berechnet relative Band-/Gruppenenergien je gültigem 100-ms-Fenster, ihre Mittel und Streuungen. Ausgangspunkt ist eine **heuristische**, nicht als universeller Orchesterstandard behauptete Hüllkurve. Pro Filter maximal ±3,5 dB. Zusätzlich wird die kombinierte Kurve über 129 Frequenzpunkte geprüft und erforderlichenfalls auf ungefähr ±4 dB skaliert: überlappende Anhebungen dürfen sich nicht unkontrolliert addieren. Die nominalen tatsächlichen Messprofile stehen in `messungen/tonal-response.csv`. Dynamische Freigaben können Anhebungen weiter reduzieren.
+2:1-Grundkennlinie, 3-dB-Knee, 35-ms-Attack, programmabhängige 140–700-ms-Erholung. Makrodosis `0,65 × ENHANCE`. Unbegrenzte Basiskurve zusätzlich gedeckelt: höchstens 3 dB tatsächlich angewandte Reduktion bei 100 %, höchstens 1,5 dB bei 50 %. Es wird keine minimale Reduktion erzwungen. Oberhalb des Budgets wird kein weiterer Dynamikkontrast entfernt. Stereo erhält einen gemeinsamen Gain.
 
-Natürliche Instrumentationswechsel reduzieren das Vertrauen lediglich auf mindestens 75 %. Sie schalten nicht mehr die gesamte Korrektur ab. Positive Bass-, Präsenz- und Luftkorrekturen werden mit geglätteten Energie-/Dominanzmaßen gesteuert, sodass leise dunkle Passagen keine aufgezwungene Helligkeit erhalten. Clarity ergänzt langsam geglättete breite Absenkungen bis 1,8 bzw. 1,6 dB bei relativen Überschreitungen in unteren Mitten und Präsenz. Das ist zusätzliche dynamische Kontrolle, getrennt von der nominalen statischen ±4-dB-Hüllkurve.
+Makeup wird aus den gemessenen Fensterenergien und der begrenzten Kennlinie geschätzt, auf 75 % des vorhergesagten Verlustes und maximal 0,8 dB begrenzt und anschließend statisch makrodosiert. Dies ist ein kleiner fester Arbeitspegelabgleich, keine Ausgangsnormalisierung. Tatsächlicher Restverlust und Dynamikänderung werden getrennt von konstantem Dateigain in den Messungen ausgewiesen.
 
-ENHANCE-Tonanteil: `e × (0,8 + 0,2e)`. e=0 ist neutral. Makros werden über 60 ms, Filtersteuerungen alle 32 Samples geglättet aktualisiert; Lernziele über 1 s überblendet. Keine Koeffizientensprünge bei Kalibrierungsübernahme.
+## WARMTH
 
-## British Glue
+Der Körperpfad besitzt einen kausalen 4.-Ordnung-Tiefpass bei 2,2 kHz. **Dieselbe Filterinstanz** liefert sowohl Lernenergie als auch das Eingangssignal der Färbung. 0.2 kalibrierte dagegen am Gesamtsignal; eine dichte höhenreiche Instrumentierung konnte damit die Körper-Nichtlinearität sehr unterschiedlich aussteuern. Ob dies die konkret berichtete Unhörbarkeit verursacht hat, lässt sich erst mit STROMSCORE-Material und damaliger Kalibrierung belegen.
 
-**Ein und derselbe Detektor** speist Lernen und Kompressor: 80-Hz-Sidechain-Hochpass je Kanal, Maximum der beiden Kanalenergien für Stereo-Kopplung, 3-ms-RMS-Leistungsdetektor. LEARN erfasst dessen reale 100-ms-Mittelleistungsverteilung und speichert P10/P50/P70/P90. Keine separat angenäherte RMS-Kalibrierung.
+Feste Referenz nach LEARN: `WorkGain dB = clamp(−16 − max(Körper-P90, Input-P90 − 18), −24, +72)`. Die −18-dB-Untergrenze relativ zur Gesamtenergie verhindert übertriebene Referenzverstärkung bei nahezu fehlendem Körperband. Interne Skalierung wird in der Residuale invers zurückgerechnet; der Hauptpfad wird nicht normalisiert.
 
-Neuer fester Threshold:
+Die optionale Färbung kombiniert eine kleine ungerade Soft-Sättigungsresiduale mit einem stärkeren, begrenzten geraden Anteil. Für die ungerade Funktion `u/sqrt(1+k²u²)` wird ADAA analytisch rationalisiert. Für den geraden Anteil `z²/(1+z²)` gilt die Stammfunktion `z−atan(z)`; eine lokale Entwicklung vermeidet numerische Auslöschung. Drive 1,5…3, Zumischgewichte 0,16 ungerade / 0,18 gerade, unabhängig von OUTPUT. Residuale: 4.-Ordnung-Tiefpass 4,5 kHz und 12-Hz-DC-Sperre. WARMTH dosiert erst die gefilterte Residuale, sodass 0 % auch bei vorhandener Filterhistorie exakt neutral bleibt. Kein zusätzliches Rauschen oder Brummen.
 
-`clamp(max(Detektor-P70 − 7 dB, Detektor-P90 − 9 dB), −95, 0 dBFS)`
+Dies ist eine Klangfarbe und keine behauptete exakte Röhren-/Bandemulation. Gerade Obertöne können auch räumliche Beziehungen verändern: Kanaltausch bleibt symmetrisch, reine Gegenphase wird bei aktiver asymmetrischer Färbung nicht als exakt erhalten behauptet. Mono-/Side-Energie und Korrelation werden dokumentiert; empfindliches oder bereits raues Material gehört zu den ausdrücklich zu prüfenden Gegenbeispielen. Mehr THD ist kein Gütesiegel.
 
-Der P90-Schutz verhindert, dass eine lange leise Einleitung den Threshold für spätere dichte Passagen zu tief setzt. Die alte untere Grenze −30 dBFS entfällt. Nach LEARN bleibt der Threshold fest. Die Hauptsignalverstärkung wird nicht auf einen Eingangspegel normalisiert. Pegeländerungen von ±10 dB mit erneuter Kalibrierung verschieben Detektorstatistik und Threshold entsprechend, ohne die relativen musikalischen Dynamikunterschiede anzugleichen.
+## Speicherung und Diagnose
 
-Grundkennlinie 2:1, weiches 6-dB-Knee. Die angewandte Reduktion wird mit `e × (1,1 + 0,4e)` dosiert: bei 50 % Faktor 0,65, bei 100 % Faktor 1,5, entsprechend maximal etwa 4:1 oberhalb des Knees. 25-ms-Attack bewahrt Transienten. Auto Release interpoliert aus kurzfristiger 100-ms- und längerer 850-ms-Erholung anhand des Reduktionsverlaufs. Ein gemeinsamer Gain für beide Kanäle verhindert wechselndes Stereobild. Die begrenzte feste Makeup-Komponente (Basis 0,8 dB, makrodosiert) ist musikalische Teilkompensation und keine erzwungene GR oder dauernde Ausgangs-Lautheitsregelung.
+Unveränderte Hersteller-/Plugin-/Parameter-IDs: Strm, Stfn, audio.stromschlag.stromfinal; sf_enhance, sf_warmth, sf_output, sf_bypass, ID-Version 1. Drei große Regler, bestehende Gestaltung; nur die ausgeschaltete EQ-Funktion wird ehrlich beschriftet. Fußzeile v0.3 DEV.
 
-Werk-Threshold −24 dBFS. Keine manuellen Threshold-/Ratio-/Timing-Regler. Ein SSL-inspirierter VCA-Buscharakter ist die gestalterische und funktionale Richtung; keine exakte SSL-Schaltungs- oder Produktnachbildung wird behauptet.
-
-## WARMTH und Harmonic Polish
-
-Feste interne Lernreferenz:
-
-`WorkGain dB = clamp(−12 − max(Input-P70, Input-P90 − 4), −24, +72)`
-
-Diese Skalierung gilt **nur innerhalb der nichtlinearen Residualberechnung** und wird unmittelbar invers zurückskaliert. Kein Input-Gain-Regler und keine Normalisierung des Hauptsignals. Der P90-Schutz erhält Reserven bei hohem Crest-Faktor. Ohne LEARN verwendet die Engine +12 dB als Werkreferenz. Bei deutlich anderem Arbeitspegel empfiehlt sich erneutes Lernen. Stille erzeugt exakt keine zusätzliche Signalenergie.
-
-WARMTH: Körperpfad mit 4. Ordnung Tiefpass 2,2 kHz, musikalisch symmetrische Soft-Sättigung `u/sqrt(1+k²u²)`, Drive `0,5 + 5,5w`. Erste antiderivative Antialiasing-Stufe (ADAA), analytisch rationalisiert ohne numerisch instabilen Differenzquotienten. Der lineare Mittelwert wird **innerhalb der Residuale** abgezogen. 4. Ordnung Residual-Tiefpass 6,5 kHz; Zumischung bis `0,72w`. Der direkte Hauptpfad bleibt ungebuffert. Moderate Stellungen bleiben zurückhaltender, die Maximalstellung darf klar färben. Überwiegend ungerade Obertöne; keine Behauptung einer exakten Röhren-/Bandmaschine.
-
-Harmonic Polish ist in 0.2 wieder eine **tatsächliche nichtlineare Obertonanreicherung**: Hochpass 800 Hz, 4. Ordnung Tiefpass 2,8 kHz vor derselben ADAA-Sättigung, Drive 3, 4. Ordnung Residual-Tiefpass 7,2 kHz, geringe maximale Beimischung 0,10 mit ENHANCE. Die Beschränkung auf mittlere Präsenz statt aggressiver Höhenverzerrung schützt Streicher und Flöten. Unter 44,1 kHz bleibt dieser zusätzliche Pfad aus Qualitätsgründen deaktiviert; EQ/Clarity bleiben aktiv. WARMTH bleibt unabhängig. Keine zusätzliche Transportlatenz. Prüfungen bei 44,1/48 kHz umfassen THD, Zweiton-IMD und unerklärte/Foldover-Bins; Ergebnisse und begrenzte Aussagekraft stehen im Testprotokoll.
-
-## LEARN, Datenübernahme und Echtzeit
-
-Automatisch 45 s gültiges Material, maximal 60 s Audiozeit. FINISH ab 10 s Nutzsignal. Stille/DC, ungültige Samples, zu wenig spektrale Energie bzw. Übersteuerungen liefern keine neue erfolgreiche Kalibrierung. Bestehende gültige Daten bleiben bei Fehlern erhalten. Die statistischen Merkmale sind kein Lernmodell, das aus fremden Musikaufnahmen trainiert wurde.
-
-Audio-Thread: feste Filterzustände und begrenzte SPSC-Queues, keine Heap-Allokationen, Locks oder Datei-/Netzwerkzugriffe. Merkmale werden alle 100 ms an den Analyse-Worker übergeben. Neue vollständige Targets besitzen eine Revision; die Engine bestätigt tatsächlich angewandte Revision und Arbeitswerte in der Telemetrie. Diagnose-CSV enthält Input- und Detektorquantile, Threshold, WorkGain, sechs EQ-Ziele, tatsächliche angewandte EQs und GR. Die gespeicherten Testzustände enthalten zusätzlich nur lesbare `diagnosticLearnStatus`-/`diagnosticLearnProgress`-Momentaufnahmen; diese werden beim Laden ignoriert. Keine zusätzlichen Expertenbedienelemente.
-
-State-Schema und Kalibrierungsarchitektur sind **2**. Unveränderte Parameter: `sf_enhance`, `sf_warmth`, `sf_output`, `sf_bypass`, jeweils ID-Version 1. Hersteller `Strm`, Plugin `Stfn`, Bundle `audio.stromschlag.stromfinal`. Alte Schema-1-Daten behalten Parameter und Fenstergröße, verwerfen die inkompatible Kalibrierung und fordern **RELEARN MIX**. Export und Reload schreiben Architektur 2. Strenge endliche Werte-/Bereichsprüfung verhindert unbemerkte ungültige Kalibrierung.
-
-## GUI
-
-660×804 statt 660×860 Grundgröße, proportional skalierbar und gespeichert. Unveränderte gemeinsame LIVE-SERIES-Dateien und eingebettete originale Selawik Bold entsprechen dem offiziellen Stromclip-Tag v1.0. Dunkles blaues Instrument mit kühler Aufhellung, heller dünner Nadel, 0/4/8/12/16/20 dB nach rechts. Nadelposition wird ausschließlich aus gemessener GR mit Anzeige-Trägheit berechnet. Geometrie- und Layouttests prüfen die Richtung bei definierten Werten und Skalierung 75/100/125/150/200 %. Eingang und Ausgang zeigen Sample-Peak dBFS. Fußzeile immer **v0.2 DEV**.
+State-Schema und Kalibrierungsarchitektur 3. Schema 1/2 übernimmt Regler und Fenstergröße, verwirft alte Kalibrierung und fordert RELEARN MIX. Endliche Werte, gültige Bereiche und ausschließlich Null-EQ werden geprüft. Thread-/Queue-Architektur bleibt unverändert: keine Locks, Allokationen oder Dateioperationen im Audio-Callback. Diagnosewerte und historische Stufenschalter sind ausschließlich Testwerkzeuge, keine Expertenbedienung im Produkt.

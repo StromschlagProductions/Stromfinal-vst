@@ -128,7 +128,7 @@ stromfinal::Calibration StromfinalProcessor::calibration() const {
 }
 void StromfinalProcessor::getStateInformation(juce::MemoryBlock &b) {
     auto state = parameters.copyState();
-    state.setProperty("schema", 2, nullptr);
+    state.setProperty("schema", 3, nullptr);
     // Read-only diagnostics for native VST3 integration reports; ignored on restore.
     state.setProperty("diagnosticLearnStatus", int(learnStatus()), nullptr);
     state.setProperty("diagnosticLearnProgress", learnProgress(), nullptr);
@@ -147,6 +147,10 @@ void StromfinalProcessor::getStateInformation(juce::MemoryBlock &b) {
     data.setProperty("threshold", c.threshold, nullptr);
     data.setProperty("makeup", c.makeup, nullptr);
     data.setProperty("workGainDb", c.workGainDb, nullptr);
+    data.setProperty("bodyP10", c.bodyP10, nullptr);
+    data.setProperty("bodyP50", c.bodyP50, nullptr);
+    data.setProperty("bodyP70", c.bodyP70, nullptr);
+    data.setProperty("bodyP90", c.bodyP90, nullptr);
     data.setProperty("inputP10", c.inputP10, nullptr);
     data.setProperty("inputP50", c.inputP50, nullptr);
     data.setProperty("inputP70", c.inputP70, nullptr);
@@ -174,7 +178,7 @@ void StromfinalProcessor::setStateInformation(const void *bytes, int count) {
     if (!xml || !xml->hasTagName("STROMFINAL_STATE"))
         return;
     const int schema = xml->getIntAttribute("schema", 0);
-    if (schema != 1 && schema != 2)
+    if (schema != 1 && schema != 2 && schema != 3)
         return;
     auto state = juce::ValueTree::fromXml(*xml);
     std::array<bool, 4> found{};
@@ -205,7 +209,7 @@ void StromfinalProcessor::setStateInformation(const void *bytes, int count) {
     if (!data.isValid())
         return;
     stromfinal::Calibration c;
-    if (schema == 1) {
+    if (schema < 3) {
         // Keep IDs and macros, explicitly invalidate obsolete calibration rather than reinterpret it.
         c.needsRelearn = true;
     } else {
@@ -231,6 +235,10 @@ void StromfinalProcessor::setStateInformation(const void *bytes, int count) {
         c.threshold = number("threshold");
         c.makeup = number("makeup");
         c.workGainDb = number("workGainDb");
+        c.bodyP10 = number("bodyP10");
+        c.bodyP50 = number("bodyP50");
+        c.bodyP70 = number("bodyP70");
+        c.bodyP90 = number("bodyP90");
         c.inputP10 = number("inputP10");
         c.inputP50 = number("inputP50");
         c.inputP70 = number("inputP70");

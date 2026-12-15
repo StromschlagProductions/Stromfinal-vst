@@ -1,0 +1,10 @@
+{
+  "branch": "dev/0.2",
+  "commit": "172876e1d882db8cf5fb1bdec2e76c7913bb671a",
+  "original_source_sha256": {
+    "DspBasics.h": "f21c1fee44b8fc729075e06b06e2fe9cc43c6e9765051b7ea3f430b064fede57",
+    "Dsp.h": "c6a686ed68e2988d5c81e20779cd47fdcbf01aa9a002b47d3c646d788359e3f4",
+    "Learn.h": "9a210fe3a2d61e2b293aead2a40c7343218719eed28a23725f784bef0880200c"
+  },
+  "modifications": "Namespace renamed to legacy02; diagnostic stage switches added in Dsp.h. Never linked into shipping VST3."
+}

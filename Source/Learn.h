@@ -66,12 +66,14 @@ class Learner {
         Calibration c;
         c.learned = true;
         c.validSeconds = validSeconds();
-        std::vector<double> inputs, detectors;
+        std::vector<double> inputs, detectors, bodies;
         inputs.reserve(frames.size());
         detectors.reserve(frames.size());
-        std::array<double, 6> groups{}, variance{};
+        bodies.reserve(frames.size());
+        std::array<double, 6> groups{};
         double crest = 0, correlation = 0, side = 0;
         for (const auto &f : frames) {
+            bodies.push_back(10 * std::log10(std::max(f.warmthEnergy, 1e-12)));
             inputs.push_back(10 * std::log10(f.energy));
             detectors.push_back(10 * std::log10(std::max(f.detectorPower, 1e-24)));
             double total = 0;
@@ -84,7 +86,6 @@ class Learner {
             for (std::size_t g = 0; g < 6; ++g) {
                 double value = 10 * std::log10(std::max(sums[g], 1e-24) / std::max(total, 1e-24));
                 groups[g] += value;
-                variance[g] += value * value;
             }
             crest += db(f.peak / std::sqrt(f.energy));
             correlation += f.cross / std::sqrt(std::max(f.left * f.right, 1e-24));
@@ -95,11 +96,11 @@ class Learner {
             c.bandReference[b] = std::clamp(c.bandReference[b] / n, -160., 12.);
         for (std::size_t g = 0; g < 6; ++g) {
             groups[g] /= n;
-            variance[g] = std::sqrt(std::max(0., variance[g] / n - groups[g] * groups[g]));
             c.groupReference[g] = std::clamp(groups[g], -120., 12.);
         }
         std::sort(inputs.begin(), inputs.end());
         std::sort(detectors.begin(), detectors.end());
+        std::sort(bodies.begin(), bodies.end());
         auto quantile = [](const auto &data, double q) {
             return data[std::min(data.size() - 1, std::size_t(q * double(data.size() - 1)))];
         };
@@ -111,42 +112,25 @@ class Learner {
         c.detectorP50 = quantile(detectors, 0.5);
         c.detectorP70 = quantile(detectors, 0.7);
         c.detectorP90 = quantile(detectors, 0.9);
-        c.threshold = std::clamp(std::max(c.detectorP70 - 7., c.detectorP90 - 9.), -95., 0.);
-        c.workGainDb = std::clamp(-12. - std::max(c.inputP70, c.inputP90 - 4.), -24., 72.);
-        c.makeup = 0.8;
-        // A broad heuristic envelope. Variation cannot suppress the entire correction.
-        constexpr std::array<double, 6> target{-9., -7.5, -6.5, -8., -15., -18.};
-        constexpr std::array<double, 6> character{0.4, -0.7, 0.2, 0.4, -0.3, 0.5};
-        for (std::size_t g = 0; g < 6; ++g) {
-            double confidence = 0.75 + 0.25 / (1 + variance[g] / 8.);
-            c.eq[g] = std::clamp((character[g] + 0.55 * (target[g] - groups[g])) * confidence, -3.5, 3.5);
+        c.bodyP10 = quantile(bodies, .1);
+        c.bodyP50 = quantile(bodies, .5);
+        c.bodyP70 = quantile(bodies, .7);
+        c.bodyP90 = quantile(bodies, .9);
+        c.threshold = std::clamp(c.detectorP90 - 1., -95., 0.);
+        c.workGainDb = std::clamp(-16. - std::max(c.bodyP90, c.inputP90 - 18.), -24., 72.);
+        // Spectrum describes instrumentation; it does not prove a tonal defect.
+        c.eq.fill(0);
+        double before = 0, after = 0;
+        for (const auto &f : frames) {
+            double reduction =
+                std::min(3.0 / .65,
+                         BritishGlue::curve(10 * std::log10(std::max(f.detectorPower, 1e-24)), c.threshold)) *
+                glueAmount(1);
+            before += f.energy;
+            after += f.energy * gain(-2 * reduction);
         }
-        if (c.eq[0] > 0)
-            c.eq[0] *= std::clamp((groups[0] + 32) / 12, 0., 1.);
-        if (c.eq[5] > 0)
-            c.eq[5] *= std::clamp((groups[5] + 38) / 13, 0., 1.);
-        // Bound the combined broad response, not just each overlapping filter.
-        for (int pass = 0; pass < 3; ++pass) {
-            std::array<ToneFilter, eqBands> filters;
-            for (std::size_t j = 0; j < eqBands; ++j) {
-                filters[j].prepare(48000, eqHz[j]);
-                filters[j].set(c.eq[j], eqQ[j],
-                               j == 0   ? Shape::lowShelf
-                               : j == 5 ? Shape::highShelf
-                                        : Shape::bell);
-            }
-            double largest = 0;
-            for (int j = 0; j <= 128; ++j) {
-                double f = 20 * std::pow(1000., double(j) / 128), m = 1;
-                for (auto &filter : filters)
-                    m *= filter.magnitude(48000, f);
-                largest = std::max(largest, std::abs(db(m)));
-            }
-            if (largest <= 4)
-                break;
-            for (auto &v : c.eq)
-                v *= 3.99 / largest;
-        }
+        c.makeup =
+            std::clamp(.75 * 10 * std::log10(std::max(before, 1e-24) / std::max(after, 1e-24)), 0., .8);
         c.crest = std::clamp(crest / n, 0., 80.);
         c.correlation = std::clamp(correlation / n, -1., 1.);
         c.sideRatio = std::clamp(side / n, 0., 1.);

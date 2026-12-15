@@ -66,6 +66,7 @@ Feature fixture(unsigned session, double seconds, double level = 0.1) {
     f.peak = level * 2;
     f.inputEnergy = f.outputEnergy = f.energy;
     f.detectorPower = f.energy * 0.7;
+    f.warmthEnergy = f.energy * 0.8;
     for (std::size_t b = 0; b < spectrumBands; ++b)
         f.bands[b] = f.energy * gain(-12 - double(b) * 2);
     return f;
@@ -138,7 +139,7 @@ int main() {
     std::cout << "PASS 2:1 curve, soft knee, attack and programme release\n";
     {
         Engine e;
-        e.prepare(48000, 0.7, 0.8);
+        e.prepare(48000, 0.7, 0);
         double l[512]{}, r[512]{};
         double *p[]{l, r};
         for (int b = 0; b < 100; ++b) {
@@ -234,7 +235,7 @@ int main() {
     CHECK(learner.finish());
     CHECK(learner.calibration.valid());
     for (auto q : learner.calibration.eq) {
-        CHECK(std::abs(q) <= 3.5);
+        CHECK(q == 0);
     }
     Calibration bad;
     bad.eq[0] = 5;

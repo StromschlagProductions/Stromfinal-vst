@@ -1,0 +1,52 @@
+{
+  "vivaldi": {
+    "file": "vivaldi.f32",
+    "sample_rate": 48000,
+    "channels": 2,
+    "seconds": 36,
+    "segments": [
+      [
+        "vivaldi-allegro",
+        12
+      ],
+      [
+        "vivaldi-largo",
+        20
+      ],
+      [
+        "vivaldi-allegro",
+        110
+      ]
+    ],
+    "gain_db": -3.470836233098145,
+    "rms_dbfs": -27.0,
+    "peak_dbfs": -3.4608262044659193,
+    "sha256": "48653209015712c2bc1b87166599af7dccac71987895bb0427c747ba75f7fbdc",
+    "edits": "12 s regions joined, 10 ms fades, one common fixed gain; no section normalization. Peak guard uses another common attenuation only."
+  },
+  "romeo": {
+    "file": "romeo.f32",
+    "sample_rate": 48000,
+    "channels": 2,
+    "seconds": 36,
+    "segments": [
+      [
+        "romeo",
+        15
+      ],
+      [
+        "romeo",
+        300
+      ],
+      [
+        "romeo",
+        700
+      ]
+    ],
+    "gain_db": -0.49908079874673705,
+    "rms_dbfs": -27.0,
+    "peak_dbfs": -5.112324986908796,
+    "sha256": "7782e1e693f42782842a054a3b1cfc9f9748047f41a143f7c880f31ed9063459",
+    "edits": "12 s regions joined, 10 ms fades, one common fixed gain; no section normalization. Peak guard uses another common attenuation only."
+  }
+}

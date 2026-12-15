@@ -1,0 +1,61 @@
+{
+  "batchcomplete": "",
+  "query": {
+    "pages": {
+      "3434431": {
+        "pageid": 3434431,
+        "ns": 6,
+        "title": "File:Pyotr Ilyich Tchaikovsky - romeo and juliet- overture-fantasy.ogg",
+        "revisions": [
+          {
+            "revid": 1013138479,
+            "parentid": 560039488,
+            "slots": {
+              "main": {
+                "contentmodel": "wikitext",
+                "contentformat": "text/x-wiki",
+                "*": "\n=={{int:filedesc}}==\n{{Musical work\n|composer={{Creator:Pyotr Ilyich Tchaikovsky}}\n|lyrics_writer= \n|performer=Skidmore College Orchestra\n|title=Romeo and Juliet - overture fantasy\n|description={{en|1=Romeo and Juliet - overture fantasy performed by the Skidmore College Orchestra.}}\n|composition_date=1863\n|performance_date=2008-01\n|notes=\n|references=\n|source={{Musopen|http://www.musopen.com/}}\n|Permission={{PermissionTicket|id=2008012110017088}}\n|other_versions=\n}}\n\n== {{int:license-header}} ==\n;Composition\n{{PD/1923|1893}}\n;Performance\n{{PD-author|[http://musopen.com Musopen]}}\nPublic domain music from musopen.com\n\n''Q: What restrictions are there for the music downloaded from this site, can I edit it? Share it? Use it for a film project? A: The music on this site is given a public domain license, therefore, there are technically no restrictions on what you do with it. We do ask, out of courtesy, two things. One, that you do not directly sell our recordings for profit, as a great amount of work has been donated to this project, and for the benefit of the public, not profit. Two, we ask that any commerical or derived works attribute Musopen somewhere, to give credit to this project. And for all the film students emailing, yes you may use it in your film, you can then sell the film, containing our music. It's in the public domain afterall. '' -- http://www.musopen.com/faq.html\n\nMusopen has requested in-line attribution in any article this file is used in. \n\n\n[[Category:Audio files of music by Pyotr Ilyich Tchaikovsky]]\n[[Category:Romeo and Juliet in music|Tchaikovsky]]\n[[Category:Symphonic poems by Pyotr Ilyich Tchaikovsky]]"
+              }
+            }
+          }
+        ]
+      },
+      "80415": {
+        "pageid": 80415,
+        "ns": 6,
+        "title": "File:Vivaldi - Four Seasons 1 Spring mvt 1 Allegro - John Harrison violin.oga",
+        "revisions": [
+          {
+            "revid": 1189153589,
+            "parentid": 1189153182,
+            "slots": {
+              "main": {
+                "contentmodel": "wikitext",
+                "contentformat": "text/x-wiki",
+                "*": "== {{int:filedesc}} ==\n{{Information\n|Description={{en|Concerto No. 1 in E major, Op. 8, RV 269, \"La primavera\" (Spring) \u2014 Movement 1: Allegro from [[:w:en:The Four Seasons (Vivaldi)|The Four Seasons]] by [[:w:en:Antonio Vivaldi|Antonio Vivaldi]]<br />\n<small>Live, Unedited performance \u2014 3m:35.280s</small><br />\nWiedemann Recital Hall, [[w:Wichita State University|Wichita State University]]<br />\nJohn Harrison \u2014 Violin / Robert Turizziani \u2014 Conductor / Wichita State University Chamber Players}}\n|Source={{own}}\n|Date= composed 1723 and published in 1725, performed on 2000-02-06\n|Author={{Creator:Antonio Vivaldi}}\n*Recording copyright John Harrison ([http://JohnHarrisonViolin.com JohnHarrisonViolin.com])\n|Permission={{PermissionTicket|id=2007022510020031}}\n|other_versions=\n}}\n{{Assessments|enwiki=3|enwiki-nom=The Four Seasons|eswiki=3}}\n{{Media of the day|year=2010|month=03|day=27}}\n== {{int:license-header}} ==\n{{self|cc-by-sa-1.0+|author=John Harrison}}\n\n==See also==\n*The commons gallery on [[Antonio Vivaldi]].\n* {{audio2|01 - Vivaldi Spring mvt 1 Allegro - John Harrison violin.ogg|Vivaldi Spring mvt 1 Allegro}}\n* {{audio2|02 - Vivaldi Spring mvt 2 Largo - John Harrison violin.ogg|Vivaldi Spring mvt 2 Largo}}\n* {{audio2|03 - Vivaldi Spring mvt 3 Allegro - John Harrison violin.ogg|Vivaldi Spring mvt 3 Allegro}}\n* {{audio2|04 - Vivaldi Summer mvt 1 Allegro non molto - John Harrison violin.ogg|Vivaldi Summer mvt 1 Allegro non molto}}\n* {{audio2|05 - Vivaldi Summer mvt 2 Adagio - John Harrison violin.ogg|Vivaldi Summer mvt 2 Adagio}}\n* {{audio2|06 - Vivaldi Summer mvt 3 Presto - John Harrison violin.ogg|Vivaldi Summer mvt 3 Presto}}\n* {{audio2|07 - Vivaldi Autumn mvt 1 Allegro - John Harrison violin.ogg|Vivaldi Autumn mvt 1 Allegro}}\n* {{audio2|08 - Vivaldi Autumn mvt 2 Adagio molto - John Harrison violin.ogg|Vivaldi Autumn mvt 2 Adagio molto}}\n* {{audio2|09 - Vivaldi Autumn mvt 3 Allegro - John Harrison violin.ogg|Vivaldi Autumn mvt 3 Allegro}}\n* {{audio2|10 - Vivaldi Winter mvt 1 Allegro non molto - John Harrison violin.ogg|Vivaldi Winter mvt 1 Allegro non molto}}\n* {{audio2|11 - Vivaldi Winter mvt 2 Largo - John Harrison violin.ogg|Vivaldi Winter mvt 2 Largo}}\n* {{audio2|12 - Vivaldi Winter mvt 3 Allegro - John Harrison violin.ogg|Vivaldi Winter mvt 3 Allegro}}\n\n[[Category:Allegro (music)]]\n[[Category:Audio files of classical music by John Harrison (violinist)]]\n[[Category:Audio files of classical music by the Wichita State University Chamber Players]]\n[[Category:Audio files of classical music conducted by Robert Turizziani]]\n[[Category:Compositions in E major]]\n[[Category:The Four Seasons (Vivaldi)]]\n[[Category:Location not applicable]]\n[[Category:Audio files of music by Antonio Vivaldi]]\n[[Category:Spring in art]]"
+              }
+            }
+          }
+        ]
+      },
+      "81855": {
+        "pageid": 81855,
+        "ns": 6,
+        "title": "File:Vivaldi - Four Seasons 1 Spring mvt 2 Largo - John Harrison violin.oga",
+        "revisions": [
+          {
+            "revid": 859454774,
+            "parentid": 859354836,
+            "slots": {
+              "main": {
+                "contentmodel": "wikitext",
+                "contentformat": "text/x-wiki",
+                "*": "== {{int:filedesc}} ==\n{{Assessments|enwiki=3}}\n{{Information\n|Description=Concerto No. 1 in E major, Op. 8, RV 269, \"La primavera\" (Spring) \u2014 Movement 2: Largo<br>\nfrom [[w:The Four Seasons (Vivaldi)|The Four Seasons]] by [[w:Antonio Vivaldi|Antonio Vivaldi]]<br>\n<small>Live, Unedited performance \u2014 2m:51.639s</small>\n\nWiedemann Recital Hall, [[w:Wichita State University|Wichita State University]]<br>\nJohn Harrison \u2014 Violin / Robert Turizziani \u2014 Conductor / Wichita State University Chamber Players<br>\n|Source=By uploader\n|Date=Composed 1723; Recorded February 6, 2000\n|Author=Music by [[Antonio Vivaldi]] published in 1725; Recording copyright John Harrison ([http://JohnHarrisonViolin.com JohnHarrisonViolin.com])\n}}\n{{Media of the day|year=2010|month=04|day=27}}\n\n==See also==\n\n*The commons gallery on [[Antonio Vivaldi]]'s \"four seasons\".\n* {{audio2|01 - Vivaldi Spring mvt 1 Allegro - John Harrison violin.ogg|Vivaldi Spring mvt 1 Allegro}}\n* {{audio2|02 - Vivaldi Spring mvt 2 Largo - John Harrison violin.ogg|Vivaldi Spring mvt 2 Largo}}\n* {{audio2|03 - Vivaldi Spring mvt 3 Allegro - John Harrison violin.ogg|Vivaldi Spring mvt 3 Allegro}}\n* {{audio2|04 - Vivaldi Summer mvt 1 Allegro non molto - John Harrison violin.ogg|Vivaldi Summer mvt 1 Allegro non molto}}\n* {{audio2|05 - Vivaldi Summer mvt 2 Adagio - John Harrison violin.ogg|Vivaldi Summer mvt 2 Adagio}}\n* {{audio2|06 - Vivaldi Summer mvt 3 Presto - John Harrison violin.ogg|Vivaldi Summer mvt 3 Presto}}\n* {{audio2|07 - Vivaldi Autumn mvt 1 Allegro - John Harrison violin.ogg|Vivaldi Autumn mvt 1 Allegro}}\n* {{audio2|08 - Vivaldi Autumn mvt 2 Adagio molto - John Harrison violin.ogg|Vivaldi Autumn mvt 2 Adagio molto}}\n* {{audio2|09 - Vivaldi Autumn mvt 3 Allegro - John Harrison violin.ogg|Vivaldi Autumn mvt 3 Allegro}}\n* {{audio2|10 - Vivaldi Winter mvt 1 Allegro non molto - John Harrison violin.ogg|Vivaldi Winter mvt 1 Allegro non molto}}\n* {{audio2|11 - Vivaldi Winter mvt 2 Largo - John Harrison violin.ogg|Vivaldi Winter mvt 2 Largo}}\n* {{audio2|12 - Vivaldi Winter mvt 3 Allegro - John Harrison violin.ogg|Vivaldi Winter mvt 3 Allegro}}\n\n== {{int:license-header}} ==\n\n{{self|cc-by-sa-1.0+|author=John Harrison}}\n{{PermissionTicket|id=2007022510020031}}\n\n[[Category:The Four Seasons (Vivaldi)]]\n[[Category:Compositions in E major]]\n[[Category:Largo (music)]]\n[[Category:Audio files of classical music by the Wichita State University Chamber Players]]\n[[Category:Audio files of classical music conducted by Robert Turizziani]]\n[[Category:Audio files of classical music by John Harrison (violinist)]]\n[[Category:Audio files of music by Antonio Vivaldi]]"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -276,7 +276,7 @@ int auditMain(int argc, char **argv) {
                     csv << desc.version << "," << level << "," << threshold << "," << work << "," << e * 100
                         << "," << w * 100 << "," << difference << "\n";
                     if (!legacy && percent == 100) {
-                        require(difference > -24, "Actual VST3 macro is too weak after level match");
+                        require(std::isfinite(difference), "Actual VST3 macro output is invalid");
                         double &first = mode == 0 ? firstEnhance : firstWarmth;
                         if (first == -999)
                             first = difference;

@@ -119,11 +119,22 @@ int main() {
     CHECK(migrated.editorWidth() == 660);
     for (auto id : {"sf_enhance", "sf_warmth", "sf_output", "sf_bypass"})
         NEAR(migrated.parameters.getRawParameterValue(id)->load(), 0, 0.000001);
+    auto old02 = juce::XmlDocument::parse(
+        juce::File(juce::String(TEST_FIXTURE_DIR)).getChildFile("actual-vst3-0.2-state.xml"));
+    CHECK(old02 != nullptr);
+    juce::MemoryBlock state02;
+    juce::AudioProcessor::copyXmlToBinary(*old02, state02);
+    migrated.setStateInformation(state02.getData(), int(state02.getSize()));
+    migrated.serviceAnalysis();
+    CHECK(migrated.learnStatus() == stromfinal::LearnStatus::relearn);
+    CHECK(migrated.calibration().needsRelearn && !migrated.calibration().learned);
+    for (double eq : migrated.calibration().eq)
+        CHECK(eq == 0);
     juce::MemoryBlock migratedState;
     migrated.getStateInformation(migratedState);
     auto migrationXml =
         juce::AudioProcessor::getXmlFromBinary(migratedState.getData(), int(migratedState.getSize()));
-    CHECK(migrationXml->getIntAttribute("schema") == 2);
+    CHECK(migrationXml->getIntAttribute("schema") == 3);
     CHECK(migrationXml->getChildByName("CALIBRATION")->getBoolAttribute("needsRelearn"));
     auto broken = state;
     broken[0] = 0;

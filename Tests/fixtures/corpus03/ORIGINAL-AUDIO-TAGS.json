@@ -1,0 +1,47 @@
+{
+  "romeo": {
+    "format": {
+      "filename": "/workspace/work/audio/romeo.ogg",
+      "nb_streams": 1,
+      "nb_programs": 0,
+      "nb_stream_groups": 0,
+      "format_name": "ogg",
+      "format_long_name": "Ogg",
+      "start_time": "0.000000",
+      "duration": "1112.328000",
+      "size": "18076488",
+      "bit_rate": "130008",
+      "probe_score": 100
+    }
+  },
+  "vivaldi-allegro": {
+    "format": {
+      "filename": "/workspace/work/audio/vivaldi-allegro.ogg",
+      "nb_streams": 1,
+      "nb_programs": 0,
+      "nb_stream_groups": 0,
+      "format_name": "ogg",
+      "format_long_name": "Ogg",
+      "start_time": "0.000000",
+      "duration": "215.280000",
+      "size": "4299414",
+      "bit_rate": "159770",
+      "probe_score": 100
+    }
+  },
+  "vivaldi-largo": {
+    "format": {
+      "filename": "/workspace/work/audio/vivaldi-largo.ogg",
+      "nb_streams": 1,
+      "nb_programs": 0,
+      "nb_stream_groups": 0,
+      "format_name": "ogg",
+      "format_long_name": "Ogg",
+      "start_time": "0.000000",
+      "duration": "171.640000",
+      "size": "3288210",
+      "bit_rate": "153260",
+      "probe_score": 100
+    }
+  }
+}

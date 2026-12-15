@@ -1,0 +1,2213 @@
+{
+  "method": "65536 coherent samples after 65536-sample warmup; no window. Modules independently at maximum, input -25 dBFS RMS, fixed work references +13 / +19 / +25 dB (nominal / +6 / +12 dB overload). Other bins include aliased products, numerical leakage and unexplained bins; this finite set is not a global alias guarantee. Values below -140 dBc are numerical floor. IMD intentionally includes musical intermodulation and is not synonymous with aliasing.",
+  "nonlinear": [
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 0.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 999.9481201171875,
+      "second_frequency_hz": 0.0,
+      "thd_db": -287.635443063259,
+      "other_dbc": -240.21518088079304
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 0.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 899.6841430664062,
+      "second_frequency_hz": 1100.2120971679688,
+      "imd_db": -240.26017402607437
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 0.25,
+      "work_gain_db": 13.0,
+      "frequency_hz": 999.9481201171875,
+      "second_frequency_hz": 0.0,
+      "thd_db": -43.236270838526146,
+      "other_dbc": -240.24936292768518
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 0.25,
+      "work_gain_db": 13.0,
+      "frequency_hz": 899.6841430664062,
+      "second_frequency_hz": 1100.2120971679688,
+      "imd_db": -38.07981514758724
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 0.5,
+      "work_gain_db": 13.0,
+      "frequency_hz": 999.9481201171875,
+      "second_frequency_hz": 0.0,
+      "thd_db": -32.02073594137934,
+      "other_dbc": -240.37462976603618
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 0.5,
+      "work_gain_db": 13.0,
+      "frequency_hz": 899.6841430664062,
+      "second_frequency_hz": 1100.2120971679688,
+      "imd_db": -28.136880069358625
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 0.75,
+      "work_gain_db": 13.0,
+      "frequency_hz": 999.9481201171875,
+      "second_frequency_hz": 0.0,
+      "thd_db": -26.97077620553643,
+      "other_dbc": -216.2030265390611
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 0.75,
+      "work_gain_db": 13.0,
+      "frequency_hz": 899.6841430664062,
+      "second_frequency_hz": 1100.2120971679688,
+      "imd_db": -23.839058539677225
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 100.26397705078125,
+      "second_frequency_hz": 0.0,
+      "thd_db": -19.609827375981776,
+      "other_dbc": -256.85151740759403
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 499.97406005859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -21.4811433810806,
+      "other_dbc": -244.31448988484846
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 999.9481201171875,
+      "second_frequency_hz": 0.0,
+      "thd_db": -24.387498080307527,
+      "other_dbc": -183.45213971000726
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 1499.9221801757812,
+      "second_frequency_hz": 0.0,
+      "thd_db": -26.65471676012843,
+      "other_dbc": -141.97089398318246
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 1999.896240234375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -29.48432945550762,
+      "other_dbc": -129.3183584188394
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 2499.8703002929688,
+      "second_frequency_hz": 0.0,
+      "thd_db": -39.59503774587718,
+      "other_dbc": -145.06467812285027
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 2999.8443603515625,
+      "second_frequency_hz": 0.0,
+      "thd_db": -59.192639348194334,
+      "other_dbc": -178.07252113349975
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 3499.8184204101562,
+      "second_frequency_hz": 0.0,
+      "thd_db": -81.44292053148905,
+      "other_dbc": -205.47908751682203
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 3999.79248046875,
+      "second_frequency_hz": 0.0,
+      "thd_db": -103.25785572727844,
+      "other_dbc": -220.54585942600835
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 4999.7406005859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -145.00325746649048,
+      "other_dbc": -226.0927824792664
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 5999.688720703125,
+      "second_frequency_hz": 0.0,
+      "thd_db": -188.92678671354392,
+      "other_dbc": -224.8525518188563
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 10000.154113769531,
+      "second_frequency_hz": 0.0,
+      "thd_db": -291.806285531162,
+      "other_dbc": -220.12930844757562
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 14999.894714355469,
+      "second_frequency_hz": 0.0,
+      "thd_db": -400.0,
+      "other_dbc": -216.90297571483865
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 18999.68719482422,
+      "second_frequency_hz": 0.0,
+      "thd_db": -400.0,
+      "other_dbc": -214.53581874147665
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 899.6841430664062,
+      "second_frequency_hz": 1100.2120971679688,
+      "imd_db": -21.69014217619219
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 7000.309753417969,
+      "second_frequency_hz": 9000.205993652344,
+      "imd_db": -150.36908988753066
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 100.26397705078125,
+      "second_frequency_hz": 0.0,
+      "thd_db": -18.523238814824673,
+      "other_dbc": -254.62291170854354
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 499.97406005859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -22.12201176806859,
+      "other_dbc": -191.99918974546677
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 999.9481201171875,
+      "second_frequency_hz": 0.0,
+      "thd_db": -26.30232919467607,
+      "other_dbc": -125.64636144274111
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 1499.9221801757812,
+      "second_frequency_hz": 0.0,
+      "thd_db": -29.103839003465517,
+      "other_dbc": -103.52416446564754
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 1999.896240234375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -31.052624716687895,
+      "other_dbc": -96.16296242928117
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 2499.8703002929688,
+      "second_frequency_hz": 0.0,
+      "thd_db": -37.16046819489942,
+      "other_dbc": -104.54858294767526
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 2999.8443603515625,
+      "second_frequency_hz": 0.0,
+      "thd_db": -51.87290812285231,
+      "other_dbc": -132.06466644009706
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 3499.8184204101562,
+      "second_frequency_hz": 0.0,
+      "thd_db": -71.29374551550593,
+      "other_dbc": -161.26826982819819
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 3999.79248046875,
+      "second_frequency_hz": 0.0,
+      "thd_db": -91.94341309155706,
+      "other_dbc": -183.8581028612473
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 4999.7406005859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -133.1087697336535,
+      "other_dbc": -214.56780806452753
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 5999.688720703125,
+      "second_frequency_hz": 0.0,
+      "thd_db": -176.94698955103885,
+      "other_dbc": -220.3007742484901
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 10000.154113769531,
+      "second_frequency_hz": 0.0,
+      "thd_db": -291.80605558344104,
+      "other_dbc": -219.86268082841514
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 14999.894714355469,
+      "second_frequency_hz": 0.0,
+      "thd_db": -400.0,
+      "other_dbc": -216.90284332714464
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 18999.68719482422,
+      "second_frequency_hz": 0.0,
+      "thd_db": -400.0,
+      "other_dbc": -214.53581874147673
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 899.6841430664062,
+      "second_frequency_hz": 1100.2120971679688,
+      "imd_db": -24.022332369915095
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 7000.309753417969,
+      "second_frequency_hz": 9000.205993652344,
+      "imd_db": -138.37260013521882
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 100.26397705078125,
+      "second_frequency_hz": 0.0,
+      "thd_db": -20.3436831016162,
+      "other_dbc": -252.91326571834844
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 499.97406005859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -25.55722886807144,
+      "other_dbc": -130.85693715628503
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 999.9481201171875,
+      "second_frequency_hz": 0.0,
+      "thd_db": -30.581338726902022,
+      "other_dbc": -97.20513993799767
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 1499.9221801757812,
+      "second_frequency_hz": 0.0,
+      "thd_db": -33.73228768551706,
+      "other_dbc": -86.39610298159124
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 1999.896240234375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -35.297085971104316,
+      "other_dbc": -81.65906745107591
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 2499.8703002929688,
+      "second_frequency_hz": 0.0,
+      "thd_db": -39.099609691911105,
+      "other_dbc": -83.95474440070592
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 2999.8443603515625,
+      "second_frequency_hz": 0.0,
+      "thd_db": -49.418967473760674,
+      "other_dbc": -99.1963661228199
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 3499.8184204101562,
+      "second_frequency_hz": 0.0,
+      "thd_db": -64.49828406390094,
+      "other_dbc": -121.40456121608875
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 3999.79248046875,
+      "second_frequency_hz": 0.0,
+      "thd_db": -82.28960911402005,
+      "other_dbc": -144.0260497138376
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 4999.7406005859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -121.51814860293496,
+      "other_dbc": -181.09756834612384
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 5999.688720703125,
+      "second_frequency_hz": 0.0,
+      "thd_db": -165.0270693251914,
+      "other_dbc": -198.21123356108868
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 10000.154113769531,
+      "second_frequency_hz": 0.0,
+      "thd_db": -291.806569188145,
+      "other_dbc": -216.9772697782436
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 14999.894714355469,
+      "second_frequency_hz": 0.0,
+      "thd_db": -400.0,
+      "other_dbc": -216.90092438360932
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 18999.68719482422,
+      "second_frequency_hz": 0.0,
+      "thd_db": -400.0,
+      "other_dbc": -214.53581874147574
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 899.6841430664062,
+      "second_frequency_hz": 1100.2120971679688,
+      "imd_db": -28.15978715751937
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 7000.309753417969,
+      "second_frequency_hz": 9000.205993652344,
+      "imd_db": -126.38655926485485
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 0.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 999.9481201171875,
+      "second_frequency_hz": 0.0,
+      "thd_db": -287.635443063259,
+      "other_dbc": -240.21518088079304
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 0.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 899.6841430664062,
+      "second_frequency_hz": 1100.2120971679688,
+      "imd_db": -240.26017402607437
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 0.25,
+      "work_gain_db": 13.0,
+      "frequency_hz": 999.9481201171875,
+      "second_frequency_hz": 0.0,
+      "thd_db": -59.97313886782534,
+      "other_dbc": -240.18186042676274
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 0.25,
+      "work_gain_db": 13.0,
+      "frequency_hz": 899.6841430664062,
+      "second_frequency_hz": 1100.2120971679688,
+      "imd_db": -55.62792960563678
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 0.5,
+      "work_gain_db": 13.0,
+      "frequency_hz": 999.9481201171875,
+      "second_frequency_hz": 0.0,
+      "thd_db": -53.42049891536856,
+      "other_dbc": -240.14441261982313
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 0.5,
+      "work_gain_db": 13.0,
+      "frequency_hz": 899.6841430664062,
+      "second_frequency_hz": 1100.2120971679688,
+      "imd_db": -49.068348967245576
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 0.75,
+      "work_gain_db": 13.0,
+      "frequency_hz": 999.9481201171875,
+      "second_frequency_hz": 0.0,
+      "thd_db": -49.38957034869078,
+      "other_dbc": -240.1027892586904
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 0.75,
+      "work_gain_db": 13.0,
+      "frequency_hz": 899.6841430664062,
+      "second_frequency_hz": 1100.2120971679688,
+      "imd_db": -45.0296960220906
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 100.26397705078125,
+      "second_frequency_hz": 0.0,
+      "thd_db": -145.25191601223537,
+      "other_dbc": -260.57870901078513
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 499.97406005859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -64.50881074239378,
+      "other_dbc": -246.23750257208752
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 999.9481201171875,
+      "second_frequency_hz": 0.0,
+      "thd_db": -46.40182059450613,
+      "other_dbc": -240.0568574000489
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 1499.9221801757812,
+      "second_frequency_hz": 0.0,
+      "thd_db": -44.43824899353218,
+      "other_dbc": -221.72892625973208
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 1999.896240234375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -45.51932640840178,
+      "other_dbc": -183.29071892319124
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 2499.8703002929688,
+      "second_frequency_hz": 0.0,
+      "thd_db": -51.210175831389066,
+      "other_dbc": -169.3321179747532
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 2999.8443603515625,
+      "second_frequency_hz": 0.0,
+      "thd_db": -64.32673938597748,
+      "other_dbc": -177.18973457604446
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 3499.8184204101562,
+      "second_frequency_hz": 0.0,
+      "thd_db": -82.90498432866357,
+      "other_dbc": -195.74521444959262
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 3999.79248046875,
+      "second_frequency_hz": 0.0,
+      "thd_db": -103.34833584221141,
+      "other_dbc": -211.73593194126565
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 4999.7406005859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -144.45056099618557,
+      "other_dbc": -225.80675971212528
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 5999.688720703125,
+      "second_frequency_hz": 0.0,
+      "thd_db": -188.27950221281,
+      "other_dbc": -224.76578283336914
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 10000.154113769531,
+      "second_frequency_hz": 0.0,
+      "thd_db": -291.80616010074334,
+      "other_dbc": -220.12611315943474
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 14999.894714355469,
+      "second_frequency_hz": 0.0,
+      "thd_db": -400.0,
+      "other_dbc": -216.90297740347717
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 18999.68719482422,
+      "second_frequency_hz": 0.0,
+      "thd_db": -400.0,
+      "other_dbc": -214.5358187414767
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 899.6841430664062,
+      "second_frequency_hz": 1100.2120971679688,
+      "imd_db": -42.03342173874467
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 7000.309753417969,
+      "second_frequency_hz": 9000.205993652344,
+      "imd_db": -153.64670717654622
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 100.26397705078125,
+      "second_frequency_hz": 0.0,
+      "thd_db": -133.25868743153188,
+      "other_dbc": -260.57875178039706
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 499.97406005859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -55.30093311519355,
+      "other_dbc": -246.2407976162218
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 999.9481201171875,
+      "second_frequency_hz": 0.0,
+      "thd_db": -42.13943868118311,
+      "other_dbc": -216.82431798658848
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 1499.9221801757812,
+      "second_frequency_hz": 0.0,
+      "thd_db": -41.35472175096246,
+      "other_dbc": -155.41897409931175
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 1999.896240234375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -42.67970155448783,
+      "other_dbc": -132.2832276983095
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 2499.8703002929688,
+      "second_frequency_hz": 0.0,
+      "thd_db": -47.430010131919275,
+      "other_dbc": -124.52805398814922
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 2999.8443603515625,
+      "second_frequency_hz": 0.0,
+      "thd_db": -57.94722222566325,
+      "other_dbc": -134.28142182174557
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 3499.8184204101562,
+      "second_frequency_hz": 0.0,
+      "thd_db": -73.68865738285811,
+      "other_dbc": -153.74799158794127
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 3999.79248046875,
+      "second_frequency_hz": 0.0,
+      "thd_db": -92.49432873264172,
+      "other_dbc": -173.30582386505318
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 4999.7406005859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -132.63697006813976,
+      "other_dbc": -205.68766159813325
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 5999.688720703125,
+      "second_frequency_hz": 0.0,
+      "thd_db": -176.31560820514932,
+      "other_dbc": -215.88985801272645
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 10000.154113769531,
+      "second_frequency_hz": 0.0,
+      "thd_db": -291.8056083772196,
+      "other_dbc": -219.8164153505776
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 14999.894714355469,
+      "second_frequency_hz": 0.0,
+      "thd_db": -400.0,
+      "other_dbc": -216.9029029535719
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 18999.68719482422,
+      "second_frequency_hz": 0.0,
+      "thd_db": -400.0,
+      "other_dbc": -214.53581874147682
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 899.6841430664062,
+      "second_frequency_hz": 1100.2120971679688,
+      "imd_db": -39.15113196562482
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 7000.309753417969,
+      "second_frequency_hz": 9000.205993652344,
+      "imd_db": -141.65299997716824
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 100.26397705078125,
+      "second_frequency_hz": 0.0,
+      "thd_db": -121.28559756317273,
+      "other_dbc": -260.578906018231
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 499.97406005859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -50.14524977974065,
+      "other_dbc": -246.24353967087902
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 999.9481201171875,
+      "second_frequency_hz": 0.0,
+      "thd_db": -42.37831429557984,
+      "other_dbc": -150.8668227002064
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 1499.9221801757812,
+      "second_frequency_hz": 0.0,
+      "thd_db": -42.67710126009057,
+      "other_dbc": -116.06661280690041
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 1999.896240234375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -44.29578764027315,
+      "other_dbc": -103.7749671071085
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 2499.8703002929688,
+      "second_frequency_hz": 0.0,
+      "thd_db": -48.382381965280416,
+      "other_dbc": -99.27121688248701
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 2999.8443603515625,
+      "second_frequency_hz": 0.0,
+      "thd_db": -56.59651791919473,
+      "other_dbc": -105.70738909170944
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 3499.8184204101562,
+      "second_frequency_hz": 0.0,
+      "thd_db": -68.64093934092989,
+      "other_dbc": -119.09297926552662
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 3999.79248046875,
+      "second_frequency_hz": 0.0,
+      "thd_db": -84.10431241783587,
+      "other_dbc": -135.43621285624508
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 4999.7406005859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -121.3465900017415,
+      "other_dbc": -171.53968249234237
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 5999.688720703125,
+      "second_frequency_hz": 0.0,
+      "thd_db": -164.457954965694,
+      "other_dbc": -192.61372793379712
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 10000.154113769531,
+      "second_frequency_hz": 0.0,
+      "thd_db": -291.8055313073065,
+      "other_dbc": -216.61583698979126
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 14999.894714355469,
+      "second_frequency_hz": 0.0,
+      "thd_db": -400.0,
+      "other_dbc": -216.90198566573144
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 18999.68719482422,
+      "second_frequency_hz": 0.0,
+      "thd_db": -400.0,
+      "other_dbc": -214.535818741476
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 899.6841430664062,
+      "second_frequency_hz": 1100.2120971679688,
+      "imd_db": -40.05024815127286
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 44100,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 7000.309753417969,
+      "second_frequency_hz": 9000.205993652344,
+      "imd_db": -129.67800157811143
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 0.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 999.755859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -285.6271171383096,
+      "other_dbc": -241.25326544263464
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 0.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 900.146484375,
+      "second_frequency_hz": 1100.09765625,
+      "imd_db": -241.07025653183084
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 0.25,
+      "work_gain_db": 13.0,
+      "frequency_hz": 999.755859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -43.2208823621487,
+      "other_dbc": -241.28659051696343
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 0.25,
+      "work_gain_db": 13.0,
+      "frequency_hz": 900.146484375,
+      "second_frequency_hz": 1100.09765625,
+      "imd_db": -38.06944536920139
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 0.5,
+      "work_gain_db": 13.0,
+      "frequency_hz": 999.755859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -32.00656525134057,
+      "other_dbc": -241.41832243733123
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 0.5,
+      "work_gain_db": 13.0,
+      "frequency_hz": 900.146484375,
+      "second_frequency_hz": 1100.09765625,
+      "imd_db": -28.128323447067395
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 0.75,
+      "work_gain_db": 13.0,
+      "frequency_hz": 999.755859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -26.95740923251303,
+      "other_dbc": -232.333834602803
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 0.75,
+      "work_gain_db": 13.0,
+      "frequency_hz": 900.146484375,
+      "second_frequency_hz": 1100.09765625,
+      "imd_db": -23.831891619302787
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 100.341796875,
+      "second_frequency_hz": 0.0,
+      "thd_db": -19.609850356528412,
+      "other_dbc": -257.35975222381643
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 500.244140625,
+      "second_frequency_hz": 0.0,
+      "thd_db": -21.47940840181164,
+      "other_dbc": -245.37099704785373
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 999.755859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -24.37465344212416,
+      "other_dbc": -197.943689254529
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 1500.0,
+      "second_frequency_hz": 0.0,
+      "thd_db": -26.63500367153846,
+      "other_dbc": -242.88864622252476
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 2000.244140625,
+      "second_frequency_hz": 0.0,
+      "thd_db": -29.463201369470458,
+      "other_dbc": -139.26757363609005
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 2499.755859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -39.35652242415444,
+      "other_dbc": -157.04771798740342
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 3000.0,
+      "second_frequency_hz": 0.0,
+      "thd_db": -58.501139026091195,
+      "other_dbc": -234.1326977658228
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 3500.244140625,
+      "second_frequency_hz": 0.0,
+      "thd_db": -80.15675654639227,
+      "other_dbc": -218.89674698318265
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 3999.755859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -101.17511643187419,
+      "other_dbc": -228.79115040808472
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 5000.244140625,
+      "second_frequency_hz": 0.0,
+      "thd_db": -140.49235414626406,
+      "other_dbc": -226.85417500410946
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 6000.0,
+      "second_frequency_hz": 0.0,
+      "thd_db": -179.01405551889368,
+      "other_dbc": -228.4255973357597
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 9999.755859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -284.8238204562345,
+      "other_dbc": -220.82886538450452
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 15000.0,
+      "second_frequency_hz": 0.0,
+      "thd_db": -400.0,
+      "other_dbc": -217.7875099259295
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 18999.755859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -400.0,
+      "other_dbc": -215.26524235906896
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 900.146484375,
+      "second_frequency_hz": 1100.09765625,
+      "imd_db": -21.68407250238696
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 6999.755859375,
+      "second_frequency_hz": 9000.0,
+      "imd_db": -148.1753482046623
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 100.341796875,
+      "second_frequency_hz": 0.0,
+      "thd_db": -18.523492905679994,
+      "other_dbc": -255.1149541526368
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 500.244140625,
+      "second_frequency_hz": 0.0,
+      "thd_db": -22.121187628377804,
+      "other_dbc": -206.66782869929708
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 999.755859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -26.289367158446716,
+      "other_dbc": -134.4339199040562
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 1500.0,
+      "second_frequency_hz": 0.0,
+      "thd_db": -29.082554314927695,
+      "other_dbc": -243.75024990226976
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 2000.244140625,
+      "second_frequency_hz": 0.0,
+      "thd_db": -31.034087038182065,
+      "other_dbc": -102.087200382013
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 2499.755859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -36.94830930197524,
+      "other_dbc": -112.30212045513504
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 3000.0,
+      "second_frequency_hz": 0.0,
+      "thd_db": -51.221434123668104,
+      "other_dbc": -233.60131314134324
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 3500.244140625,
+      "second_frequency_hz": 0.0,
+      "thd_db": -70.04131625531885,
+      "other_dbc": -171.79813769579806
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 3999.755859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -89.88241121369364,
+      "other_dbc": -197.56854098689072
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 5000.244140625,
+      "second_frequency_hz": 0.0,
+      "thd_db": -128.6042514473521,
+      "other_dbc": -224.02245691005095
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 6000.0,
+      "second_frequency_hz": 0.0,
+      "thd_db": -167.0353721053934,
+      "other_dbc": -228.4224025276871
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 9999.755859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -284.82400884904126,
+      "other_dbc": -220.791317420362
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 15000.0,
+      "second_frequency_hz": 0.0,
+      "thd_db": -400.0,
+      "other_dbc": -217.78608440976043
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 18999.755859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -400.0,
+      "other_dbc": -215.26524240516432
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 900.146484375,
+      "second_frequency_hz": 1100.09765625,
+      "imd_db": -24.017130143566675
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 6999.755859375,
+      "second_frequency_hz": 9000.0,
+      "imd_db": -136.17938270902164
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 100.341796875,
+      "second_frequency_hz": 0.0,
+      "thd_db": -20.34420157288755,
+      "other_dbc": -253.3951262410707
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 500.244140625,
+      "second_frequency_hz": 0.0,
+      "thd_db": -25.55638812725022,
+      "other_dbc": -139.6616016424958
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 999.755859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -30.56702104954557,
+      "other_dbc": -102.31934935652156
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 1500.0,
+      "second_frequency_hz": 0.0,
+      "thd_db": -33.70201442980379,
+      "other_dbc": -244.24741317628292
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 2000.244140625,
+      "second_frequency_hz": 0.0,
+      "thd_db": -35.27909409459098,
+      "other_dbc": -85.30072333175362
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 2499.755859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -38.90552048749346,
+      "other_dbc": -88.42526595098163
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 3000.0,
+      "second_frequency_hz": 0.0,
+      "thd_db": -48.82161295226975,
+      "other_dbc": -232.954905370168
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 3500.244140625,
+      "second_frequency_hz": 0.0,
+      "thd_db": -63.31489712672125,
+      "other_dbc": -129.9911120051036
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 3999.755859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -80.29279264027059,
+      "other_dbc": -156.28683591848232
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 5000.244140625,
+      "second_frequency_hz": 0.0,
+      "thd_db": -117.03775076418084,
+      "other_dbc": -191.93258071848464
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 6000.0,
+      "second_frequency_hz": 0.0,
+      "thd_db": -155.11976837805048,
+      "other_dbc": -228.40978357185588
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 9999.755859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -284.8243195766855,
+      "other_dbc": -220.24989381096375
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 15000.0,
+      "second_frequency_hz": 0.0,
+      "thd_db": -400.0,
+      "other_dbc": -217.76424364054137
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 18999.755859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -400.0,
+      "other_dbc": -215.26524244778267
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 900.146484375,
+      "second_frequency_hz": 1100.09765625,
+      "imd_db": -28.15467113460031
+    },
+    {
+      "module": "warmth",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 6999.755859375,
+      "second_frequency_hz": 9000.0,
+      "imd_db": -124.19542723081918
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 0.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 999.755859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -285.6271171383096,
+      "other_dbc": -241.25326544263464
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 0.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 900.146484375,
+      "second_frequency_hz": 1100.09765625,
+      "imd_db": -241.07025653183084
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 0.25,
+      "work_gain_db": 13.0,
+      "frequency_hz": 999.755859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -59.961114546178045,
+      "other_dbc": -241.22110177761212
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 0.25,
+      "work_gain_db": 13.0,
+      "frequency_hz": 900.146484375,
+      "second_frequency_hz": 1100.09765625,
+      "imd_db": -55.615829761730325
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 0.5,
+      "work_gain_db": 13.0,
+      "frequency_hz": 999.755859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -53.408462999027755,
+      "other_dbc": -241.18493405102072
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 0.5,
+      "work_gain_db": 13.0,
+      "frequency_hz": 900.146484375,
+      "second_frequency_hz": 1100.09765625,
+      "imd_db": -49.05620299807427
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 0.75,
+      "work_gain_db": 13.0,
+      "frequency_hz": 999.755859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -49.377521519408525,
+      "other_dbc": -241.1447584099034
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 0.75,
+      "work_gain_db": 13.0,
+      "frequency_hz": 900.146484375,
+      "second_frequency_hz": 1100.09765625,
+      "imd_db": -45.017498528898734
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 100.341796875,
+      "second_frequency_hz": 0.0,
+      "thd_db": -145.20266047503043,
+      "other_dbc": -261.12366729798504
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 500.244140625,
+      "second_frequency_hz": 0.0,
+      "thd_db": -64.47796670327529,
+      "other_dbc": -247.26917412477317
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 999.755859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -46.38975750332391,
+      "other_dbc": -241.1004606624981
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 1500.0,
+      "second_frequency_hz": 0.0,
+      "thd_db": -44.41104322458906,
+      "other_dbc": -240.32989459727122
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 2000.244140625,
+      "second_frequency_hz": 0.0,
+      "thd_db": -45.493725408523616,
+      "other_dbc": -197.1277026055098
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 2499.755859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -51.0895854363053,
+      "other_dbc": -182.16490888672067
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 3000.0,
+      "second_frequency_hz": 0.0,
+      "thd_db": -63.837839120197025,
+      "other_dbc": -234.52234034653517
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 3500.244140625,
+      "second_frequency_hz": 0.0,
+      "thd_db": -81.83349354396822,
+      "other_dbc": -208.97626229963214
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 3999.755859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -101.47482984153291,
+      "other_dbc": -225.7853547586869
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 5000.244140625,
+      "second_frequency_hz": 0.0,
+      "thd_db": -140.1381173292232,
+      "other_dbc": -226.8395178292623
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 6000.0,
+      "second_frequency_hz": 0.0,
+      "thd_db": -178.5622877773548,
+      "other_dbc": -228.42652202712043
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 9999.755859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -284.82407911107964,
+      "other_dbc": -220.8283854239561
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 15000.0,
+      "second_frequency_hz": 0.0,
+      "thd_db": -400.0,
+      "other_dbc": -217.78756756628806
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 18999.755859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -400.0,
+      "other_dbc": -215.26524236548062
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 900.146484375,
+      "second_frequency_hz": 1100.09765625,
+      "imd_db": -42.02116714960916
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 13.0,
+      "frequency_hz": 6999.755859375,
+      "second_frequency_hz": 9000.0,
+      "imd_db": -151.53224638794103
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 100.341796875,
+      "second_frequency_hz": 0.0,
+      "thd_db": -133.20945747089436,
+      "other_dbc": -261.123785243987
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 500.244140625,
+      "second_frequency_hz": 0.0,
+      "thd_db": -55.27513132247953,
+      "other_dbc": -247.27482866796782
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 999.755859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -42.127541406453545,
+      "other_dbc": -232.18588435982156
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 1500.0,
+      "second_frequency_hz": 0.0,
+      "thd_db": -41.32948038311845,
+      "other_dbc": -240.23172690205823
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 2000.244140625,
+      "second_frequency_hz": 0.0,
+      "thd_db": -42.65838539079934,
+      "other_dbc": -141.10313691975847
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 2499.755859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -47.318677291058094,
+      "other_dbc": -133.57589554299335
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 3000.0,
+      "second_frequency_hz": 0.0,
+      "thd_db": -57.48038438970422,
+      "other_dbc": -234.62018007901847
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 3500.244140625,
+      "second_frequency_hz": 0.0,
+      "thd_db": -72.64890498513425,
+      "other_dbc": -162.3167594875713
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 3999.755859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -90.64853590118076,
+      "other_dbc": -185.84846767164112
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 5000.244140625,
+      "second_frequency_hz": 0.0,
+      "thd_db": -128.33443834930293,
+      "other_dbc": -216.62963398374913
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 6000.0,
+      "second_frequency_hz": 0.0,
+      "thd_db": -166.60129406601646,
+      "other_dbc": -228.42606218947276
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 9999.755859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -284.82399274058264,
+      "other_dbc": -220.78607473068922
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 15000.0,
+      "second_frequency_hz": 0.0,
+      "thd_db": -400.0,
+      "other_dbc": -217.78692846620683
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 18999.755859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -400.0,
+      "other_dbc": -215.26524243530585
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 900.146484375,
+      "second_frequency_hz": 1100.09765625,
+      "imd_db": -39.1409046719026
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 19.0,
+      "frequency_hz": 6999.755859375,
+      "second_frequency_hz": 9000.0,
+      "imd_db": -139.53942950093472
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 100.341796875,
+      "second_frequency_hz": 0.0,
+      "thd_db": -121.23646911911791,
+      "other_dbc": -261.1237426277323
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 500.244140625,
+      "second_frequency_hz": 0.0,
+      "thd_db": -50.12736851797986,
+      "other_dbc": -247.28064957948294
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 999.755859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -42.36552089245031,
+      "other_dbc": -160.91155208421046
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 1500.0,
+      "second_frequency_hz": 0.0,
+      "thd_db": -42.65140259536687,
+      "other_dbc": -240.1684905242928
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 2000.244140625,
+      "second_frequency_hz": 0.0,
+      "thd_db": -44.27586347692157,
+      "other_dbc": -109.06405464896478
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 2499.755859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -48.27764212515899,
+      "other_dbc": -105.15962536651114
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 3000.0,
+      "second_frequency_hz": 0.0,
+      "thd_db": -56.158031089997486,
+      "other_dbc": -234.7155693158302
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 3500.244140625,
+      "second_frequency_hz": 0.0,
+      "thd_db": -67.65402106880146,
+      "other_dbc": -125.26551310067634
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 3999.755859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -82.32862821016829,
+      "other_dbc": -147.3840660582217
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 5000.244140625,
+      "second_frequency_hz": 0.0,
+      "thd_db": -117.08010925079179,
+      "other_dbc": -182.48524826214353
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 6000.0,
+      "second_frequency_hz": 0.0,
+      "thd_db": -154.75504327018433,
+      "other_dbc": -228.42424016134683
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 9999.755859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -284.82341467129163,
+      "other_dbc": -220.18499245396424
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 15000.0,
+      "second_frequency_hz": 0.0,
+      "thd_db": -400.0,
+      "other_dbc": -217.77730634623407
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 18999.755859375,
+      "second_frequency_hz": 0.0,
+      "thd_db": -400.0,
+      "other_dbc": -215.2652425360198
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 900.146484375,
+      "second_frequency_hz": 1100.09765625,
+      "imd_db": -40.04089667018026
+    },
+    {
+      "module": "harmonic",
+      "sample_rate": 48000,
+      "amount": 1.0,
+      "work_gain_db": 25.0,
+      "frequency_hz": 6999.755859375,
+      "second_frequency_hz": 9000.0,
+      "imd_db": -127.56797525017453
+    }
+  ],
+  "combined_static_eq_min_db": -2.29393,
+  "combined_static_eq_max_db": 3.99504,
+  "neutral_first_sample": 0,
+  "active_first_sample": 0,
+  "neutral_error": 0,
+  "effect_matrix_rows": 60,
+  "real_level_skips": "-18 and -12 dBFS RMS would clip original high-crest orchestra. Synthetic material covers all four levels.",
+  "subjective_listening_test_performed": false
+}

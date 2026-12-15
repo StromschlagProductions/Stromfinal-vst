@@ -10,7 +10,7 @@ if juce is None:raise SystemExit('Complete JUCE source missing')
 commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()
 metadata=json.loads(re.sub(r',([\s]*[}\]])',r'\1',(bundle/'Contents/Resources/moduleinfo.json').read_text()))
 if metadata['Name']!='Stromfinal' or metadata['Version']!=version:raise SystemExit('Unexpected plugin identity')
-info={'version':label,'numeric_version':version,'source_commit':commit,'build_platform':platform.platform(),'created_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'juce_commit':'f72bad64d29715216226685810c5196bd0d79d77','stromclip_final_reference_tag':'v1.0','stromclip_final_reference_commit':'1dbd5a908664a2178f76e49331c991c08dc03e85','calibration_architecture':2,'official_release':False}
+info={'version':label,'numeric_version':version,'source_commit':commit,'build_platform':platform.platform(),'created_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'juce_commit':'f72bad64d29715216226685810c5196bd0d79d77','stromclip_final_reference_tag':'v1.0','stromclip_final_reference_commit':'1dbd5a908664a2178f76e49331c991c08dc03e85','calibration_architecture':3,'official_release':False}
 font_hash=hashlib.sha256((root/'Assets/fonts/selawkb.ttf').read_bytes()).hexdigest()
 if font_hash!='f0db5e174a90e0956ad7d2844bdca1d5e6da92ec65b2c04e57ba9b180668c904':raise SystemExit('Unexpected product font resource')
 info['product_font_sha256']=font_hash

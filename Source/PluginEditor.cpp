@@ -27,10 +27,11 @@ StromfinalEditor::StromfinalEditor(StromfinalProcessor &p) : AudioProcessorEdito
         s.setDoubleClickReturnValue(true, def);
     };
     setup(enhance, "Enhance",
-          "Tonkorrektur, Clarity und VCA-Kompression. Keine Lautheitsnormalisierung. Doppelklick: 50 %.", 50,
+          "Sanfte, begrenzte VCA-Buskompression. Keine automatische EQ-Zielkurve. Doppelklick: 50 %.", 50,
           " %");
     setup(warmth, "Warmth",
-          "Kalibrierte analoge Klangfärbung; LEARN MIX passt den festen Arbeitspegel an. Doppelklick: 20 %.",
+          "Optionale Klangfärbung mit überwiegend geraden Obertönen. LEARN MIX kalibriert den Körperbereich. "
+          "Doppelklick: 20 %.",
           20, " %");
     setup(output, "Output", "Ausgangsverstärkung −24 bis +24 dB. Keine Spitzenbegrenzung. Doppelklick: 0 dB.",
           0, " dB");
@@ -319,10 +320,10 @@ std::vector<live::Caption> StromfinalEditor::captions() const {
             {"ZERO LATENCY MIX FINALIZER", {126, 101, 510, 24}, 14, gold},
             ZeroLatencyBadge::captions(latencyBadge)[0],
             ZeroLatencyBadge::captions(latencyBadge)[1],
-            {"TONAL BALANCE", {42, 152, 200, 24}, 14, secondary, juce::Justification::centredLeft, true},
+            {"INPUT SPECTRUM", {42, 152, 200, 24}, 14, secondary, juce::Justification::centredLeft, true},
             {statusText, {268, 152, 350, 24}, 13, status, right, true},
             {"INPUT · 32 BANDS / dBFS", {42, 178, 285, 17}, 12.5f, input},
-            {"APPLIED EQ dB", {407, 178, 211, 17}, 12.5f, gold, right},
+            {"EQ OFF · 0 dB", {407, 178, 211, 17}, 12.5f, gold, right},
             {"20", {55, 306, 36, 19}, 12.5f, secondary, centre},
             {"100", {int(fx(100)) - 20, 306, 40, 19}, 12.5f, secondary, centre},
             {"1k", {int(fx(1000)) - 20, 306, 40, 19}, 12.5f, secondary, centre},
@@ -332,7 +333,7 @@ std::vector<live::Caption> StromfinalEditor::captions() const {
             {"WARMTH", {238, 502, 184, 25}, 15, text, centre, true},
             {"OUTPUT", {442, 502, 184, 25}, 15, text, centre, true},
             {"LIVE SERIES", {24, 784, 170, 20}, 12.5f, gold, juce::Justification::centredLeft, true},
-            {"v0.2 DEV", {250, 784, 160, 20}, 12.5f, secondary, centre},
+            {"v0.3 DEV", {250, 784, 160, 20}, 12.5f, secondary, centre},
             {"VST3", {520, 784, 105, 20}, 12.5f, secondary, right}};
 }
 void StromfinalEditor::paintContent(juce::Graphics &g) {
