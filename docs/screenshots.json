@@ -1,10 +1,44 @@
 {
+  "product": "Stromfinal",
+  "version": "1.0.0",
+  "source_commit": "2b95ab72925b9477afa60c4108c39b70daa9beb8",
+  "capture": "actual native Windows x64 JUCE editor",
   "images": [
-    "Stromfinal-0.4-DEV-75.png",
-    "Stromfinal-0.4-DEV-100.png",
-    "Stromfinal-0.4-DEV-125.png",
-    "Stromfinal-0.4-DEV-150.png",
-    "Stromfinal-0.4-DEV-200.png"
-  ],
-  "source": "Actual JUCE editor, licensed Beethoven reference, real processor LEARN and audio. No musical listening judgment."
+    {
+      "file": "Stromfinal-v1.0-75.png",
+      "sha256": "a1f453c35e9228117b00f820c53dfee23b02844cf8fb2ef093565558432dda9c",
+      "width": 495,
+      "height": 603
+    },
+    {
+      "file": "Stromfinal-v1.0-100.png",
+      "sha256": "7aeaf939f185bec879fd7351c103f12f277883e9e90b72197e5b33d5c5b85bed",
+      "width": 660,
+      "height": 804
+    },
+    {
+      "file": "Stromfinal-v1.0-125.png",
+      "sha256": "ef48e6f9412c6bca156ac8bedab2379dfbc0c96638e2a807698067902847aaaf",
+      "width": 825,
+      "height": 1005
+    },
+    {
+      "file": "Stromfinal-v1.0-150.png",
+      "sha256": "8eb747c15ffcd958dc1187dd30d0e24244150af6f5ffa5e45d18570e3fc228f9",
+      "width": 990,
+      "height": 1206
+    },
+    {
+      "file": "Stromfinal-v1.0-200.png",
+      "sha256": "1ed8dc93906347414f70ca2eb9af3ab61e7620e7b7dd627a9e2fb4b91fb2b8ef",
+      "width": 1320,
+      "height": 1608
+    },
+    {
+      "file": "Stromfinal-v1.0-100-HiDPI.png",
+      "sha256": "68ec3336a78b6b07cb2f3de731c64950e474adc2024166e68b378c88145f54b3",
+      "width": 1320,
+      "height": 1608
+    }
+  ]
 }

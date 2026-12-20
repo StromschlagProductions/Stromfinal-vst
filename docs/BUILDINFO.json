@@ -1,8 +1,59 @@
 {
   "product": "Stromfinal",
   "version": "1.0.0",
+  "public_version": "1.0",
+  "channel": "stable",
   "release_tag": "v1.0",
+  "build_commit": "2b95ab72925b9477afa60c4108c39b70daa9beb8",
+  "tested_code_commit": "2b95ab72925b9477afa60c4108c39b70daa9beb8",
+  "source_commit": "2b95ab72925b9477afa60c4108c39b70daa9beb8",
+  "release_commit": "2b95ab72925b9477afa60c4108c39b70daa9beb8",
+  "windows_plugin_sha256": "1832e151b4ee802ad7d943b3a95a9bb8877a27f0f09803981b09a588169e02d3",
+  "windows_binary_sha256": "1832e151b4ee802ad7d943b3a95a9bb8877a27f0f09803981b09a588169e02d3",
   "accepted_commit": "444a5be02bd1daa2bd1d7309e4a6ed44791323c0",
-  "native_record": "https://github.com/StromschlagProductions/Stromfinal-vst/releases/download/v1.0/Stromfinal-v1.0-BUILDINFO.json",
-  "note": "The attached native release record and both packaged records contain the exact tested product commit, DLL hash and completed validation jobs."
+  "accepted_branch": "dev/0.4",
+  "accepted_frozen_sources": {
+    "Source/PluginEditor.h": "129121a5d6261392c158b1361bdf29dc62803f3017d8f9b2bdbc0f1da1f613ca",
+    "Source/PluginProcessor.cpp": "705f0c973dfa3377ef732b90ae5b5b11febeaf5443b04f323ef6d6602e5b4795",
+    "Source/DspBasics.h": "f21c1fee44b8fc729075e06b06e2fe9cc43c6e9765051b7ea3f430b064fede57",
+    "Source/LiveSeries.h": "a0e4128cc45106920d07adc5f2b45e6c6cecef511db9ff03451eb1db59f7a299",
+    "Source/EditorGeometry.h": "ef20b45de8b6b5b212ca059936718608b66f698b6a712f257c802778db0e4491",
+    "Source/ProductTypography.cpp": "7d285aa831895e8897647c36c251333a94737364a5a76bc008ee588dc9aa2cc8",
+    "Source/ProductTypography.h": "4a70264ac964a7c563ee1ee413565b5a5dec3945b08360ebaaeee34a6a2fdacc",
+    "Source/GlueGeometry.h": "0e0741c8893f66bb779e95d12924bc805d925fc4c0da1b45cc751772d7d7bfc8",
+    "Source/Dsp.h": "5cfb4981983932b1c4db27def75b38523ffee9fed3e7bb19d1b07a23ff7ebfdd",
+    "Source/PluginProcessor.h": "a5241c2860f4a9ef1811f4b514342caed13eb424a46cc5d6b63842408edd8b7b",
+    "Source/Learn.h": "0ecf233b2dc1816ae795e0bfd77ad43126df75c444c9c40182dc6cfae3533e9e",
+    "Source/TonalLearning.h": "5c9c727c69b63f5d7b83e7dd461ecb402d5d2b18342b1d900feaea214e6efd7c"
+  },
+  "vst3_cids": [
+    "ABCDEF019182FAEB5374726D5374666E",
+    "ABCDEF011234ABCD5374726D5374666E"
+  ],
+  "juce_commit": "f72bad64d29715216226685810c5196bd0d79d77",
+  "product_font": {
+    "family": "Selawik",
+    "style": "Bold",
+    "embedded": true,
+    "sha256": "f0db5e174a90e0956ad7d2844bdca1d5e6da92ec65b2c04e57ba9b180668c904"
+  },
+  "validation_run": "https://github.com/StromschlagProductions/Stromfinal-vst/actions/runs/50596087442",
+  "windows_tests": "passed",
+  "windows_pluginval_strictness": 8,
+  "official_release": true,
+  "manual_acceptance": "The user accepted the development version in practical listening tests; no additional agent-performed Studio One session is asserted.",
+  "gui_version": "v1.0",
+  "numeric_version": "1.0.0",
+  "build_platform": "Windows-2025Server-10.0.26100-SP0",
+  "created_utc": "2026-12-20T07:32:05.849604+00:00",
+  "stromclip_final_reference_tag": "v1.0",
+  "stromclip_final_reference_commit": "1dbd5a908664a2178f76e49331c991c08dc03e85",
+  "calibration_architecture": 4,
+  "product_font_sha256": "f0db5e174a90e0956ad7d2844bdca1d5e6da92ec65b2c04e57ba9b180668c904",
+  "validated_jobs": [
+    "windows",
+    "linux",
+    "sanitizers"
+  ],
+  "archives_verified": "ZIP CRC, input SHA256, AMD64 PE, unchanged DLL, module identity/CIDs, full corresponding source, JUCE and licenses"
 }
