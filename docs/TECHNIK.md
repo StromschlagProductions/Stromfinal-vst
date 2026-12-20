@@ -1,4 +1,4 @@
-# Stromfinal v0.4 DEV · Technik
+# Stromfinal v1.0 · Technik
 
 ## Zwei unabhängig dosierte Funktionen
 

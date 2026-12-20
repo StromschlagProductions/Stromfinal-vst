@@ -1,0 +1,133 @@
+{
+  "product": "Stromfinal",
+  "accepted_branch": "dev/0.4",
+  "accepted_commit": "444a5be02bd1daa2bd1d7309e4a6ed44791323c0",
+  "accepted_frozen_sources": {
+    "Source/PluginEditor.h": "129121a5d6261392c158b1361bdf29dc62803f3017d8f9b2bdbc0f1da1f613ca",
+    "Source/PluginProcessor.cpp": "705f0c973dfa3377ef732b90ae5b5b11febeaf5443b04f323ef6d6602e5b4795",
+    "Source/DspBasics.h": "f21c1fee44b8fc729075e06b06e2fe9cc43c6e9765051b7ea3f430b064fede57",
+    "Source/LiveSeries.h": "a0e4128cc45106920d07adc5f2b45e6c6cecef511db9ff03451eb1db59f7a299",
+    "Source/EditorGeometry.h": "ef20b45de8b6b5b212ca059936718608b66f698b6a712f257c802778db0e4491",
+    "Source/ProductTypography.cpp": "7d285aa831895e8897647c36c251333a94737364a5a76bc008ee588dc9aa2cc8",
+    "Source/ProductTypography.h": "4a70264ac964a7c563ee1ee413565b5a5dec3945b08360ebaaeee34a6a2fdacc",
+    "Source/GlueGeometry.h": "0e0741c8893f66bb779e95d12924bc805d925fc4c0da1b45cc751772d7d7bfc8",
+    "Source/Dsp.h": "5cfb4981983932b1c4db27def75b38523ffee9fed3e7bb19d1b07a23ff7ebfdd",
+    "Source/PluginProcessor.h": "a5241c2860f4a9ef1811f4b514342caed13eb424a46cc5d6b63842408edd8b7b",
+    "Source/Learn.h": "0ecf233b2dc1816ae795e0bfd77ad43126df75c444c9c40182dc6cfae3533e9e",
+    "Source/TonalLearning.h": "5c9c727c69b63f5d7b83e7dd461ecb402d5d2b18342b1d900feaea214e6efd7c"
+  },
+  "release_inputs": {
+    "Assets/LUCIDE-LICENSE": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57",
+    "Assets/fonts/OFL.txt": "77b7c2506d4efb22e09c8ccf10159f4956eab3ef7c007fef95de136bcf45300c",
+    "Assets/fonts/ORIGIN.md": "84d6ec44b21914583f148a1a564d6453fe13d0f251a7f85a11b11fad84cc2a4b",
+    "Assets/fonts/selawkb.ttf": "f0db5e174a90e0956ad7d2844bdca1d5e6da92ec65b2c04e57ba9b180668c904",
+    "Assets/icons/ORIGIN.md": "25f011b41fad3268d4be0f91ba1ebef6c0d123f8971600cb5c88e14013f0ecce",
+    "Assets/icons/sliders-horizontal.svg": "e43a00e5eb684e6cbb61083bed2528d7a3fa5f265693eb2b5f314cd432aa65f4",
+    "Assets/stromschlag-logo.png": "612dd08abdb094faf7b3d4118f51420f148d6028f78a69a5dbd5bc5c512bc016",
+    "CMakeLists.txt": "9cb6220c28c1b56b8276cde8b5d965fac316ed2f9afde532680b587838011b83",
+    "Source/Dsp.h": "5cfb4981983932b1c4db27def75b38523ffee9fed3e7bb19d1b07a23ff7ebfdd",
+    "Source/DspBasics.h": "f21c1fee44b8fc729075e06b06e2fe9cc43c6e9765051b7ea3f430b064fede57",
+    "Source/EditorGeometry.h": "ef20b45de8b6b5b212ca059936718608b66f698b6a712f257c802778db0e4491",
+    "Source/GlueGeometry.h": "0e0741c8893f66bb779e95d12924bc805d925fc4c0da1b45cc751772d7d7bfc8",
+    "Source/Learn.h": "0ecf233b2dc1816ae795e0bfd77ad43126df75c444c9c40182dc6cfae3533e9e",
+    "Source/LiveSeries.h": "a0e4128cc45106920d07adc5f2b45e6c6cecef511db9ff03451eb1db59f7a299",
+    "Source/PluginEditor.cpp": "db667bb69edf9b0362eb7f3ad69ff16de8ea7e7ec9a704d300563be8c914c437",
+    "Source/PluginEditor.h": "129121a5d6261392c158b1361bdf29dc62803f3017d8f9b2bdbc0f1da1f613ca",
+    "Source/PluginProcessor.cpp": "705f0c973dfa3377ef732b90ae5b5b11febeaf5443b04f323ef6d6602e5b4795",
+    "Source/PluginProcessor.h": "a5241c2860f4a9ef1811f4b514342caed13eb424a46cc5d6b63842408edd8b7b",
+    "Source/ProductTypography.cpp": "7d285aa831895e8897647c36c251333a94737364a5a76bc008ee588dc9aa2cc8",
+    "Source/ProductTypography.h": "4a70264ac964a7c563ee1ee413565b5a5dec3945b08360ebaaeee34a6a2fdacc",
+    "Source/TonalLearning.h": "5c9c727c69b63f5d7b83e7dd461ecb402d5d2b18342b1d900feaea214e6efd7c",
+    "Tests/DSPTests.cpp": "0b3cfdc3ef694a41c4203e10b99b916056b23cb3802beff0ff00f1a90a69768f",
+    "Tests/EffectTests.cpp": "e586602fd0126e454246108e20307a369a9b683bb30f4fb5ea2ede88847a5678",
+    "Tests/LegacyIntegrity.cpp": "d2b32c9e05d71e8dc675eeba7201b9ea917c70e81e34d69a8ab1f96e17023543",
+    "Tests/ProcessorTests.cpp": "4d6f8d10c846d6f823be3a85146de385bd12fbff6b257d94d4884e996d2a5375",
+    "Tests/SignalFixture.h": "ff3b95e5df8f6762c2eaf96a040e65f164776d9aed46a256f2a6ea6724a5f99c",
+    "Tests/Test.h": "c7df9d3f6915142057a61d2bd20ace47ec8407bb691fac070beb6befc47391e4",
+    "Tests/fixtures/AUDIO-LICENSE.md": "8b2f50fd0fa05390ccb6cd64d16397f4d634f87c7c1a57bd6f6c7e0aae2b1aed",
+    "Tests/fixtures/OAL-1.0.html": "d106ace05de2d0c96e5929c9472dceeac440f6545e63627bf39395d7e1431ca4",
+    "Tests/fixtures/ORIGINAL-AUDIO-TAGS.json": "1dbc243ab1284b5891a367def1fe69d3247ec3457be8483924b12fb8b73c0f70",
+    "Tests/fixtures/ORIGINAL-METADATA.json": "f8fe51f55a669a620b201423379d5c50cb64ca8d7b7c502379bf3c32cec851c0",
+    "Tests/fixtures/actual-vst3-0.1-state.xml": "f33a4adbce9bf61eb2556c6152aece51ee22933c27e73e4df0cac0ad2be2baca",
+    "Tests/fixtures/actual-vst3-0.2-state.xml": "c7e1a433a80cbcfc4623a20da6c813bb10614864b3181be191505ef68791691c",
+    "Tests/fixtures/actual-vst3-0.3-state.xml": "a1172a327fb3b92ab7bb16759b61b6c57f6130c71ae1ece2d21b90ad1085fd0b",
+    "Tests/fixtures/corpus03/AUDIO-LICENSES.md": "f52b690bfb67a8bfd8d150a01c83bf21d3b30040996365f62fa856b86cf90c92",
+    "Tests/fixtures/corpus03/COMMONS-LICENSE-WIKITEXT.json": "04a14a0a2cae2cdab948b4f6479d48445a64388e9c902c580b5c07de58f5b166",
+    "Tests/fixtures/corpus03/COMMONS-METADATA.json": "0e29c9d0edf7ef862cf76dae91d88f5916ecb4dcdfe70302eba6294a2a8a6c6a",
+    "Tests/fixtures/corpus03/CORPUS.json": "89abe0b7726f8ba5f79fd33768a19446da80d5520b4d4078725d7a46023865ab",
+    "Tests/fixtures/corpus03/ORIGINAL-AUDIO-TAGS.json": "b29ff731e639d482d412f997e6fea6d1001d613eacc6bdd0ca2bd248cb629d4e",
+    "Tests/fixtures/corpus03/SOURCES.json": "58a1e5596ea663b588edef3c19fdfb1d4ae7fb12fac060af5f1a0927ea401cff",
+    "Tests/fixtures/orchestra-reference.f32": "e89eba7c456dd64266ab18dc4f00c70b52a17358cfa9ee448954506ec5605d38",
+    "Tests/fixtures/orchestra-reference.json": "b04edecce44537b411030e8160e33133d0f10ee619ff9f9f4fc0cef14672da1b",
+    "VERSION": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
+    "tools/check_pluginval.py": "b8043c0335995a35fefd33e2e9a4ba90aa7ed8b81388bc5ee7d9399f4ec8fc44",
+    "tools/compare_finalizer.py": "d1a87ca28e89cc7f5159f68ce50e43e86f7b0e0a33e43ead8737a84c5d666e44",
+    "tools/export_comparisons.py": "f8362e542331312c47bffc0ef941e30cf66c72e0209ca36e93e0a83d88497c35",
+    "tools/history03/Dsp.h": "bbde59b38d483330f0acb8e8f18af33464c170d9bca90b867feffdc1b8456251",
+    "tools/history03/DspBasics.h": "7fdd110cd5972b8b3613e77fbcc0ac61ef890e79a8f57f2e292a770ad0b71318",
+    "tools/history03/Learn.h": "2625e0152810106e7385c3cfb7e52052b4aa6a27d36a463ffaeab9773459e65f",
+    "tools/history03/analyse_measurements.py": "4f5a80c8895f38f8c557db2838048fa35b7e3cab6ac77142c23b5f530218e6fe",
+    "tools/history03/audio_examples.py": "1d1b6966aa6ff9a9479d8fa62b523c8b6f8ede98ba3de63b6da170ca3a1b2e29",
+    "tools/history03/export_counterexample.py": "37ac102fd1f1f8af59263c85cc4210c66e6154a228a2d4ebd002197df6e7a915",
+    "tools/history03/measure.cpp": "ad5f0d5ddef6fa3e27fbfe01d2848832d37ac49f2e8186cbfbb7d5fc3b6e2798",
+    "tools/history03/research_report.py": "efb34ad42b99443a020a2a8b8c2088d8ddcd6b096067c4149db429fe650dbcff",
+    "tools/history03/stage_audit.cpp": "bc926e3ce61a43b35fe075f47fbefd162a91a557829742cf308e5717ee904673",
+    "tools/history03/stromscore_compare.py": "9bfac7b7d1c3317b97c47252416999c90e5a7bc69694128ac0c34dec0538bf9c",
+    "tools/legacy02/Dsp.h": "7ae5a180ddd04b489dc3e8493b8c214beafcdf69cd3abbe5b95aae981da55082",
+    "tools/legacy02/DspBasics.h": "2ce1558578b7e8489db6b394e490931710a826b9b41634a1b1a2aea7da1d2e7a",
+    "tools/legacy02/Learn.h": "8dde7e1b5f57603b9342da4a434d519f7253869fdaa03cb317a4cc0daf0f7385",
+    "tools/legacy02/ORIGIN.json": "913ab98187e4c7514d074a72dbbd4bbb79e81f5b5346339af2a6788e1eb9ec41",
+    "tools/legacy02/reference/Dsp.h": "43ef6744b2c6771936b6321ea6ed2c3d114666f18291f0c4ee5730a291d3fcc9",
+    "tools/legacy02/reference/DspBasics.h": "3a97fb990462d4e4f762f246d64d9db50d85d6f2a2085d043f3464b563b1b7ef",
+    "tools/legacy02/reference/Learn.h": "9619a4b8db56312dd5963eb22dd4ee25f44e155c091fa12819096d9b312cc304",
+    "tools/measure.cpp": "92f987c84d69b7c01aafdc11ad0efb30a4d66b94c9ef617a2405eb44eb407b10",
+    "tools/package.py": "86561f67796b5d717c07dcad3977baa3d7e5f90b9e6625fbb1e39806d704013c",
+    "tools/perturb_reference.py": "a9020a684400f1a4395ab150b4f5469c826753ed45832c7e5228591775dcda1d",
+    "tools/prepare_corpus.py": "331687bf2a6b6fc8631974cf538d46feec967a41b42636841b9da5ff10e7d121",
+    "tools/report_finalizer.py": "bc6ee7bc258ba29f1accbdb0c6a7dfbea8b34dac641a63be40ecb19fb1cccb1c",
+    "tools/screenshot.cpp": "9ef8ab454c691e454f25c65933ecb9b0b472ed75046f2f002c0d79d3607bf53c",
+    "tools/stage_audit.cpp": "45a2ad673d05164cabad8ff6ee24477ec3e71170faa35ce26cebb17f0d2eb0cb",
+    "tools/vst_host.cpp": "bfa7e5173118aebe5ab283a01465f1b7339dc12f878afae0ffc0668a90c7aabb",
+    "tools/release_common.py": "5c50626e7a9db954490136644dac77da055eff91ef29809c09972c33d2fd544e"
+  },
+  "gui_dimensions": {
+    "75": [
+      495,
+      603
+    ],
+    "100": [
+      660,
+      804
+    ],
+    "125": [
+      825,
+      1005
+    ],
+    "150": [
+      990,
+      1206
+    ],
+    "200": [
+      1320,
+      1608
+    ],
+    "HiDPI": [
+      1320,
+      1608
+    ]
+  },
+  "identities": [
+    "PLUGIN_MANUFACTURER_CODE Strm",
+    "PLUGIN_CODE Stfn",
+    "BUNDLE_ID \"audio.stromschlag.stromfinal\"",
+    "PRODUCT_NAME \"Stromfinal\""
+  ],
+  "cids": [
+    "ABCDEF019182FAEB5374726D5374666E",
+    "ABCDEF011234ABCD5374726D5374666E"
+  ],
+  "windows_tests": "windows-tests.txt",
+  "linux_tests": "linux-tests.txt",
+  "windows_pluginval": "docs/validation/windows-pluginval",
+  "linux_pluginval": "docs/validation/linux-pluginval"
+}

@@ -1,5 +1,11 @@
-# Preserve upstream licence text and historical/test-export records verbatim.
-Tests/fixtures/OAL-1.0.html -whitespace
-Tests/fixtures/*.xml -whitespace
-docs/history/** -whitespace
-docs/validation/** -whitespace
+* text=auto eol=lf
+*.png -text
+*.ttf -text
+*.bin -text
+*.f32 -text
+*.f64 -text
+*.wav -text
+*.flac -text
+*.zip -text
+/downloads export-ignore
+/docs/history export-ignore

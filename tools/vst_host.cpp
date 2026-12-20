@@ -92,7 +92,7 @@ juce::AudioProcessorParameter *parameter(juce::AudioPluginInstance &p, const cha
 }
 void macros(juce::AudioPluginInstance &p, double e, double w) {
     parameter(p, "Enhance")->setValueNotifyingHost(float(e));
-    auto name = p.getPluginDescription().version.startsWith("0.4") ? "Dynamics" : "Warmth";
+    auto name = (p.getPluginDescription().version.startsWith("0.4") || p.getPluginDescription().version.startsWith("1.0")) ? "Dynamics" : "Warmth";
     parameter(p, name)->setValueNotifyingHost(float(w));
     parameter(p, "Output")->setValueNotifyingHost(0.5f);
     parameter(p, "Bypass")->setValueNotifyingHost(0);

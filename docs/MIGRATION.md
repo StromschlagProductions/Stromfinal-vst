@@ -1,4 +1,4 @@
-# Zustände und Automation · v0.4 DEV
+# Zustände und Automation · v1.0
 
 VST3-Produktidentität, Hersteller/Plugin-Codes Strm/Stfn und Bundle-ID audio.stromschlag.stromfinal bleiben erhalten. Gleichzeitige Installation mehrerer Versionen mit gleicher ID vermeiden; Originalordner und Sessions vorher sichern.
 

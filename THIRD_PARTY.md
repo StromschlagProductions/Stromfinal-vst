@@ -1,7 +1,7 @@
 # Lizenzen und Herkunft
 
 - Stromfinal-Quellcode: AGPL-3.0-only, `LICENSE`. Die übernommenen LIVE-SERIES-Komponenten von Stromclip stehen ebenfalls unter AGPL-3.0.
-- JUCE 8.0.9, Commit `f72bad64d29715216226685810c5196bd0d79d77`, AGPLv3/commercial. Diese DEV-Fassung verwendet die AGPLv3-Option. Der vollständige unveränderte Quellbaum und dessen Drittanbieter-Lizenzhinweise sind im Quellpaket enthalten. Archiv-SHA256: `53c9fc200c129a62bb6227d4951f324c8253a2f6743394ea9834aca6040e8cfb`.
+- JUCE 8.0.9, Commit `f72bad64d29715216226685810c5196bd0d79d77`, AGPLv3/commercial. Diese Release-Fassung verwendet die AGPLv3-Option. Der vollständige unveränderte Quellbaum und dessen Drittanbieter-Lizenzhinweise sind im Quellpaket enthalten. Archiv-SHA256: `53c9fc200c129a62bb6227d4951f324c8253a2f6743394ea9834aca6040e8cfb`.
 - VST3-Schnittstelle und SDK im JUCE-Baum: Steinberg Media Technologies; mitgelieferte Lizenztexte unverändert beachten. VST ist eine Marke der Steinberg Media Technologies GmbH.
 - Lucide `sliders-horizontal`: ISC, Lucide Contributors und Feather-Herkunft; vollständiger Text in `Assets/LUCIDE-LICENSE`. Nativ gezeichnete Vektorlinien.
 - Originales Herstellerlogo unverändert aus Stromclip `dev/0.2`, Commit `512f9ade9d00251dc5214506bee32f968ddf3e37`, `Assets/stromschlag-logo.png`. Dort dokumentierter Ursprung: Gale-vst `3c2242fbf2677ddc45b1d9e7865f9e4f9d69d786`, `docs/logo-dunkel.png`. Markenrechte verbleiben beim Rechteinhaber.

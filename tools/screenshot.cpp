@@ -39,7 +39,7 @@ int main(int argc, char **argv) {
             std::cerr << issues.joinIntoString("\n") << '\n';
             return 2;
         }
-        auto name = "Stromfinal-0.4-DEV-" + juce::String(pc) + ".png";
+        auto name = "Stromfinal-v1.0-" + juce::String(pc) + ".png";
         auto f = folder.getChildFile(name);
         f.deleteFile();
         juce::FileOutputStream stream(f);
@@ -52,7 +52,7 @@ int main(int argc, char **argv) {
                   << " actual JUCE editor / licensed Beethoven reference (not a listening verdict)\n";
     }
     editor->setSize(660, live::EditorGeometry::heightFor(660));
-    auto f = folder.getChildFile("Stromfinal-0.4-DEV-100-HiDPI.png");
+    auto f = folder.getChildFile("Stromfinal-v1.0-100-HiDPI.png");
     f.deleteFile();
     juce::FileOutputStream stream(f);
     if (!juce::PNGImageFormat().writeImageToStream(

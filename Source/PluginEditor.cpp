@@ -336,7 +336,7 @@ std::vector<live::Caption> StromfinalEditor::captions() const {
             {"DYNAMICS", {238, 502, 184, 25}, 15, text, centre, true},
             {"OUTPUT", {442, 502, 184, 25}, 15, text, centre, true},
             {"LIVE SERIES", {24, 784, 170, 20}, 12.5f, gold, juce::Justification::centredLeft, true},
-            {"v0.4 DEV", {250, 784, 160, 20}, 12.5f, secondary, centre},
+            {"v1.0", {250, 784, 160, 20}, 12.5f, secondary, centre},
             {"VST3", {520, 784, 105, 20}, 12.5f, secondary, right}};
 }
 void StromfinalEditor::paintContent(juce::Graphics &g) {

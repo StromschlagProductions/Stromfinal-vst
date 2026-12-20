@@ -83,3 +83,7 @@ Logo, Produktsymbol, Titel und Statusfeld liegen auf einer gemeinsamen horizonta
 Die vier originalen Lucide-SVGs liegen mit festgehaltener Herkunft in Assets/icons/. Stromclip behält seinen bestehenden nativen Wellenformzeichner; spätere Produkte können die passende SVG-Datei direkt übernehmen. Lizenzhinweise bleiben Bestandteil jedes Quell- und Binärpakets.
 
 Konkrete APIs, Kopierumfang und Beispielcode: [GUI-Wiederverwendung](LIVE-SERIES-GUI-REUSE.md). Neue Umgebungen übernehmen diese Dateien vom Release-Tag v1.0 und verwenden die veröffentlichten nativen Screenshots als visuelle Referenz. Kein separates Designsystem-Repository erforderlich.
+
+## Verbindlicher Versionsstandard für offizielle Releases
+
+Alle vier Produkte verwenden ein kleines v ohne Leerzeichen vor der öffentlichen Versionsnummer: **LIVE SERIES · v1.0 · VST3**. Entwicklungsstände tragen **v0.1 DEV**, **v0.2 DEV** usw. Dieser Release-Abschluss übernimmt den vorhandenen Look, das Original-Logo, Selawik Bold und die bestehende Palette unverändert.
