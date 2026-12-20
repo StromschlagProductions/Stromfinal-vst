@@ -207,7 +207,8 @@ int auditMain(int argc, char **argv) {
                     pump(20);
                     started = processorState(*p);
                 }
-                if (started->getIntAttribute("diagnosticLearnStatus", -1) == 0) {
+                if (started->getIntAttribute("diagnosticLearnStatus", -1) == 0 ||
+                    started->getIntAttribute("diagnosticLearnStatus", -1) == 7) {
                     std::cout << "Retrying OS LEARN input after desktop startup" << std::endl;
                     focus(*editor);
                     click({float(bounds.getX() + bounds.getWidth() * 117.0 / 660),
