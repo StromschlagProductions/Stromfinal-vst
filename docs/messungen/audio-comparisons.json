@@ -1,0 +1,1735 @@
+{
+  "beethoven": {
+    "group": "beethoven",
+    "target_lufs": -26.26989304698147,
+    "sample_rate": 48000,
+    "source_regions_in_36s_montage": [
+      [
+        4,
+        8
+      ],
+      [
+        16,
+        20
+      ],
+      [
+        28,
+        32
+      ]
+    ],
+    "crossfades": "10ms fade in/out each region, identical for all variants",
+    "matching": "One constant gain per whole 12s file, common BS.1770 integrated target, offline 4x peak guard -1 dBFS estimate. No segment normalizer.",
+    "files": {
+      "e0-d0.flac": {
+        "raw_metrics": {
+          "lufs": -26.26989304698147,
+          "rms_dbfs": -28.891071546777603,
+          "sample_peak_dbfs": -10.120391629089486,
+          "peak_4x_estimate_dbfs": -10.090185982112024,
+          "crest_db": 18.77067991768812,
+          "rms_100ms_p90_p10_db": 14.818009387057558,
+          "correlation": 0.8594684111298141,
+          "side_mid_db": -11.145930593467533
+        },
+        "constant_file_gain_db": 0.0,
+        "matched_metrics": {
+          "lufs": -26.26989304793097,
+          "rms_dbfs": -28.891071532941904,
+          "sample_peak_dbfs": -10.120392459100811,
+          "peak_4x_estimate_dbfs": -10.090186058822288,
+          "crest_db": 18.77067907384109,
+          "rms_100ms_p90_p10_db": 14.818009365902206,
+          "correlation": 0.8594684119654333,
+          "side_mid_db": -11.145930638545218
+        },
+        "sha256": "0ddf5b9319d466890bc00643eaaf23795d4c3a357560978efce2a70f9ab769e3"
+      },
+      "e0-d100.flac": {
+        "raw_metrics": {
+          "lufs": -25.33775403882805,
+          "rms_dbfs": -27.93506301466448,
+          "sample_peak_dbfs": -9.747939688511687,
+          "peak_4x_estimate_dbfs": -9.699947106989026,
+          "crest_db": 18.187123326152793,
+          "rms_100ms_p90_p10_db": 14.018523689972902,
+          "correlation": 0.8507363807402288,
+          "side_mid_db": -10.877488378381809
+        },
+        "constant_file_gain_db": -0.9321390081534204,
+        "matched_metrics": {
+          "lufs": -26.269893032687868,
+          "rms_dbfs": -28.8672019954431,
+          "sample_peak_dbfs": -10.680080745514147,
+          "peak_4x_estimate_dbfs": -10.63208822374725,
+          "crest_db": 18.187121249928953,
+          "rms_100ms_p90_p10_db": 14.01852353542763,
+          "correlation": 0.8507363812010452,
+          "side_mid_db": -10.877488407242978
+        },
+        "sha256": "4f847402cb760871c648b7b8289c77c6270e480cd5ec4254d60a127a567a4c80"
+      },
+      "e0-d25.flac": {
+        "raw_metrics": {
+          "lufs": -26.092487016189537,
+          "rms_dbfs": -28.661599477070595,
+          "sample_peak_dbfs": -10.002901612457078,
+          "peak_4x_estimate_dbfs": -9.955115236115727,
+          "crest_db": 18.65869786461352,
+          "rms_100ms_p90_p10_db": 14.524253436954613,
+          "correlation": 0.8575049158671372,
+          "side_mid_db": -11.084287673044248
+        },
+        "constant_file_gain_db": -0.17740603079193207,
+        "matched_metrics": {
+          "lufs": -26.26989304909527,
+          "rms_dbfs": -28.83900549942902,
+          "sample_peak_dbfs": -10.180309663341605,
+          "peak_4x_estimate_dbfs": -10.132523141925313,
+          "crest_db": 18.658695836087414,
+          "rms_100ms_p90_p10_db": 14.524253871073714,
+          "correlation": 0.857504915375165,
+          "side_mid_db": -11.084287668277762
+        },
+        "sha256": "e808371de85742278a1642fa07d074c82e76b454cd6046b7e612fa7604cd9d14"
+      },
+      "e0-d50.flac": {
+        "raw_metrics": {
+          "lufs": -25.829486880974283,
+          "rms_dbfs": -28.420697626023173,
+          "sample_peak_dbfs": -9.884497809314661,
+          "peak_4x_estimate_dbfs": -9.836649274938964,
+          "crest_db": 18.53619981670851,
+          "rms_100ms_p90_p10_db": 14.215848374946926,
+          "correlation": 0.8553719949941933,
+          "side_mid_db": -11.018181805454796
+        },
+        "constant_file_gain_db": -0.4404061660071861,
+        "matched_metrics": {
+          "lufs": -26.269893047212587,
+          "rms_dbfs": -28.861103771025757,
+          "sample_peak_dbfs": -10.324905719771662,
+          "peak_4x_estimate_dbfs": -10.277058457416947,
+          "crest_db": 18.536198051254097,
+          "rms_100ms_p90_p10_db": 14.215848436869113,
+          "correlation": 0.8553719950839017,
+          "side_mid_db": -11.018181823016759
+        },
+        "sha256": "91e6f648f059ed5f125b999d85b9e6865255d30a481e6c1ce9c28384e457e9fd"
+      },
+      "e0-d75.flac": {
+        "raw_metrics": {
+          "lufs": -25.562822639028624,
+          "rms_dbfs": -28.175685231346762,
+          "sample_peak_dbfs": -9.794997221314908,
+          "peak_4x_estimate_dbfs": -9.747080078781293,
+          "crest_db": 18.38068801003185,
+          "rms_100ms_p90_p10_db": 14.121301052445379,
+          "correlation": 0.853102486116076,
+          "side_mid_db": -10.948798865845903
+        },
+        "constant_file_gain_db": -0.7070704079528447,
+        "matched_metrics": {
+          "lufs": -26.269893045999254,
+          "rms_dbfs": -28.882755630778036,
+          "sample_peak_dbfs": -10.502068957822331,
+          "peak_4x_estimate_dbfs": -10.454151679295176,
+          "crest_db": 18.380686672955704,
+          "rms_100ms_p90_p10_db": 14.121300882081819,
+          "correlation": 0.8531024857772006,
+          "side_mid_db": -10.94879886709803
+        },
+        "sha256": "cffe23120591d92849bfc0629ed3173e9488576604bf51fd849622afbf80b40a"
+      },
+      "e100-d0.flac": {
+        "raw_metrics": {
+          "lufs": -26.851919427736643,
+          "rms_dbfs": -29.502436588699933,
+          "sample_peak_dbfs": -10.636222806909718,
+          "peak_4x_estimate_dbfs": -10.579687002520949,
+          "crest_db": 18.86621378179021,
+          "rms_100ms_p90_p10_db": 15.054966973022736,
+          "correlation": 0.8604858839884442,
+          "side_mid_db": -11.18677513247468
+        },
+        "constant_file_gain_db": 0.582026380755174,
+        "matched_metrics": {
+          "lufs": -26.26989303910523,
+          "rms_dbfs": -28.920410193061112,
+          "sample_peak_dbfs": -10.054197943072767,
+          "peak_4x_estimate_dbfs": -9.9976631901079,
+          "crest_db": 18.866212249988344,
+          "rms_100ms_p90_p10_db": 15.05496707695206,
+          "correlation": 0.8604858834453484,
+          "side_mid_db": -11.186775128733757
+        },
+        "sha256": "7db00ad7bd5b48380d5e342ce7c281172456c4081df7313cb5295669e6f68b10"
+      },
+      "e100-d100.flac": {
+        "raw_metrics": {
+          "lufs": -25.928943513976684,
+          "rms_dbfs": -28.557127271372856,
+          "sample_peak_dbfs": -10.245745390853365,
+          "peak_4x_estimate_dbfs": -10.189447889255113,
+          "crest_db": 18.31138188051949,
+          "rms_100ms_p90_p10_db": 14.20311771828105,
+          "correlation": 0.8518273292630409,
+          "side_mid_db": -10.917649597252733
+        },
+        "constant_file_gain_db": -0.34094953300478537,
+        "matched_metrics": {
+          "lufs": -26.269893054660823,
+          "rms_dbfs": -28.898076798193856,
+          "sample_peak_dbfs": -10.586697915017194,
+          "peak_4x_estimate_dbfs": -10.530399682973336,
+          "crest_db": 18.311378883176662,
+          "rms_100ms_p90_p10_db": 14.20311822369803,
+          "correlation": 0.8518273294971713,
+          "side_mid_db": -10.917649624465845
+        },
+        "sha256": "cb0f2f068400fddf4a90a2207d6f4082a5719c8c4a356cc208daea3cd4535ab5"
+      },
+      "e25-d0.flac": {
+        "raw_metrics": {
+          "lufs": -26.396349934226617,
+          "rms_dbfs": -29.023489919416278,
+          "sample_peak_dbfs": -10.230676874166619,
+          "peak_4x_estimate_dbfs": -10.194448146316786,
+          "crest_db": 18.79281304524966,
+          "rms_100ms_p90_p10_db": 14.862883378048018,
+          "correlation": 0.8596886342353073,
+          "side_mid_db": -11.154747694856162
+        },
+        "constant_file_gain_db": 0.1264568872451477,
+        "matched_metrics": {
+          "lufs": -26.269893049136897,
+          "rms_dbfs": -28.897033024206632,
+          "sample_peak_dbfs": -10.104222298513221,
+          "peak_4x_estimate_dbfs": -10.067994184259224,
+          "crest_db": 18.792810725693407,
+          "rms_100ms_p90_p10_db": 14.86288358500725,
+          "correlation": 0.8596886330911357,
+          "side_mid_db": -11.154747671282486
+        },
+        "sha256": "7e048b21045348a2ac95d496df995c541ac41e2d80343a9dffce987f98acc24d"
+      },
+      "e25-d25.flac": {
+        "raw_metrics": {
+          "lufs": -26.219446062926146,
+          "rms_dbfs": -28.79453781525765,
+          "sample_peak_dbfs": -10.111228159797005,
+          "peak_4x_estimate_dbfs": -10.059377501074652,
+          "crest_db": 18.68330965546065,
+          "rms_100ms_p90_p10_db": 14.559498729205004,
+          "correlation": 0.8577281095771365,
+          "side_mid_db": -11.093051901332567
+        },
+        "constant_file_gain_db": -0.05044698405532344,
+        "matched_metrics": {
+          "lufs": -26.26989303622226,
+          "rms_dbfs": -28.844984777762352,
+          "sample_peak_dbfs": -10.161675574862073,
+          "peak_4x_estimate_dbfs": -10.1098247091325,
+          "crest_db": 18.683309202900283,
+          "rms_100ms_p90_p10_db": 14.55949919762531,
+          "correlation": 0.8577281084063783,
+          "side_mid_db": -11.093051876861917
+        },
+        "sha256": "a73f590a880bd887f7b6c9814e0cfc00433bbad094b8d0f49c8702325b9174f0"
+      },
+      "e50-d0.flac": {
+        "raw_metrics": {
+          "lufs": -26.535908780385302,
+          "rms_dbfs": -29.169886489837396,
+          "sample_peak_dbfs": -10.354190227219267,
+          "peak_4x_estimate_dbfs": -10.310821027056122,
+          "crest_db": 18.815696262618125,
+          "rms_100ms_p90_p10_db": 14.917930246387069,
+          "correlation": 0.8599324348308628,
+          "side_mid_db": -11.1645230394456
+        },
+        "constant_file_gain_db": 0.2660157334038331,
+        "matched_metrics": {
+          "lufs": -26.269893030378235,
+          "rms_dbfs": -28.90387073163581,
+          "sample_peak_dbfs": -10.088174801919973,
+          "peak_4x_estimate_dbfs": -10.044807634847473,
+          "crest_db": 18.815695929715833,
+          "rms_100ms_p90_p10_db": 14.9179298576746,
+          "correlation": 0.859932435936834,
+          "side_mid_db": -11.164523089290078
+        },
+        "sha256": "fa66af4090081d3dd35ded1dc65967ebd6cda31f97205ba7e53147dfe742f1ff"
+      },
+      "e50-d50.flac": {
+        "raw_metrics": {
+          "lufs": -26.097484925757232,
+          "rms_dbfs": -28.701795836790915,
+          "sample_peak_dbfs": -10.11381296157695,
+          "peak_4x_estimate_dbfs": -10.057285176854233,
+          "crest_db": 18.58798287521396,
+          "rms_100ms_p90_p10_db": 14.298318393099134,
+          "correlation": 0.8558498577407319,
+          "side_mid_db": -11.036567831718763
+        },
+        "constant_file_gain_db": -0.17240812122423677,
+        "matched_metrics": {
+          "lufs": -26.269893038877974,
+          "rms_dbfs": -28.87420393400567,
+          "sample_peak_dbfs": -10.286221344149242,
+          "peak_4x_estimate_dbfs": -10.229694806844192,
+          "crest_db": 18.587982589856427,
+          "rms_100ms_p90_p10_db": 14.298317806254335,
+          "correlation": 0.8558498563528721,
+          "side_mid_db": -11.03656779668902
+        },
+        "sha256": "76be400fd3f2c0d9656692e06c3255defd17de65db049fe28d51b88f18e190f4"
+      },
+      "e75-d0.flac": {
+        "raw_metrics": {
+          "lufs": -26.687980509587852,
+          "rms_dbfs": -29.32972969583471,
+          "sample_peak_dbfs": -10.491035277533863,
+          "peak_4x_estimate_dbfs": -10.439253776388744,
+          "crest_db": 18.838694418300847,
+          "rms_100ms_p90_p10_db": 14.982969211539153,
+          "correlation": 0.8601986695505605,
+          "side_mid_db": -11.17521620278949
+        },
+        "constant_file_gain_db": 0.4180874626063833,
+        "matched_metrics": {
+          "lufs": -26.269893053268724,
+          "rms_dbfs": -28.911642224018998,
+          "sample_peak_dbfs": -10.072949333363084,
+          "peak_4x_estimate_dbfs": -10.021168271288253,
+          "crest_db": 18.838692890655913,
+          "rms_100ms_p90_p10_db": 14.982969295350703,
+          "correlation": 0.8601986691821326,
+          "side_mid_db": -11.175216201403334
+        },
+        "sha256": "d60600f10ed33350b079f3e5a38fa8be076fc1684e9f031d652f81c738118ec7"
+      },
+      "e75-d75.flac": {
+        "raw_metrics": {
+          "lufs": -25.985614667847877,
+          "rms_dbfs": -28.61992923495327,
+          "sample_peak_dbfs": -10.156454850880742,
+          "peak_4x_estimate_dbfs": -10.096148311244079,
+          "crest_db": 18.463474384072523,
+          "rms_100ms_p90_p10_db": 14.252352439835906,
+          "correlation": 0.8538687522776786,
+          "side_mid_db": -10.977649877027297
+        },
+        "constant_file_gain_db": -0.28427837913359255,
+        "matched_metrics": {
+          "lufs": -26.269893060208297,
+          "rms_dbfs": -28.90420760863618,
+          "sample_peak_dbfs": -10.440735677177628,
+          "peak_4x_estimate_dbfs": -10.380427447602475,
+          "crest_db": 18.463471931458553,
+          "rms_100ms_p90_p10_db": 14.252352278616918,
+          "correlation": 0.8538687520852746,
+          "side_mid_db": -10.977649883913314
+        },
+        "sha256": "57bd01712014bed9862a6911820103953c0120436c279934139368d400737725"
+      }
+    },
+    "actual_stromscore": false,
+    "subjective_listening_verdict": null
+  },
+  "vivaldi": {
+    "group": "vivaldi",
+    "target_lufs": -21.045418537013425,
+    "sample_rate": 48000,
+    "source_regions_in_36s_montage": [
+      [
+        4,
+        8
+      ],
+      [
+        16,
+        20
+      ],
+      [
+        28,
+        32
+      ]
+    ],
+    "crossfades": "10ms fade in/out each region, identical for all variants",
+    "matching": "One constant gain per whole 12s file, common BS.1770 integrated target, offline 4x peak guard -1 dBFS estimate. No segment normalizer.",
+    "files": {
+      "e0-d0.flac": {
+        "raw_metrics": {
+          "lufs": -21.045418537013425,
+          "rms_dbfs": -25.56419472022981,
+          "sample_peak_dbfs": -3.460826545914758,
+          "peak_4x_estimate_dbfs": -3.455299170883687,
+          "crest_db": 22.103368174315055,
+          "rms_100ms_p90_p10_db": 19.816611463539473,
+          "correlation": 0.47994018931077687,
+          "side_mid_db": -3.559669046734189
+        },
+        "constant_file_gain_db": 0.0,
+        "matched_metrics": {
+          "lufs": -21.045418543551957,
+          "rms_dbfs": -25.564194719899707,
+          "sample_peak_dbfs": -3.460827317059244,
+          "peak_4x_estimate_dbfs": -3.455299942028173,
+          "crest_db": 22.103367402840462,
+          "rms_100ms_p90_p10_db": 19.81661080953526,
+          "correlation": 0.4799401874903895,
+          "side_mid_db": -3.5596690367898027
+        },
+        "sha256": "627bce52fe9999d934fbdd9d4732e5598eec059dc6e4d06d134761a92012be54"
+      },
+      "e0-d100.flac": {
+        "raw_metrics": {
+          "lufs": -21.93671206746446,
+          "rms_dbfs": -26.19374379801007,
+          "sample_peak_dbfs": -5.891173097142844,
+          "peak_4x_estimate_dbfs": -5.885645722111773,
+          "crest_db": 20.302570700867225,
+          "rms_100ms_p90_p10_db": 16.413528177597104,
+          "correlation": 0.4730121958192284,
+          "side_mid_db": -3.666526669553222
+        },
+        "constant_file_gain_db": 0.8912935304510334,
+        "matched_metrics": {
+          "lufs": -21.04541852329393,
+          "rms_dbfs": -25.30245025362284,
+          "sample_peak_dbfs": -4.999880204456652,
+          "peak_4x_estimate_dbfs": -4.994352829425582,
+          "crest_db": 20.30257004916619,
+          "rms_100ms_p90_p10_db": 16.413528340416754,
+          "correlation": 0.47301219775890146,
+          "side_mid_db": -3.6665266862696866
+        },
+        "sha256": "7e3ec598a249555947c8d2a0a2f5fdd1ff61cef38cf9eaa6f5c7ae58ced11535"
+      },
+      "e0-d25.flac": {
+        "raw_metrics": {
+          "lufs": -21.180074946005234,
+          "rms_dbfs": -25.701762904246557,
+          "sample_peak_dbfs": -3.9884994022591345,
+          "peak_4x_estimate_dbfs": -3.9829720272280635,
+          "crest_db": 21.713263501987427,
+          "rms_100ms_p90_p10_db": 18.85627157820075,
+          "correlation": 0.47867555710091175,
+          "side_mid_db": -3.586317947544681
+        },
+        "constant_file_gain_db": 0.13465640899180897,
+        "matched_metrics": {
+          "lufs": -21.045418544302102,
+          "rms_dbfs": -25.567106497672157,
+          "sample_peak_dbfs": -3.8538445198117084,
+          "peak_4x_estimate_dbfs": -3.8483171447806375,
+          "crest_db": 21.713261977860448,
+          "rms_100ms_p90_p10_db": 18.85627079447829,
+          "correlation": 0.4786755560669962,
+          "side_mid_db": -3.5863179406616217
+        },
+        "sha256": "1ea2e62a14234a571e1bf63e19698536d5d1ba172d9318b5d289e59fef73b950"
+      },
+      "e0-d50.flac": {
+        "raw_metrics": {
+          "lufs": -21.376315193966164,
+          "rms_dbfs": -25.853555414689176,
+          "sample_peak_dbfs": -4.562818792336795,
+          "peak_4x_estimate_dbfs": -4.5572914173057235,
+          "crest_db": 21.290736622352377,
+          "rms_100ms_p90_p10_db": 18.123967779436214,
+          "correlation": 0.4770745944918357,
+          "side_mid_db": -3.6132769803375586
+        },
+        "constant_file_gain_db": 0.3308966569527385,
+        "matched_metrics": {
+          "lufs": -21.04541852954486,
+          "rms_dbfs": -25.52265874890033,
+          "sample_peak_dbfs": -4.231922628401196,
+          "peak_4x_estimate_dbfs": -4.226395253370124,
+          "crest_db": 21.29073612049914,
+          "rms_100ms_p90_p10_db": 18.123967968028023,
+          "correlation": 0.47707459512331607,
+          "side_mid_db": -3.613276993539351
+        },
+        "sha256": "5d310c081672e55c735f8371a08544df074369049bbc1985296399b9e02d1e48"
+      },
+      "e0-d75.flac": {
+        "raw_metrics": {
+          "lufs": -21.67371888950836,
+          "rms_dbfs": -26.018183831134483,
+          "sample_peak_dbfs": -5.237609581030069,
+          "peak_4x_estimate_dbfs": -5.2320822059989975,
+          "crest_db": 20.780574250104415,
+          "rms_100ms_p90_p10_db": 17.325826969559834,
+          "correlation": 0.47516575222678037,
+          "side_mid_db": -3.6401023298412953
+        },
+        "constant_file_gain_db": 0.6283003524949358,
+        "matched_metrics": {
+          "lufs": -21.045418540850864,
+          "rms_dbfs": -25.38988347632085,
+          "sample_peak_dbfs": -4.609309877827798,
+          "peak_4x_estimate_dbfs": -4.603782502796728,
+          "crest_db": 20.780573598493053,
+          "rms_100ms_p90_p10_db": 17.32582753063513,
+          "correlation": 0.47516575236132375,
+          "side_mid_db": -3.6401023385618796
+        },
+        "sha256": "725429ea717d7bb57c515dc7e683ef7461b014f50acd09e8ef9fca53d59ed974"
+      },
+      "e100-d0.flac": {
+        "raw_metrics": {
+          "lufs": -21.39245947258865,
+          "rms_dbfs": -25.79244571238896,
+          "sample_peak_dbfs": -3.4814977452457234,
+          "peak_4x_estimate_dbfs": -3.475970370214652,
+          "crest_db": 22.31094796714324,
+          "rms_100ms_p90_p10_db": 19.877771197483586,
+          "correlation": 0.4831856195842194,
+          "side_mid_db": -3.584679674204865
+        },
+        "constant_file_gain_db": 0.347040935575226,
+        "matched_metrics": {
+          "lufs": -21.045418535470237,
+          "rms_dbfs": -25.445404770298236,
+          "sample_peak_dbfs": -3.1344572683389944,
+          "peak_4x_estimate_dbfs": -3.128929893307923,
+          "crest_db": 22.31094750195924,
+          "rms_100ms_p90_p10_db": 19.877771958928438,
+          "correlation": 0.4831856194580298,
+          "side_mid_db": -3.5846796792036746
+        },
+        "sha256": "a5d6ae19ef941811dc6fa8a7e258ec4a8c587b07b40ef2273356aaa4e935bfec"
+      },
+      "e100-d100.flac": {
+        "raw_metrics": {
+          "lufs": -22.26486325846735,
+          "rms_dbfs": -26.435762994284214,
+          "sample_peak_dbfs": -5.928690525364409,
+          "peak_4x_estimate_dbfs": -5.923163150333339,
+          "crest_db": 20.50707246891981,
+          "rms_100ms_p90_p10_db": 16.525545662530835,
+          "correlation": 0.47611708994215357,
+          "side_mid_db": -3.6956923726567883
+        },
+        "constant_file_gain_db": 1.2194447214539252,
+        "matched_metrics": {
+          "lufs": -21.045418533533233,
+          "rms_dbfs": -25.21631827035562,
+          "sample_peak_dbfs": -4.709246990578752,
+          "peak_4x_estimate_dbfs": -4.70371961554768,
+          "crest_db": 20.507071279776866,
+          "rms_100ms_p90_p10_db": 16.525546169989834,
+          "correlation": 0.4761170900925477,
+          "side_mid_db": -3.6956923751146498
+        },
+        "sha256": "b5fb59a9f12e130e32f73ee49179df236d00a4512acbd2a0d99a697aa1640205"
+      },
+      "e25-d0.flac": {
+        "raw_metrics": {
+          "lufs": -21.121981971605976,
+          "rms_dbfs": -25.61463144991456,
+          "sample_peak_dbfs": -3.4648173639787556,
+          "peak_4x_estimate_dbfs": -3.459289988947684,
+          "crest_db": 22.149814085935805,
+          "rms_100ms_p90_p10_db": 19.823867936983092,
+          "correlation": 0.4806605849683117,
+          "side_mid_db": -3.5651620782216358
+        },
+        "constant_file_gain_db": 0.07656343459255055,
+        "matched_metrics": {
+          "lufs": -21.0454185397054,
+          "rms_dbfs": -25.538068014417764,
+          "sample_peak_dbfs": -3.3882550986147564,
+          "peak_4x_estimate_dbfs": -3.382727723583685,
+          "crest_db": 22.149812915803007,
+          "rms_100ms_p90_p10_db": 19.82386770172635,
+          "correlation": 0.4806605841757683,
+          "side_mid_db": -3.5651620757969265
+        },
+        "sha256": "2d2314278e0b1a5e35ed5732395dd4c6f88524ae7ba43214576bdd1555c37360"
+      },
+      "e25-d25.flac": {
+        "raw_metrics": {
+          "lufs": -21.257777494236958,
+          "rms_dbfs": -25.75293261368628,
+          "sample_peak_dbfs": -4.0158150503878876,
+          "peak_4x_estimate_dbfs": -4.010287675356817,
+          "crest_db": 21.73711756329839,
+          "rms_100ms_p90_p10_db": 18.90372664227953,
+          "correlation": 0.4793924232894903,
+          "side_mid_db": -3.592045844029419
+        },
+        "constant_file_gain_db": 0.21235895722353249,
+        "matched_metrics": {
+          "lufs": -21.045418527961452,
+          "rms_dbfs": -25.54057364573762,
+          "sample_peak_dbfs": -3.8034570418552027,
+          "peak_4x_estimate_dbfs": -3.7979296668241327,
+          "crest_db": 21.73711660388242,
+          "rms_100ms_p90_p10_db": 18.903726321520935,
+          "correlation": 0.47939242341257604,
+          "side_mid_db": -3.5920458497642977
+        },
+        "sha256": "f15384adca35a9474e077d7a466ad4452514fc0357fbd0bb547db73c55c17543"
+      },
+      "e50-d0.flac": {
+        "raw_metrics": {
+          "lufs": -21.205727048093138,
+          "rms_dbfs": -25.669735833608648,
+          "sample_peak_dbfs": -3.469530185733189,
+          "peak_4x_estimate_dbfs": -3.464002810702118,
+          "crest_db": 22.20020564787546,
+          "rms_100ms_p90_p10_db": 19.830175841321868,
+          "correlation": 0.4814459343468322,
+          "side_mid_db": -3.5711862772465555
+        },
+        "constant_file_gain_db": 0.16030851107971245,
+        "matched_metrics": {
+          "lufs": -21.045418527415805,
+          "rms_dbfs": -25.50942731034842,
+          "sample_peak_dbfs": -3.3092231794867617,
+          "peak_4x_estimate_dbfs": -3.30369580445569,
+          "crest_db": 22.20020413086166,
+          "rms_100ms_p90_p10_db": 19.830175651334216,
+          "correlation": 0.4814459339085468,
+          "side_mid_db": -3.571186274638684
+        },
+        "sha256": "b8b938696ca65ce620217db0a7ee02251807371ff1bbadb2d647fe1dc3d49165"
+      },
+      "e50-d50.flac": {
+        "raw_metrics": {
+          "lufs": -21.49632305970552,
+          "rms_dbfs": -25.962227852575516,
+          "sample_peak_dbfs": -4.6206210896942235,
+          "peak_4x_estimate_dbfs": -4.615093714663152,
+          "crest_db": 21.34160676288129,
+          "rms_100ms_p90_p10_db": 18.147147777256247,
+          "correlation": 0.47855953885626623,
+          "side_mid_db": -3.6257787624683586
+        },
+        "constant_file_gain_db": 0.45090452269209536,
+        "matched_metrics": {
+          "lufs": -21.045418538683936,
+          "rms_dbfs": -25.51132332627826,
+          "sample_peak_dbfs": -4.16971785055522,
+          "peak_4x_estimate_dbfs": -4.1641904755241494,
+          "crest_db": 21.34160547572304,
+          "rms_100ms_p90_p10_db": 18.147147506703337,
+          "correlation": 0.4785595393367438,
+          "side_mid_db": -3.625778779072864
+        },
+        "sha256": "5dc2d083abcfb81b0ff1e09485b00f390ee39dc324a47403026eb16fc92874bf"
+      },
+      "e75-d0.flac": {
+        "raw_metrics": {
+          "lufs": -21.296086917554707,
+          "rms_dbfs": -25.7291356761846,
+          "sample_peak_dbfs": -3.475055012584863,
+          "peak_4x_estimate_dbfs": -3.4695276375537922,
+          "crest_db": 22.254080663599737,
+          "rms_100ms_p90_p10_db": 19.835049823134188,
+          "correlation": 0.4822898885689163,
+          "side_mid_db": -3.5777051434953844
+        },
+        "constant_file_gain_db": 0.25066838054128127,
+        "matched_metrics": {
+          "lufs": -21.045418533996557,
+          "rms_dbfs": -25.478467290414258,
+          "sample_peak_dbfs": -3.2243876534294436,
+          "peak_4x_estimate_dbfs": -3.218860278398373,
+          "crest_db": 22.254079636984812,
+          "rms_100ms_p90_p10_db": 19.835049225764045,
+          "correlation": 0.48228988903483233,
+          "side_mid_db": -3.5777051564927156
+        },
+        "sha256": "da63630be17afbff963833722782524df37df02c6edf39fd3f3d949fe13b2055"
+      },
+      "e75-d75.flac": {
+        "raw_metrics": {
+          "lufs": -21.89320520554946,
+          "rms_dbfs": -26.190555143907343,
+          "sample_peak_dbfs": -5.329077243086067,
+          "peak_4x_estimate_dbfs": -5.323549868054995,
+          "crest_db": 20.861477900821278,
+          "rms_100ms_p90_p10_db": 17.2405152089207,
+          "correlation": 0.4774525571942053,
+          "side_mid_db": -3.660428108209195
+        },
+        "constant_file_gain_db": 0.8477866685360347,
+        "matched_metrics": {
+          "lufs": -21.045418532993992,
+          "rms_dbfs": -25.342768469214164,
+          "sample_peak_dbfs": -4.481292117748889,
+          "peak_4x_estimate_dbfs": -4.475764742717818,
+          "crest_db": 20.861476351465274,
+          "rms_100ms_p90_p10_db": 17.24051503817651,
+          "correlation": 0.4774525594473137,
+          "side_mid_db": -3.660428133663984
+        },
+        "sha256": "dfd97ca2094d5d17265665079aec77608ce1f4c3f761754f727b69784a684390"
+      }
+    },
+    "actual_stromscore": false,
+    "subjective_listening_verdict": null
+  },
+  "romeo": {
+    "group": "romeo",
+    "target_lufs": -23.599503977134486,
+    "sample_rate": 48000,
+    "source_regions_in_36s_montage": [
+      [
+        4,
+        8
+      ],
+      [
+        16,
+        20
+      ],
+      [
+        28,
+        32
+      ]
+    ],
+    "crossfades": "10ms fade in/out each region, identical for all variants",
+    "matching": "One constant gain per whole 12s file, common BS.1770 integrated target, offline 4x peak guard -1 dBFS estimate. No segment normalizer.",
+    "files": {
+      "e0-d0.flac": {
+        "raw_metrics": {
+          "lufs": -23.599503977134486,
+          "rms_dbfs": -27.875455100702602,
+          "sample_peak_dbfs": -6.787625354430408,
+          "peak_4x_estimate_dbfs": -6.770831096883487,
+          "crest_db": 21.087829746272195,
+          "rms_100ms_p90_p10_db": 18.90234218264633,
+          "correlation": 0.9983572446699545,
+          "side_mid_db": -20.55898270431566
+        },
+        "constant_file_gain_db": 0.0,
+        "matched_metrics": {
+          "lufs": -23.599503930585158,
+          "rms_dbfs": -27.875456763402386,
+          "sample_peak_dbfs": -6.787625919947451,
+          "peak_4x_estimate_dbfs": -6.770832229832986,
+          "crest_db": 21.087830843454935,
+          "rms_100ms_p90_p10_db": 18.90238165478918,
+          "correlation": 0.9983572447208515,
+          "side_mid_db": -20.558980937029343
+        },
+        "sha256": "290069ff00ac92a7815aaa2e633403bbf53a0262d8a82f17488b7173eb5a5746"
+      },
+      "e0-d100.flac": {
+        "raw_metrics": {
+          "lufs": -23.404244970371895,
+          "rms_dbfs": -27.629427679808582,
+          "sample_peak_dbfs": -5.5331840730167166,
+          "peak_4x_estimate_dbfs": -5.51748239750446,
+          "crest_db": 22.096243606791862,
+          "rms_100ms_p90_p10_db": 15.890199710057708,
+          "correlation": 0.9978906254737742,
+          "side_mid_db": -18.932346429188595
+        },
+        "constant_file_gain_db": -0.19525900676259056,
+        "matched_metrics": {
+          "lufs": -23.59950397833983,
+          "rms_dbfs": -27.824688779921694,
+          "sample_peak_dbfs": -5.728443559825644,
+          "peak_4x_estimate_dbfs": -5.712741825093069,
+          "crest_db": 22.096245220096048,
+          "rms_100ms_p90_p10_db": 15.8902306816567,
+          "correlation": 0.9978906253642864,
+          "side_mid_db": -18.932344332218236
+        },
+        "sha256": "bb2a444ddc0b08759b5b7cf317eeb4df42e57008135d19d648a8d6f8ebcb9db6"
+      },
+      "e0-d25.flac": {
+        "raw_metrics": {
+          "lufs": -23.556106228488506,
+          "rms_dbfs": -27.82149390360725,
+          "sample_peak_dbfs": -6.460849872773446,
+          "peak_4x_estimate_dbfs": -6.443978726851385,
+          "crest_db": 21.360644030833804,
+          "rms_100ms_p90_p10_db": 18.440852542951184,
+          "correlation": 0.9983155374344289,
+          "side_mid_db": -20.183255119836097
+        },
+        "constant_file_gain_db": -0.04339774864597956,
+        "matched_metrics": {
+          "lufs": -23.599503970030018,
+          "rms_dbfs": -27.864893461747847,
+          "sample_peak_dbfs": -6.504249655764783,
+          "peak_4x_estimate_dbfs": -6.487377794551802,
+          "crest_db": 21.360643805983067,
+          "rms_100ms_p90_p10_db": 18.440890099753187,
+          "correlation": 0.998315537256685,
+          "side_mid_db": -20.183253320012223
+        },
+        "sha256": "2324ed17b5fedd1e2c9fe2f424797854f0a00bc0aac16c602a06642b1950d30c"
+      },
+      "e0-d50.flac": {
+        "raw_metrics": {
+          "lufs": -23.507638999629545,
+          "rms_dbfs": -27.76100297049944,
+          "sample_peak_dbfs": -6.1323840360168616,
+          "peak_4x_estimate_dbfs": -6.1158656476476905,
+          "crest_db": 21.62861893448258,
+          "rms_100ms_p90_p10_db": 17.89535594519329,
+          "correlation": 0.9982329948569506,
+          "side_mid_db": -19.780317688142585
+        },
+        "constant_file_gain_db": -0.09186497750494027,
+        "matched_metrics": {
+          "lufs": -23.59950397566842,
+          "rms_dbfs": -27.852869850837344,
+          "sample_peak_dbfs": -6.22424976280567,
+          "peak_4x_estimate_dbfs": -6.2077311827858015,
+          "crest_db": 21.628620088031674,
+          "rms_100ms_p90_p10_db": 17.895390971906984,
+          "correlation": 0.9982329949223459,
+          "side_mid_db": -19.780315815897776
+        },
+        "sha256": "06f5d28b5390964d8c47e8facc97c58991749d6737d4442694186c3b8db05b1e"
+      },
+      "e0-d75.flac": {
+        "raw_metrics": {
+          "lufs": -23.455997574013725,
+          "rms_dbfs": -27.69592273371518,
+          "sample_peak_dbfs": -5.817553488006752,
+          "peak_4x_estimate_dbfs": -5.8014250279604145,
+          "crest_db": 21.878369245708424,
+          "rms_100ms_p90_p10_db": 17.020475759044956,
+          "correlation": 0.9980958960982078,
+          "side_mid_db": -19.359656811055416
+        },
+        "constant_file_gain_db": -0.14350640312076024,
+        "matched_metrics": {
+          "lufs": -23.59950397541805,
+          "rms_dbfs": -27.839431127961646,
+          "sample_peak_dbfs": -5.961061691391797,
+          "peak_4x_estimate_dbfs": -5.944932876502646,
+          "crest_db": 21.878369436569848,
+          "rms_100ms_p90_p10_db": 17.020508960903474,
+          "correlation": 0.9980958961557566,
+          "side_mid_db": -19.359654690432265
+        },
+        "sha256": "1b8634f6d7adc19c98f66741727d4d03daa9d6848ffa90bf22de502e19456d02"
+      },
+      "e100-d0.flac": {
+        "raw_metrics": {
+          "lufs": -23.979153532538657,
+          "rms_dbfs": -28.28714597376907,
+          "sample_peak_dbfs": -7.13243273440222,
+          "peak_4x_estimate_dbfs": -7.118886903146647,
+          "crest_db": 21.154713239366853,
+          "rms_100ms_p90_p10_db": 18.658436080755994,
+          "correlation": 0.9982496860573028,
+          "side_mid_db": -20.157674441773104
+        },
+        "constant_file_gain_db": 0.3796495554041712,
+        "matched_metrics": {
+          "lufs": -23.59950398285631,
+          "rms_dbfs": -27.9074982509495,
+          "sample_peak_dbfs": -6.752785389824771,
+          "peak_4x_estimate_dbfs": -6.7392395866358665,
+          "crest_db": 21.154712861124732,
+          "rms_100ms_p90_p10_db": 18.65847559365273,
+          "correlation": 0.9982496861372302,
+          "side_mid_db": -20.15767265570751
+        },
+        "sha256": "7043529e7f7a5753d1e8b2da7b7c89811332631fa820acea1a7fb777838842c5"
+      },
+      "e100-d100.flac": {
+        "raw_metrics": {
+          "lufs": -23.7665223571763,
+          "rms_dbfs": -28.022083402947032,
+          "sample_peak_dbfs": -5.877598715290556,
+          "peak_4x_estimate_dbfs": -5.865235701378255,
+          "crest_db": 22.144484687656476,
+          "rms_100ms_p90_p10_db": 15.689207521400082,
+          "correlation": 0.9977448823335425,
+          "side_mid_db": -18.54447498736062
+        },
+        "constant_file_gain_db": 0.16701838004181369,
+        "matched_metrics": {
+          "lufs": -23.599503973908742,
+          "rms_dbfs": -27.85506721301779,
+          "sample_peak_dbfs": -5.710580683345929,
+          "peak_4x_estimate_dbfs": -5.698218019635042,
+          "crest_db": 22.14448652967186,
+          "rms_100ms_p90_p10_db": 15.689238467405826,
+          "correlation": 0.9977448823154134,
+          "side_mid_db": -18.544472665830515
+        },
+        "sha256": "b21d84792d6abb5c6c7ae0cf7324fb433da4f69fe294bb0f5841ac5f18f9883d"
+      },
+      "e25-d0.flac": {
+        "raw_metrics": {
+          "lufs": -23.681594354037344,
+          "rms_dbfs": -27.964248083922747,
+          "sample_peak_dbfs": -6.861359070828118,
+          "peak_4x_estimate_dbfs": -6.844917549375071,
+          "crest_db": 21.102889013094632,
+          "rms_100ms_p90_p10_db": 18.850570312135595,
+          "correlation": 0.9983348016225289,
+          "side_mid_db": -20.472532988929586
+        },
+        "constant_file_gain_db": 0.08209037690285825,
+        "matched_metrics": {
+          "lufs": -23.599503969943886,
+          "rms_dbfs": -27.882159452759883,
+          "sample_peak_dbfs": -6.779269336892852,
+          "peak_4x_estimate_dbfs": -6.762828557683952,
+          "crest_db": 21.10289011586703,
+          "rms_100ms_p90_p10_db": 18.85061052713129,
+          "correlation": 0.9983348017196189,
+          "side_mid_db": -20.472531220024837
+        },
+        "sha256": "89b2adc5b593c93189b2ec210435acd584e278d1545c32b291c224309c815c7c"
+      },
+      "e25-d25.flac": {
+        "raw_metrics": {
+          "lufs": -23.637363270716303,
+          "rms_dbfs": -27.9093786862045,
+          "sample_peak_dbfs": -6.53419060546288,
+          "peak_4x_estimate_dbfs": -6.518064837189986,
+          "crest_db": 21.37518808074162,
+          "rms_100ms_p90_p10_db": 18.389205721756,
+          "correlation": 0.9982925926712403,
+          "side_mid_db": -20.097412871977692
+        },
+        "constant_file_gain_db": 0.03785929358181761,
+        "matched_metrics": {
+          "lufs": -23.59950398068236,
+          "rms_dbfs": -27.871521225402297,
+          "sample_peak_dbfs": -6.49633180174234,
+          "peak_4x_estimate_dbfs": -6.480205515859769,
+          "crest_db": 21.37518942365996,
+          "rms_100ms_p90_p10_db": 18.389243186172113,
+          "correlation": 0.9982925925788304,
+          "side_mid_db": -20.09741097829229
+        },
+        "sha256": "e6123d3dfedecd2acb67a0f9cbd4ce4df9583fe4c5ad9e0e8c657dd60a20f35b"
+      },
+      "e50-d0.flac": {
+        "raw_metrics": {
+          "lufs": -23.772440423444674,
+          "rms_dbfs": -28.062655050307196,
+          "sample_peak_dbfs": -6.943229041493635,
+          "peak_4x_estimate_dbfs": -6.9276387195251825,
+          "crest_db": 21.119426008813562,
+          "rms_100ms_p90_p10_db": 18.79266007142473,
+          "correlation": 0.9983094502189306,
+          "side_mid_db": -20.37665552501496
+        },
+        "constant_file_gain_db": 0.17293644631018878,
+        "matched_metrics": {
+          "lufs": -23.59950398049464,
+          "rms_dbfs": -27.889720377749107,
+          "sample_peak_dbfs": -6.770293161860059,
+          "peak_4x_estimate_dbfs": -6.754703156861275,
+          "crest_db": 21.119427215889047,
+          "rms_100ms_p90_p10_db": 18.792700198168106,
+          "correlation": 0.9983094501557375,
+          "side_mid_db": -20.37665357434658
+        },
+        "sha256": "e5643f94ba147e3dcf06c122cf51290bf175be5b09846dba8e1dc6139a14cc6a"
+      },
+      "e50-d50.flac": {
+        "raw_metrics": {
+          "lufs": -23.676882613687816,
+          "rms_dbfs": -27.944174294772488,
+          "sample_peak_dbfs": -6.287595924205876,
+          "peak_4x_estimate_dbfs": -6.272673935129969,
+          "crest_db": 21.656578370566606,
+          "rms_100ms_p90_p10_db": 17.818411118538698,
+          "correlation": 0.998181337392197,
+          "side_mid_db": -19.60073953145772
+        },
+        "constant_file_gain_db": 0.07737863655333044,
+        "matched_metrics": {
+          "lufs": -23.599503967842185,
+          "rms_dbfs": -27.86679759586853,
+          "sample_peak_dbfs": -6.210218189094963,
+          "peak_4x_estimate_dbfs": -6.195296668155726,
+          "crest_db": 21.656579406773567,
+          "rms_100ms_p90_p10_db": 17.818446399827288,
+          "correlation": 0.9981813372984174,
+          "side_mid_db": -19.60073761605409
+        },
+        "sha256": "9adc29efec416a78549a9379db6df85f20070e21b482962aa7f80f087e697dd4"
+      },
+      "e75-d0.flac": {
+        "raw_metrics": {
+          "lufs": -23.871738785535225,
+          "rms_dbfs": -28.170392794217904,
+          "sample_peak_dbfs": -7.033598058887263,
+          "peak_4x_estimate_dbfs": -7.018970173914946,
+          "crest_db": 21.136794735330643,
+          "rms_100ms_p90_p10_db": 18.72861221502832,
+          "correlation": 0.9982811076338135,
+          "side_mid_db": -20.271606879428028
+        },
+        "constant_file_gain_db": 0.2722348084007393,
+        "matched_metrics": {
+          "lufs": -23.599503982468274,
+          "rms_dbfs": -27.8981597861533,
+          "sample_peak_dbfs": -6.7613645923976335,
+          "peak_4x_estimate_dbfs": -6.746736780791878,
+          "crest_db": 21.136795193755663,
+          "rms_100ms_p90_p10_db": 18.72865234365372,
+          "correlation": 0.9982811076152996,
+          "side_mid_db": -20.271604974745955
+        },
+        "sha256": "e149a2cc5ac107883669f8d18f258ee5cef6cf90ba59fddf52702c910800dbe5"
+      },
+      "e75-d75.flac": {
+        "raw_metrics": {
+          "lufs": -23.719153834902478,
+          "rms_dbfs": -27.980939477817472,
+          "sample_peak_dbfs": -6.063133575055817,
+          "peak_4x_estimate_dbfs": -6.049564423944302,
+          "crest_db": 21.917805902761653,
+          "rms_100ms_p90_p10_db": 16.901303809317902,
+          "correlation": 0.9980054662385964,
+          "side_mid_db": -19.079174741724117
+        },
+        "constant_file_gain_db": 0.11964985776799253,
+        "matched_metrics": {
+          "lufs": -23.599503968775625,
+          "rms_dbfs": -27.861291678845422,
+          "sample_peak_dbfs": -5.943484155530917,
+          "peak_4x_estimate_dbfs": -5.929914500122298,
+          "crest_db": 21.917807523314504,
+          "rms_100ms_p90_p10_db": 16.901336654440644,
+          "correlation": 0.9980054660722825,
+          "side_mid_db": -19.07917261682655
+        },
+        "sha256": "1d38f0fbeadc3ab684e6c4f3cafbe3c42beee6fd0d11732ce3c03ffcb20b4601"
+      }
+    },
+    "actual_stromscore": false,
+    "subjective_listening_verdict": null
+  },
+  "beethoven-perturbed": {
+    "group": "beethoven-perturbed",
+    "target_lufs": -27.518807950197715,
+    "sample_rate": 48000,
+    "source_regions_in_36s_montage": [
+      [
+        4,
+        8
+      ],
+      [
+        16,
+        20
+      ],
+      [
+        28,
+        32
+      ]
+    ],
+    "crossfades": "10ms fade in/out each region, identical for all variants",
+    "matching": "One constant gain per whole 12s file, common BS.1770 integrated target, offline 4x peak guard -1 dBFS estimate. No segment normalizer.",
+    "files": {
+      "e0-d0.flac": {
+        "raw_metrics": {
+          "lufs": -27.518807950197715,
+          "rms_dbfs": -29.775601800437258,
+          "sample_peak_dbfs": -11.019902897522266,
+          "peak_4x_estimate_dbfs": -11.014375522491196,
+          "crest_db": 18.75569890291499,
+          "rms_100ms_p90_p10_db": 14.53174058943987,
+          "correlation": 0.8558754897040998,
+          "side_mid_db": -10.966910752719457
+        },
+        "constant_file_gain_db": 0.0,
+        "matched_metrics": {
+          "lufs": -27.518807950278564,
+          "rms_dbfs": -29.77560179128752,
+          "sample_peak_dbfs": -11.019901976946503,
+          "peak_4x_estimate_dbfs": -11.014374601915433,
+          "crest_db": 18.75569981434102,
+          "rms_100ms_p90_p10_db": 14.531740802770255,
+          "correlation": 0.8558754903422753,
+          "side_mid_db": -10.966910774795531
+        },
+        "sha256": "5e26549dcd291558045544f425025fe24debab1e4fa4490b959315d72ec8656e"
+      },
+      "e0-d100.flac": {
+        "raw_metrics": {
+          "lufs": -26.208594570196066,
+          "rms_dbfs": -28.458995449767983,
+          "sample_peak_dbfs": -11.133827881328141,
+          "peak_4x_estimate_dbfs": -11.128300506297071,
+          "crest_db": 17.325167568439838,
+          "rms_100ms_p90_p10_db": 14.03043382425897,
+          "correlation": 0.8481262588384337,
+          "side_mid_db": -10.743393689314644
+        },
+        "constant_file_gain_db": -1.3102133800016489,
+        "matched_metrics": {
+          "lufs": -27.518807951418292,
+          "rms_dbfs": -29.769208823366174,
+          "sample_peak_dbfs": -12.444039308992636,
+          "peak_4x_estimate_dbfs": -12.438511933961564,
+          "crest_db": 17.325169514373535,
+          "rms_100ms_p90_p10_db": 14.030433528639158,
+          "correlation": 0.8481262581943438,
+          "side_mid_db": -10.743393676355467
+        },
+        "sha256": "7160205505284cb138c1f811cf5047e4181ff07e336863e2b6b06d02ca2ad9aa"
+      },
+      "e0-d25.flac": {
+        "raw_metrics": {
+          "lufs": -27.18433117679429,
+          "rms_dbfs": -29.456510944539033,
+          "sample_peak_dbfs": -11.019393834015489,
+          "peak_4x_estimate_dbfs": -11.013866458984419,
+          "crest_db": 18.43711711052354,
+          "rms_100ms_p90_p10_db": 14.280286816863846,
+          "correlation": 0.8541449080041004,
+          "side_mid_db": -10.916085110197027
+        },
+        "constant_file_gain_db": -0.3344767734034235,
+        "matched_metrics": {
+          "lufs": -27.51880796641516,
+          "rms_dbfs": -29.790987722838473,
+          "sample_peak_dbfs": -11.353870144555486,
+          "peak_4x_estimate_dbfs": -11.348342769524418,
+          "crest_db": 18.437117578282983,
+          "rms_100ms_p90_p10_db": 14.280286459000493,
+          "correlation": 0.8541449080418888,
+          "side_mid_db": -10.916085121597057
+        },
+        "sha256": "7c381ebc5a4382878035057f10ac723efb63710480371fd1bc0fb62980e8ca75"
+      },
+      "e0-d50.flac": {
+        "raw_metrics": {
+          "lufs": -26.835452267519702,
+          "rms_dbfs": -29.123652959534322,
+          "sample_peak_dbfs": -11.053798267336353,
+          "peak_4x_estimate_dbfs": -11.048270892305279,
+          "crest_db": 18.06985469219797,
+          "rms_100ms_p90_p10_db": 14.21261229120281,
+          "correlation": 0.8522601984482573,
+          "side_mid_db": -10.861339136433308
+        },
+        "constant_file_gain_db": -0.6833556826780125,
+        "matched_metrics": {
+          "lufs": -27.518807957133838,
+          "rms_dbfs": -29.8070086386402,
+          "sample_peak_dbfs": -11.737153470543788,
+          "peak_4x_estimate_dbfs": -11.731626095512716,
+          "crest_db": 18.069855168096414,
+          "rms_100ms_p90_p10_db": 14.212612273677617,
+          "correlation": 0.8522601988370636,
+          "side_mid_db": -10.861339163685868
+        },
+        "sha256": "30d4017602816b448f0fb2df8a7b42717b69518b188432660ca8880e540cea7c"
+      },
+      "e0-d75.flac": {
+        "raw_metrics": {
+          "lufs": -26.51817790561226,
+          "rms_dbfs": -28.787276060014044,
+          "sample_peak_dbfs": -11.13669463274947,
+          "peak_4x_estimate_dbfs": -11.131167257718399,
+          "crest_db": 17.650581427264573,
+          "rms_100ms_p90_p10_db": 14.137023500526702,
+          "correlation": 0.850244675125108,
+          "side_mid_db": -10.803474274602436
+        },
+        "constant_file_gain_db": -1.0006300445854563,
+        "matched_metrics": {
+          "lufs": -27.518807953079918,
+          "rms_dbfs": -29.787906098921706,
+          "sample_peak_dbfs": -12.13732143438107,
+          "peak_4x_estimate_dbfs": -12.131794059349998,
+          "crest_db": 17.650584664540638,
+          "rms_100ms_p90_p10_db": 14.137023903174327,
+          "correlation": 0.8502446729262456,
+          "side_mid_db": -10.803474215573035
+        },
+        "sha256": "dc0da2c90b26555400cd744261a6c664a764ffa6f9ae84e5d8538da6c7c8dfe7"
+      },
+      "e100-d0.flac": {
+        "raw_metrics": {
+          "lufs": -29.08970350913051,
+          "rms_dbfs": -31.32805044812401,
+          "sample_peak_dbfs": -12.714837448873872,
+          "peak_4x_estimate_dbfs": -12.705676852770855,
+          "crest_db": 18.613212999250138,
+          "rms_100ms_p90_p10_db": 14.435834831051778,
+          "correlation": 0.8583974540422344,
+          "side_mid_db": -11.060912872303646
+        },
+        "constant_file_gain_db": 1.5708955589327935,
+        "matched_metrics": {
+          "lufs": -27.518807932865982,
+          "rms_dbfs": -29.757154861506084,
+          "sample_peak_dbfs": -11.14394175920281,
+          "peak_4x_estimate_dbfs": -11.1347806284249,
+          "crest_db": 18.61321310230327,
+          "rms_100ms_p90_p10_db": 14.435834179338485,
+          "correlation": 0.8583974537707655,
+          "side_mid_db": -11.060912876337536
+        },
+        "sha256": "8757de99edaa86282243ff821bcfc61bc09aabfe7278185db70f4446ddc7a849"
+      },
+      "e100-d100.flac": {
+        "raw_metrics": {
+          "lufs": -27.7831283197401,
+          "rms_dbfs": -30.018553821054343,
+          "sample_peak_dbfs": -12.652179082706121,
+          "peak_4x_estimate_dbfs": -12.64665170767505,
+          "crest_db": 17.366374738348224,
+          "rms_100ms_p90_p10_db": 13.979713692540265,
+          "correlation": 0.8506665037070509,
+          "side_mid_db": -10.83244062389282
+        },
+        "constant_file_gain_db": 0.2643203695423857,
+        "matched_metrics": {
+          "lufs": -27.518807944880695,
+          "rms_dbfs": -29.754233434290953,
+          "sample_peak_dbfs": -12.387861634664027,
+          "peak_4x_estimate_dbfs": -12.382334259632957,
+          "crest_db": 17.366371799626922,
+          "rms_100ms_p90_p10_db": 13.979713576992328,
+          "correlation": 0.8506665038577571,
+          "side_mid_db": -10.832440638817499
+        },
+        "sha256": "641ebea4d039b59260f0f8e31e511d5d2d7618352a5e01dbd5fc0cf5d18667fb"
+      },
+      "e25-d0.flac": {
+        "raw_metrics": {
+          "lufs": -27.859280736798656,
+          "rms_dbfs": -30.11222557487428,
+          "sample_peak_dbfs": -11.374566305596838,
+          "peak_4x_estimate_dbfs": -11.368493165476385,
+          "crest_db": 18.73765926927744,
+          "rms_100ms_p90_p10_db": 14.54137201616156,
+          "correlation": 0.8563871890332847,
+          "side_mid_db": -10.985916477501998
+        },
+        "constant_file_gain_db": 0.34047278660094094,
+        "matched_metrics": {
+          "lufs": -27.51880793933432,
+          "rms_dbfs": -29.771752770049872,
+          "sample_peak_dbfs": -11.034090425113467,
+          "peak_4x_estimate_dbfs": -11.028017175747518,
+          "crest_db": 18.737662344936407,
+          "rms_100ms_p90_p10_db": 14.54137281215121,
+          "correlation": 0.8563871894944846,
+          "side_mid_db": -10.985916504413598
+        },
+        "sha256": "e94c41ae30d54275f0f88cf9e9e46a7152334b0f9bcabda5268582486ec3911d"
+      },
+      "e25-d25.flac": {
+        "raw_metrics": {
+          "lufs": -27.524958623727183,
+          "rms_dbfs": -29.793472655872257,
+          "sample_peak_dbfs": -11.374057121862238,
+          "peak_4x_estimate_dbfs": -11.367930303878545,
+          "crest_db": 18.419415534010017,
+          "rms_100ms_p90_p10_db": 14.30875544573329,
+          "correlation": 0.8546566874538661,
+          "side_mid_db": -10.934835686967503
+        },
+        "constant_file_gain_db": 0.00615067352946852,
+        "matched_metrics": {
+          "lufs": -27.518807955691603,
+          "rms_dbfs": -29.787321978984615,
+          "sample_peak_dbfs": -11.36790612469882,
+          "peak_4x_estimate_dbfs": -11.361779267617669,
+          "crest_db": 18.419415854285795,
+          "rms_100ms_p90_p10_db": 14.308756305789124,
+          "correlation": 0.8546566865423604,
+          "side_mid_db": -10.934835662917951
+        },
+        "sha256": "ac6d87d6c78b029c05262aa5bbe73d54d24510938c9b95e552e9533c850e5a4a"
+      },
+      "e50-d0.flac": {
+        "raw_metrics": {
+          "lufs": -28.235687870573656,
+          "rms_dbfs": -30.48427156778718,
+          "sample_peak_dbfs": -11.77447987582861,
+          "peak_4x_estimate_dbfs": -11.767525144727005,
+          "crest_db": 18.70979169195857,
+          "rms_100ms_p90_p10_db": 14.545845727224133,
+          "correlation": 0.8569753428267594,
+          "side_mid_db": -11.007801187589283
+        },
+        "constant_file_gain_db": 0.7168799203759413,
+        "matched_metrics": {
+          "lufs": -27.518807944008767,
+          "rms_dbfs": -29.76739163533315,
+          "sample_peak_dbfs": -11.057598382908584,
+          "peak_4x_estimate_dbfs": -11.050644005029184,
+          "crest_db": 18.709793252424568,
+          "rms_100ms_p90_p10_db": 14.545846288832049,
+          "correlation": 0.8569753428864135,
+          "side_mid_db": -11.007801195570954
+        },
+        "sha256": "d3de693827617f79def9e2bc92c90561e15bc594535c0afaf7e4d629dceafb8e"
+      },
+      "e50-d50.flac": {
+        "raw_metrics": {
+          "lufs": -27.553018079108707,
+          "rms_dbfs": -29.83381698566424,
+          "sample_peak_dbfs": -11.808374944747639,
+          "peak_4x_estimate_dbfs": -11.801306917463714,
+          "crest_db": 18.025442040916598,
+          "rms_100ms_p90_p10_db": 14.266648408199565,
+          "correlation": 0.8533614233821689,
+          "side_mid_db": -10.901126561061378
+        },
+        "constant_file_gain_db": 0.034210128910991955,
+        "matched_metrics": {
+          "lufs": -27.51880794381095,
+          "rms_dbfs": -29.799606841528053,
+          "sample_peak_dbfs": -11.77416157357477,
+          "peak_4x_estimate_dbfs": -11.767093425235146,
+          "crest_db": 18.025445267953284,
+          "rms_100ms_p90_p10_db": 14.266649112791992,
+          "correlation": 0.8533614231238912,
+          "side_mid_db": -10.901126563521865
+        },
+        "sha256": "39a0be25545925e9f177d784dcd35a8cbc8f76e403dd43b99d9588aaac22f84f"
+      },
+      "e75-d0.flac": {
+        "raw_metrics": {
+          "lufs": -28.646443017051993,
+          "rms_dbfs": -30.89015527821894,
+          "sample_peak_dbfs": -12.22080767287727,
+          "peak_4x_estimate_dbfs": -12.2128309571394,
+          "crest_db": 18.66934760534167,
+          "rms_100ms_p90_p10_db": 14.501459259463836,
+          "correlation": 0.8576441863537685,
+          "side_mid_db": -11.032744099543466
+        },
+        "constant_file_gain_db": 1.1276350668542783,
+        "matched_metrics": {
+          "lufs": -27.518807972732425,
+          "rms_dbfs": -29.762520221672716,
+          "sample_peak_dbfs": -11.093171288243164,
+          "peak_4x_estimate_dbfs": -11.08519437812025,
+          "crest_db": 18.669348933429553,
+          "rms_100ms_p90_p10_db": 14.50145924547721,
+          "correlation": 0.8576441870801894,
+          "side_mid_db": -11.032744132383971
+        },
+        "sha256": "0f7595d0a4118c80cfdadf50cb29dad574b6dfa59db5acdfd42d572865b3607a"
+      },
+      "e75-d75.flac": {
+        "raw_metrics": {
+          "lufs": -27.612123058999753,
+          "rms_dbfs": -29.90551247566421,
+          "sample_peak_dbfs": -12.337599377914987,
+          "peak_4x_estimate_dbfs": -12.329442923649212,
+          "crest_db": 17.567913097749223,
+          "rms_100ms_p90_p10_db": 14.166523483395956,
+          "correlation": 0.852019612682225,
+          "side_mid_db": -10.866660048834708
+        },
+        "constant_file_gain_db": 0.09331510880203808,
+        "matched_metrics": {
+          "lufs": -27.518807950952866,
+          "rms_dbfs": -29.812197356373538,
+          "sample_peak_dbfs": -12.244281533314172,
+          "peak_4x_estimate_dbfs": -12.236125818854632,
+          "crest_db": 17.56791582305937,
+          "rms_100ms_p90_p10_db": 14.166523026405745,
+          "correlation": 0.8520196129981408,
+          "side_mid_db": -10.866660060121378
+        },
+        "sha256": "89defd66a18869eb98d0d177d7a14925358af72041ac92cedd1715155473ca0a"
+      },
+      "source-before-known-EQ.flac": {
+        "raw_metrics": {
+          "lufs": -26.26989304698147,
+          "rms_dbfs": -28.891071546777603,
+          "sample_peak_dbfs": -10.120391629089486,
+          "peak_4x_estimate_dbfs": -10.090185982112024,
+          "crest_db": 18.77067991768812,
+          "rms_100ms_p90_p10_db": 14.818009387057558,
+          "correlation": 0.8594684111298141,
+          "side_mid_db": -11.145930593467533
+        },
+        "constant_file_gain_db": -1.2489149032162459,
+        "matched_metrics": {
+          "lufs": -27.518807962799073,
+          "rms_dbfs": -30.139986441728162,
+          "sample_peak_dbfs": -11.369309054275298,
+          "peak_4x_estimate_dbfs": -11.339102862616349,
+          "crest_db": 18.770677387452867,
+          "rms_100ms_p90_p10_db": 14.818009066746967,
+          "correlation": 0.8594684095150515,
+          "side_mid_db": -11.14593056269012
+        },
+        "sha256": "022f3f4ed51e55329dae443bcee03bb9b33ede25324b635b4da0e3cd5da8d911"
+      }
+    },
+    "actual_stromscore": false,
+    "subjective_listening_verdict": null
+  },
+  "beethoven-deficit": {
+    "group": "beethoven-deficit",
+    "target_lufs": -22.908442774556473,
+    "sample_rate": 48000,
+    "source_regions_in_36s_montage": [
+      [
+        4,
+        8
+      ],
+      [
+        16,
+        20
+      ],
+      [
+        28,
+        32
+      ]
+    ],
+    "crossfades": "10ms fade in/out each region, identical for all variants",
+    "matching": "One constant gain per whole 12s file, common BS.1770 integrated target, offline 4x peak guard -1 dBFS estimate. No segment normalizer.",
+    "files": {
+      "e0-d0.flac": {
+        "raw_metrics": {
+          "lufs": -22.908442774556473,
+          "rms_dbfs": -27.81480458849659,
+          "sample_peak_dbfs": -8.19263204526359,
+          "peak_4x_estimate_dbfs": -8.08140654242359,
+          "crest_db": 19.622172543233,
+          "rms_100ms_p90_p10_db": 18.23084730458563,
+          "correlation": 0.8501272158833151,
+          "side_mid_db": -10.904987769621822
+        },
+        "constant_file_gain_db": 0.0,
+        "matched_metrics": {
+          "lufs": -22.908442775737957,
+          "rms_dbfs": -27.814804572355204,
+          "sample_peak_dbfs": -8.19263138045595,
+          "peak_4x_estimate_dbfs": -8.081406181249909,
+          "crest_db": 19.62217319189925,
+          "rms_100ms_p90_p10_db": 18.230847345546735,
+          "correlation": 0.8501272165829479,
+          "side_mid_db": -10.904987810123071
+        },
+        "sha256": "34c6651348e4a442390f57da867bdfe36bade833ad81016b5c08d5b54e6f03e6"
+      },
+      "e0-d100.flac": {
+        "raw_metrics": {
+          "lufs": -22.913412592024383,
+          "rms_dbfs": -27.339158709916912,
+          "sample_peak_dbfs": -8.370983016149179,
+          "peak_4x_estimate_dbfs": -8.335204795855619,
+          "crest_db": 18.968175693767733,
+          "rms_100ms_p90_p10_db": 16.12070587137951,
+          "correlation": 0.8420999980672946,
+          "side_mid_db": -10.661292016738905
+        },
+        "constant_file_gain_db": 0.004969817467909365,
+        "matched_metrics": {
+          "lufs": -22.90844276554327,
+          "rms_dbfs": -27.3341888681005,
+          "sample_peak_dbfs": -8.366011661604594,
+          "peak_4x_estimate_dbfs": -8.330233825975853,
+          "crest_db": 18.96817720649591,
+          "rms_100ms_p90_p10_db": 16.12070615904084,
+          "correlation": 0.8420999987116911,
+          "side_mid_db": -10.66129205656605
+        },
+        "sha256": "1af5ceb75f1ac7347d5d49fa99cf5c70ae2a2e1a6e3294fcf09b894c7a8afaed"
+      },
+      "e0-d25.flac": {
+        "raw_metrics": {
+          "lufs": -22.87721976656149,
+          "rms_dbfs": -27.704014822220344,
+          "sample_peak_dbfs": -8.486965894618418,
+          "peak_4x_estimate_dbfs": -8.408648744969508,
+          "crest_db": 19.217048927601926,
+          "rms_100ms_p90_p10_db": 17.664486511258772,
+          "correlation": 0.8483152462174229,
+          "side_mid_db": -10.848962543397093
+        },
+        "constant_file_gain_db": -0.031223007994984897,
+        "matched_metrics": {
+          "lufs": -22.908442770965816,
+          "rms_dbfs": -27.73523781418779,
+          "sample_peak_dbfs": -8.518190184299081,
+          "peak_4x_estimate_dbfs": -8.439873527725755,
+          "crest_db": 19.217047629888707,
+          "rms_100ms_p90_p10_db": 17.664486763267586,
+          "correlation": 0.8483152480376979,
+          "side_mid_db": -10.848962618063469
+        },
+        "sha256": "26f7467c507b62f177c4e53b122a75cb1f77102a1adca43d56675ccdc5370c93"
+      },
+      "e0-d50.flac": {
+        "raw_metrics": {
+          "lufs": -22.927057238318998,
+          "rms_dbfs": -27.58522221511415,
+          "sample_peak_dbfs": -8.674908112706154,
+          "peak_4x_estimate_dbfs": -8.63671463784186,
+          "crest_db": 18.910314102407998,
+          "rms_100ms_p90_p10_db": 17.177104936555555,
+          "correlation": 0.8463455156768841,
+          "side_mid_db": -10.788740456072043
+        },
+        "constant_file_gain_db": 0.018614463762524736,
+        "matched_metrics": {
+          "lufs": -22.908442786836638,
+          "rms_dbfs": -27.566607748444703,
+          "sample_peak_dbfs": -8.656294971960536,
+          "peak_4x_estimate_dbfs": -8.61810180347868,
+          "crest_db": 18.910312776484165,
+          "rms_100ms_p90_p10_db": 17.177104945680135,
+          "correlation": 0.8463455168264507,
+          "side_mid_db": -10.78874051044561
+        },
+        "sha256": "e0ac90e0846c961481dd646e41e77ce0594df0ef98adfb90b72db4d7d9005992"
+      },
+      "e0-d75.flac": {
+        "raw_metrics": {
+          "lufs": -22.921364593845237,
+          "rms_dbfs": -27.462013741162355,
+          "sample_peak_dbfs": -8.619283587649406,
+          "peak_4x_estimate_dbfs": -8.583548068878756,
+          "crest_db": 18.84273015351295,
+          "rms_100ms_p90_p10_db": 16.725317406221443,
+          "correlation": 0.844256892599057,
+          "side_mid_db": -10.725644024740827
+        },
+        "constant_file_gain_db": 0.012921819288763459,
+        "matched_metrics": {
+          "lufs": -22.908442768033996,
+          "rms_dbfs": -27.449091894278382,
+          "sample_peak_dbfs": -8.606360392380438,
+          "peak_4x_estimate_dbfs": -8.570625731564064,
+          "crest_db": 18.842731501897944,
+          "rms_100ms_p90_p10_db": 16.725317393327387,
+          "correlation": 0.8442568935745223,
+          "side_mid_db": -10.725644073301359
+        },
+        "sha256": "34fc35cbad51369f6d58f4b014ab28cd221fabcfd4b4d1e35dfa1a6316570e44"
+      },
+      "e100-d0.flac": {
+        "raw_metrics": {
+          "lufs": -23.63759126357684,
+          "rms_dbfs": -28.23599492776424,
+          "sample_peak_dbfs": -8.543504170411774,
+          "peak_4x_estimate_dbfs": -8.425763499922429,
+          "crest_db": 19.69249075735246,
+          "rms_100ms_p90_p10_db": 17.877031890308636,
+          "correlation": 0.8538083577251294,
+          "side_mid_db": -11.019807673791009
+        },
+        "constant_file_gain_db": 0.7291484890203677,
+        "matched_metrics": {
+          "lufs": -22.908442779324776,
+          "rms_dbfs": -27.506846422957576,
+          "sample_peak_dbfs": -7.814353290697678,
+          "peak_4x_estimate_dbfs": -7.696613611827346,
+          "crest_db": 19.692493132259898,
+          "rms_100ms_p90_p10_db": 17.877031266194454,
+          "correlation": 0.853808359837796,
+          "side_mid_db": -11.019807760356532
+        },
+        "sha256": "0b8395712a6fd56300684d25f411481fbe93146e2429339a06271e9815ed04a6"
+      },
+      "e100-d100.flac": {
+        "raw_metrics": {
+          "lufs": -23.624262343035827,
+          "rms_dbfs": -27.755375753012327,
+          "sample_peak_dbfs": -9.117191986042753,
+          "peak_4x_estimate_dbfs": -9.076649302623519,
+          "crest_db": 18.638183766969576,
+          "rms_100ms_p90_p10_db": 15.772191624033294,
+          "correlation": 0.8453146140499977,
+          "side_mid_db": -10.757025767972939
+        },
+        "constant_file_gain_db": 0.715819568479354,
+        "matched_metrics": {
+          "lufs": -22.908442782108192,
+          "rms_dbfs": -27.039556171611864,
+          "sample_peak_dbfs": -8.401372229589105,
+          "peak_4x_estimate_dbfs": -8.360829691049702,
+          "crest_db": 18.638183942022756,
+          "rms_100ms_p90_p10_db": 15.772190952372643,
+          "correlation": 0.8453146133039826,
+          "side_mid_db": -10.757025767411843
+        },
+        "sha256": "5aa74ac2e4860a0b727729bf14dde7ae4f3cc214f5295aa320ab6dd2a43ca16a"
+      },
+      "e25-d0.flac": {
+        "raw_metrics": {
+          "lufs": -23.04815656054339,
+          "rms_dbfs": -27.908884497856143,
+          "sample_peak_dbfs": -8.265703743210956,
+          "peak_4x_estimate_dbfs": -8.15290685511485,
+          "crest_db": 19.64318075464519,
+          "rms_100ms_p90_p10_db": 18.157981981066797,
+          "correlation": 0.8509222216237883,
+          "side_mid_db": -10.929583776911546
+        },
+        "constant_file_gain_db": 0.13971378598691686,
+        "matched_metrics": {
+          "lufs": -22.90844278689728,
+          "rms_dbfs": -27.769170708300695,
+          "sample_peak_dbfs": -8.125989428147701,
+          "peak_4x_estimate_dbfs": -8.013193017367676,
+          "crest_db": 19.643181280152994,
+          "rms_100ms_p90_p10_db": 18.157982165939814,
+          "correlation": 0.85092222259628,
+          "side_mid_db": -10.92958382432563
+        },
+        "sha256": "cfc1bb070cf9d86273e65081e3552a765b0b7d455b3802784af0a3008f360264"
+      },
+      "e25-d25.flac": {
+        "raw_metrics": {
+          "lufs": -23.06385931344693,
+          "rms_dbfs": -27.798004071550515,
+          "sample_peak_dbfs": -8.578285418429498,
+          "peak_4x_estimate_dbfs": -8.481337437216201,
+          "crest_db": 19.21971865312102,
+          "rms_100ms_p90_p10_db": 17.591929314775612,
+          "correlation": 0.849087311971486,
+          "side_mid_db": -10.872600028951581
+        },
+        "constant_file_gain_db": 0.15541653889045648,
+        "matched_metrics": {
+          "lufs": -22.908442786739432,
+          "rms_dbfs": -27.642587527507892,
+          "sample_peak_dbfs": -8.422871410459551,
+          "peak_4x_estimate_dbfs": -8.325920590097523,
+          "crest_db": 19.219716117048343,
+          "rms_100ms_p90_p10_db": 17.591929827401408,
+          "correlation": 0.8490873096522152,
+          "side_mid_db": -10.872599975541153
+        },
+        "sha256": "3acbf2beaeb99544fc0be4a0cabf894935fea458002d24460805ce5353454570"
+      },
+      "e50-d0.flac": {
+        "raw_metrics": {
+          "lufs": -23.24923545866155,
+          "rms_dbfs": -28.011060717631636,
+          "sample_peak_dbfs": -8.348328360245363,
+          "peak_4x_estimate_dbfs": -8.233897157669297,
+          "crest_db": 19.662732357386272,
+          "rms_100ms_p90_p10_db": 18.07873424628967,
+          "correlation": 0.8518030737238556,
+          "side_mid_db": -10.956964234610771
+        },
+        "constant_file_gain_db": 0.34079268410507524,
+        "matched_metrics": {
+          "lufs": -22.908442778671077,
+          "rms_dbfs": -27.670268014062245,
+          "sample_peak_dbfs": -8.007535476191652,
+          "peak_4x_estimate_dbfs": -7.893103998535392,
+          "crest_db": 19.66273253787059,
+          "rms_100ms_p90_p10_db": 18.078734807579654,
+          "correlation": 0.85180307296834,
+          "side_mid_db": -10.9569642313624
+        },
+        "sha256": "cde4ef2fd39f1491c1a0f4e0e92ae47078915bf5c139f0a5b36e88101c67cdfd"
+      },
+      "e50-d50.flac": {
+        "raw_metrics": {
+          "lufs": -23.263813848339733,
+          "rms_dbfs": -27.780883393939234,
+          "sample_peak_dbfs": -8.836641195227156,
+          "peak_4x_estimate_dbfs": -8.81489528723818,
+          "crest_db": 18.944242198712082,
+          "rms_100ms_p90_p10_db": 17.009904770249886,
+          "correlation": 0.8479206950408402,
+          "side_mid_db": -10.83653868149118
+        },
+        "constant_file_gain_db": 0.35537107378326027,
+        "matched_metrics": {
+          "lufs": -22.908442772567483,
+          "rms_dbfs": -27.42551230215863,
+          "sample_peak_dbfs": -8.481271363108686,
+          "peak_4x_estimate_dbfs": -8.459525806707283,
+          "crest_db": 18.944240939049944,
+          "rms_100ms_p90_p10_db": 17.009904764519387,
+          "correlation": 0.8479206956268754,
+          "side_mid_db": -10.836538719185747
+        },
+        "sha256": "115f9938200a0ea861a6438dcca2a1ab3166f1df09128b89b5727c64af74fa73"
+      },
+      "e75-d0.flac": {
+        "raw_metrics": {
+          "lufs": -23.414160741597865,
+          "rms_dbfs": -28.12041921416074,
+          "sample_peak_dbfs": -8.44081673279021,
+          "peak_4x_estimate_dbfs": -8.32472448183848,
+          "crest_db": 19.67960248137053,
+          "rms_100ms_p90_p10_db": 17.992797914459413,
+          "correlation": 0.8527664440567488,
+          "side_mid_db": -10.987065950099279
+        },
+        "constant_file_gain_db": 0.5057179670413916,
+        "matched_metrics": {
+          "lufs": -22.908442771888964,
+          "rms_dbfs": -27.614701228434974,
+          "sample_peak_dbfs": -7.935098215060555,
+          "peak_4x_estimate_dbfs": -7.819004917551772,
+          "crest_db": 19.679603013374418,
+          "rms_100ms_p90_p10_db": 17.992796728315835,
+          "correlation": 0.8527664437744288,
+          "side_mid_db": -10.987065960959974
+        },
+        "sha256": "afd7796e5ed581c4ee2430507edc37a1875acc2559f84ddd7767bad8a9e86cbe"
+      },
+      "e75-d75.flac": {
+        "raw_metrics": {
+          "lufs": -23.504757970551392,
+          "rms_dbfs": -27.76563086413324,
+          "sample_peak_dbfs": -9.1514639677842,
+          "peak_4x_estimate_dbfs": -9.112242917109683,
+          "crest_db": 18.61416689634904,
+          "rms_100ms_p90_p10_db": 16.445597089673807,
+          "correlation": 0.8466507074689085,
+          "side_mid_db": -10.797609583672871
+        },
+        "constant_file_gain_db": 0.5963151959949187,
+        "matched_metrics": {
+          "lufs": -22.908442781650134,
+          "rms_dbfs": -27.16931565138424,
+          "sample_peak_dbfs": -8.555147375535281,
+          "peak_4x_estimate_dbfs": -8.515925950197703,
+          "crest_db": 18.614168275848964,
+          "rms_100ms_p90_p10_db": 16.445596452776783,
+          "correlation": 0.8466507084154563,
+          "side_mid_db": -10.797609633012526
+        },
+        "sha256": "e4918eb2d1959d3af61cb113b033a6ed2a002d8a6e3f5c661ba4c3151cd0aed9"
+      },
+      "source-before-known-EQ.flac": {
+        "raw_metrics": {
+          "lufs": -26.26989304698147,
+          "rms_dbfs": -28.891071546777603,
+          "sample_peak_dbfs": -10.120391629089486,
+          "peak_4x_estimate_dbfs": -10.090185982112024,
+          "crest_db": 18.77067991768812,
+          "rms_100ms_p90_p10_db": 14.818009387057558,
+          "correlation": 0.8594684111298141,
+          "side_mid_db": -11.145930593467533
+        },
+        "constant_file_gain_db": 3.361450272424996,
+        "matched_metrics": {
+          "lufs": -22.908442774280058,
+          "rms_dbfs": -25.529621265745487,
+          "sample_peak_dbfs": -6.758942803011307,
+          "peak_4x_estimate_dbfs": -6.728737319908218,
+          "crest_db": 18.77067846273418,
+          "rms_100ms_p90_p10_db": 14.818009157385372,
+          "correlation": 0.8594684106102991,
+          "side_mid_db": -11.145930581474627
+        },
+        "sha256": "4784cd2f2238e1e262dbbfbc4d9ed6bba3bfaa7592e4a66d90154d482bc2037d"
+      }
+    },
+    "actual_stromscore": false,
+    "subjective_listening_verdict": null
+  }
+}

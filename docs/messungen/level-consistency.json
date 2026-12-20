@@ -1,0 +1,52 @@
+{
+  "beethoven": {
+    "tested_input_rms_dbfs": [
+      -26.9999998883,
+      -35.0,
+      -25.0
+    ],
+    "max_threshold_shift_error_db": 3.552713678800501e-15,
+    "max_eq_target_deviation_db": 0,
+    "max_gr_deviation_db": 0
+  },
+  "vivaldi": {
+    "tested_input_rms_dbfs": [
+      -26.9999999995,
+      -35.0,
+      -25.0
+    ],
+    "max_threshold_shift_error_db": 3.552713678800501e-15,
+    "max_eq_target_deviation_db": 0,
+    "max_gr_deviation_db": 0
+  },
+  "romeo": {
+    "tested_input_rms_dbfs": [
+      -26.9999999995,
+      -35.0,
+      -25.0
+    ],
+    "max_threshold_shift_error_db": 0,
+    "max_eq_target_deviation_db": 0,
+    "max_gr_deviation_db": 0
+  },
+  "beethoven-perturbed": {
+    "tested_input_rms_dbfs": [
+      -26.9999998877,
+      -35.0,
+      -25.0
+    ],
+    "max_threshold_shift_error_db": 1.000017846308765e-10,
+    "max_eq_target_deviation_db": 0,
+    "max_gr_deviation_db": 0
+  },
+  "beethoven-deficit": {
+    "tested_input_rms_dbfs": [
+      -26.9999998889,
+      -35.0,
+      -25.0
+    ],
+    "max_threshold_shift_error_db": 0,
+    "max_eq_target_deviation_db": 0,
+    "max_gr_deviation_db": 0
+  }
+}

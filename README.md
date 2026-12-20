@@ -8,7 +8,9 @@ Latenzfreier Live-Finalizer · Stromschlag Audio · LIVE SERIES
 
 - [Windows x64 VST3](https://github.com/StromschlagProductions/Stromfinal-vst/raw/refs/heads/dev/0.4/downloads/Stromfinal-0.4-DEV-Windows-x64-VST3.zip)
 - [Vollständiger Quellcode mit JUCE und Lizenzen](https://github.com/StromschlagProductions/Stromfinal-vst/raw/refs/heads/dev/0.4/downloads/Stromfinal-0.4-DEV-Source.zip)
-- [Lautheitsangepasste Hörvergleiche](https://github.com/StromschlagProductions/Stromfinal-vst/tree/dev/0.4/downloads)
+- [Lautheitsangepasste Hörvergleiche](https://github.com/StromschlagProductions/Stromfinal-vst/raw/refs/heads/dev/0.4/downloads/Stromfinal-0.4-DEV-Hoervergleiche.zip)
+- [Kontrollvergleiche mit bekannten EQ-Veränderungen](https://github.com/StromschlagProductions/Stromfinal-vst/raw/refs/heads/dev/0.4/downloads/Stromfinal-0.4-DEV-Kontrollvergleich.zip)
+- [SHA256-Prüfsummen](downloads/SHA256SUMS-0.4.txt), [quantitativer Messbericht](docs/ERGEBNISSE-0.4.md)
 - [Technik](docs/TECHNIK.md), [Migration](docs/MIGRATION.md), [Messungen und Tests](docs/TESTPROTOKOLL.md)
 
 ## Bedienung

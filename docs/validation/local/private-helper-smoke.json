@@ -1,0 +1,11 @@
+{
+  "actual_stromscore": false,
+  "fixture": "Licensed Beethoven reference, separate final dense LEARN excerpt",
+  "sample_rate": 48000,
+  "matched_wav_files": 13,
+  "input_sha256": "c600d81b422cdeb0e289f34bce8ba9c08910541bfc8817787f2bc8c7ad613337",
+  "learn_sha256": "865ec97197d770f16b51955e6c5114a6785e81680d27387fc1136ff10d6d9b63",
+  "uploaded": false,
+  "fixed_lufs_target": -23.275465630045087,
+  "all_decoded_lufs_within_0_005": true
+}

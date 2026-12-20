@@ -2,8 +2,8 @@
 import argparse,pathlib,json,hashlib
 import numpy as np
 from scipy.signal import sosfilt
-p=argparse.ArgumentParser();p.add_argument('input');p.add_argument('output');a=p.parse_args();source=pathlib.Path(a.input);dest=pathlib.Path(a.output);x=np.frombuffer(source.read_bytes(),dtype='<f4').reshape(-1,2).astype(np.float64);sos=[]
-filters=[{'hz':330,'gain_db':8,'q':.7},{'hz':2900,'gain_db':-8,'q':.75}]
+p=argparse.ArgumentParser();p.add_argument('input');p.add_argument('output');p.add_argument('--body-db',type=float,default=8);p.add_argument('--presence-db',type=float,default=-8);a=p.parse_args();source=pathlib.Path(a.input);dest=pathlib.Path(a.output);x=np.frombuffer(source.read_bytes(),dtype='<f4').reshape(-1,2).astype(np.float64);sos=[]
+filters=[{'hz':330,'gain_db':a.body_db,'q':.7},{'hz':2900,'gain_db':a.presence_db,'q':.75}]
 for f in filters:
  A=10**(f['gain_db']/40);w=2*np.pi*f['hz']/48000;alpha=np.sin(w)/(2*f['q']);sos.append(np.array([1+alpha*A,-2*np.cos(w),1-alpha*A,1+alpha/A,-2*np.cos(w),1-alpha/A])/(1+alpha/A))
 y=sosfilt(np.array(sos),x,axis=0);scale=np.sqrt(np.mean(x*x)/np.mean(y*y));y*=scale

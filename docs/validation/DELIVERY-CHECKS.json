@@ -1,0 +1,73 @@
+{
+  "official_release": false,
+  "actual_stromscore_audio_supplied": false,
+  "direct_listening_available": false,
+  "subjective_improvement_claimed": false,
+  "legacy_archives_sha256": {
+    "Stromfinal-0.1-DEV-Windows-x64-VST3.zip": "7984ee47a74ac5c1cfa5a4ec3c5e38bd3bca2d1e43159dc5b226c5a175b6e2b8",
+    "Stromfinal-0.1-DEV-Source.zip": "51db584689a987a8c5b2aabb00e607d000bb266cc19be66a8d327f521cbe70c0",
+    "Stromfinal-0.2-DEV-Windows-x64-VST3.zip": "a80a09720db5972a993dd212cc6ee5e6db43be6ace8aa773180df00c352f597c",
+    "Stromfinal-0.2-DEV-Source.zip": "f493aba055cb0c88ae59a85e747f3965e039b937e8a83d7411c07c3d10f31aa1",
+    "Stromfinal-0.2-DEV-Audio-Vergleiche.zip": "f40edb0d7cea1821d3144e805d1826a752743971372f667da1d68b4a39654b64",
+    "Stromfinal-0.3-DEV-Windows-x64-VST3.zip": "5cb6844757e7805a7ca916985a07cfc9123fa09e3baae645248af75137084a25",
+    "Stromfinal-0.3-DEV-Source.zip": "bc3ff6d94c74f10a5089ea3d5fc16a7844886f12afdb27346e8a66f6bf306720",
+    "Stromfinal-0.3-DEV-Hoervergleiche-0.3.zip": "61300e84bc65d27eeac9bedcfb2f7d51c98fc48c7abd977729762f9b028b63c5",
+    "Stromfinal-0.3-DEV-Stufendiagnose-0.2.zip": "cbf4759f36bdc7235611acebc5862907fa37d1f3752a9e8d43f6b09368626d12"
+  },
+  "public_recording_groups": 3,
+  "public_conditions": 5,
+  "public_flac_files": 67,
+  "all_public_flac_hashes_and_zip_crcs_verified": true,
+  "native_local_ctest": "7/7 pass",
+  "parameter_ids": [
+    "sf_enhance",
+    "sf_warmth",
+    "sf_output",
+    "sf_bypass",
+    "sf_dynamics"
+  ],
+  "retired_warmth_audio_effect": false,
+  "legacy_migration_dynamics_percent": 0,
+  "state_schema": 4,
+  "calibration_architecture": 4,
+  "plugin_id_unchanged": true,
+  "additional_transport_samples": 0,
+  "host_latency_samples": 0,
+  "private_helper_smoke": {
+    "actual_stromscore": false,
+    "fixture": "Licensed Beethoven reference, separate final dense LEARN excerpt",
+    "sample_rate": 48000,
+    "matched_wav_files": 13,
+    "input_sha256": "c600d81b422cdeb0e289f34bce8ba9c08910541bfc8817787f2bc8c7ad613337",
+    "learn_sha256": "865ec97197d770f16b51955e6c5114a6785e81680d27387fc1136ff10d6d9b63",
+    "uploaded": false,
+    "fixed_lufs_target": -23.275465630045087,
+    "all_decoded_lufs_within_0_005": true
+  },
+  "binary_source_commit": "93b4f2f61bb4a3870c1efd09f7281a629dd76d78",
+  "native_validation_workflow_run": 50591144928,
+  "windows_pe_machine": "AMD64 / PE32+",
+  "windows_binary_sha256": "a733e78359254eab5673a0daf901f15d4df890279bf1a2d0ff4ff8cfee39492f",
+  "bundle_files_sha256": {
+    "Stromfinal.vst3/Contents/Resources/moduleinfo.json": "da616f28ba777bc3122d91498744cafbd29be811a9f4588b106a5e83b81c8bf1",
+    "Stromfinal.vst3/Contents/x86_64-win/Stromfinal.vst3": "a733e78359254eab5673a0daf901f15d4df890279bf1a2d0ff4ff8cfee39492f"
+  },
+  "complete_pinned_juce_files": 4258,
+  "pinned_juce_bytes_match_0_3": true,
+  "compiled_sources_match_native_build": true,
+  "audio_archives_sha256": {
+    "Stromfinal-0.4-DEV-Hoervergleiche.zip": "762fb31517b0eb872de9a3d2863dc991e83232848206b96ab78c63a15acfbeca",
+    "Stromfinal-0.4-DEV-Kontrollvergleich.zip": "4355de21b03888afc971c6640d3b0b41d6cc0d885f9d346fccb4981e5dae9e39"
+  },
+  "native_workflow_run": 50591144928,
+  "native_head": "93b4f2f61bb4a3870c1efd09f7281a629dd76d78",
+  "windows_ctest": "6/6 pass",
+  "linux_ctest": "7/7 pass",
+  "asan_ubsan_ctest": "3/3 pass",
+  "pluginval_windows_strictness_8": "SUCCESS",
+  "pluginval_linux_strictness_8": "SUCCESS",
+  "clean_source_archive_build": "Release, AUDIO_DSP_ONLY; CTest 3/3 pass",
+  "all_delivery_zip_crc_verified": true,
+  "windows_external_msvc_runtime_required": false,
+  "current_native_states_verified_per_platform": 6
+}

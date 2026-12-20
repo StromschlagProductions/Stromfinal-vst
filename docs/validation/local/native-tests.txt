@@ -1,0 +1,107 @@
+UpdateCTestConfiguration  from :/workspace/work/build04/DartConfiguration.tcl
+Parse Config file:/workspace/work/build04/DartConfiguration.tcl
+Test project /workspace/work/build04
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: DSP
+
+1: Test command: /workspace/work/build04/DSPTests
+1: Working Directory: /workspace/work/build04
+1: Test timeout computed to be: 1500
+1: PASS exact neutral float/double; mono/stereo; six rates; five block sizes; no allocations
+1: PASS impulse begins on sample zero; bypass exact
+1: PASS SVF frequency response and stable bounded coefficients
+1: PASS 2:1 curve, soft knee, attack and programme release
+1: PASS exact linked antiphase symmetry / mono integrity
+1: PASS smoothing, silence and nonfinite recovery
+1: PASS learn statistics, short/silent/clipped/cancel/reset, calibration bounds
+1: PASS end-to-end 30s learning from generated audio, including quiet/medium/loud sections
+1: PASS block partition invariance (1 vs 512 samples)
+1: BENCHMARK stereo 48k / 512: 1.7241 % of one core (includes signal generation)
+1: SUCCESS 2247080 checks
+1/7 Test #1: DSP ..............................   Passed    0.92 sec
+test 2
+    Start 2: Effects
+
+2: Test command: /workspace/work/build04/EffectTests
+2: Working Directory: /workspace/work/build04
+2: Test timeout computed to be: 1500
+2: -35,0,0,0,-240
+2: -35,0.25,0.546842713,0.668924332,-31.8136039
+2: -35,0.5,1.15801986,1.41654563,-25.3191704
+2: -35,0.75,1.83353145,2.24286389,-21.3561153
+2: -35,1,2.57337747,3.14787912,-18.4467694
+2: -25,0,0,0,-240
+2: -25,0.25,0.546855324,0.668924451,-31.8136039
+2: -25,0.5,1.15804657,1.41654587,-25.3191704
+2: -25,0.75,1.83357373,2.24286437,-21.3561153
+2: -25,1,2.57343682,3.14787984,-18.4467694
+2: -18,0,0,0,-240
+2: -18,0.25,0.54686976,0.66892463,-31.8136039
+2: -18,0.5,1.15807714,1.41654623,-25.3191704
+2: -18,0.75,1.83362214,2.24286485,-21.3561153
+2: -18,1,2.57350475,3.14788055,-18.4467694
+2: -12,0,0,0,-240
+2: -12,0.25,0.546882202,0.668924749,-31.8136039
+2: -12,0.5,1.15810349,1.41654646,-25.3191704
+2: -12,0.75,1.83366385,2.24286532,-21.3561153
+2: -12,1,2.5735633,3.14788103,-18.4467694
+2: SUCCESS effect 51133 checks; independent real EQ/dynamics, no spectral tilt target, level invariance and audible-candidate range (no preference claim)
+2/7 Test #2: Effects ..........................   Passed   20.60 sec
+test 3
+    Start 3: LegacyIntegrity
+
+3: Test command: /workspace/work/build04/LegacyIntegrity
+3: Working Directory: /workspace/work/build04
+3: Test timeout computed to be: 1500
+3: SUCCESS legacy isolation 1383424 checks; all-enabled diagnostic engine bit-identical to frozen v0.2, all-disabled exact dry
+3/7 Test #3: LegacyIntegrity ..................   Passed    0.72 sec
+test 4
+    Start 4: Processor
+
+4: Test command: /workspace/work/build04/ProcessorTests_artefacts/Release/ProcessorTests
+4: Working Directory: /workspace/work/build04
+4: Test timeout computed to be: 1500
+4: SUCCESS processor 13040 checks; zero host latency, state, bypass, layout, recall
+4/7 Test #4: Processor ........................   Passed    0.74 sec
+test 5
+    Start 5: VST3Native
+
+5: Test command: /workspace/work/build04/Vst3Integration_artefacts/Release/Vst3Integration "/workspace/work/build04/Stromfinal_artefacts/Release/VST3/Stromfinal.vst3" "/workspace/work/build04/vst3-integration"
+5: Working Directory: /workspace/work/build04
+5: Test timeout computed to be: 240
+5: VST3 0.4.0 level -35 editor 25 25 660 804
+5: VST3 0.4.0 level -25 editor 25 25 660 804
+5: VST3 0.4.0 level -18 editor 25 25 660 804
+5: VST3 0.4.0 level -12 editor 25 25 660 804
+5: SUCCESS actual VST3 0.4.0; real editor LEARN input, actual state, all macro positions and all non-clipping work levels; host latency 0
+5/7 Test #5: VST3Native .......................   Passed   17.63 sec
+test 6
+    Start 6: VST3Orchestra
+
+6: Test command: /workspace/work/build04/Vst3Integration_artefacts/Release/Vst3Integration "/workspace/work/build04/Stromfinal_artefacts/Release/VST3/Stromfinal.vst3" "/workspace/work/build04/vst3-orchestra" "/workspace/work/Stromfinal-vst/Tests/fixtures/orchestra-reference.f32"
+6: Working Directory: /workspace/work/build04
+6: Test timeout computed to be: 240
+6: VST3 0.4.0 level -35 editor 25 25 660 804
+6: VST3 0.4.0 level -25 editor 25 25 660 804
+6: SKIP real material at -18 dBFS RMS: would clip
+6: SKIP real material at -12 dBFS RMS: would clip
+6: SUCCESS actual VST3 0.4.0; real editor LEARN input, actual state, all macro positions and all non-clipping work levels; host latency 0
+6/7 Test #6: VST3Orchestra ....................   Passed    8.61 sec
+test 7
+    Start 7: ProcessorSanitizers
+
+7: Test command: /workspace/work/build04/ProcessorSanitizers_artefacts/Release/ProcessorSanitizers
+7: Working Directory: /workspace/work/build04
+7: Test timeout computed to be: 1500
+7: SUCCESS processor 13040 checks; zero host latency, state, bypass, layout, recall
+7/7 Test #7: ProcessorSanitizers ..............   Passed    2.52 sec
+
+100% tests passed out of 7
+
+Total Test time (real) =  51.76 sec

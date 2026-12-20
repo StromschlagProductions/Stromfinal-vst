@@ -7,3 +7,7 @@ f40edb0d7cea1821d3144e805d1826a752743971372f667da1d68b4a39654b64  Stromfinal-0.2
 bc3ff6d94c74f10a5089ea3d5fc16a7844886f12afdb27346e8a66f6bf306720  Stromfinal-0.3-DEV-Source.zip
 61300e84bc65d27eeac9bedcfb2f7d51c98fc48c7abd977729762f9b028b63c5  Stromfinal-0.3-DEV-Hoervergleiche-0.3.zip
 cbf4759f36bdc7235611acebc5862907fa37d1f3752a9e8d43f6b09368626d12  Stromfinal-0.3-DEV-Stufendiagnose-0.2.zip
+682723eb68625a7a79c0245a65c8c1bbfb2e812a3b57578d912dd06ae0321433  Stromfinal-0.4-DEV-Windows-x64-VST3.zip
+d8ca34beb59743d440fbeefe836d7298964ea415b818842dcb177749466c03fd  Stromfinal-0.4-DEV-Source.zip
+762fb31517b0eb872de9a3d2863dc991e83232848206b96ab78c63a15acfbeca  Stromfinal-0.4-DEV-Hoervergleiche.zip
+4355de21b03888afc971c6640d3b0b41d6cc0d885f9d346fccb4981e5dae9e39  Stromfinal-0.4-DEV-Kontrollvergleich.zip

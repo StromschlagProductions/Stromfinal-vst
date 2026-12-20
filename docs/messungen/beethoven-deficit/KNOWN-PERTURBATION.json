@@ -1,0 +1,19 @@
+{
+  "source_sha256": "e89eba7c456dd64266ab18dc4f00c70b52a17358cfa9ee448954506ec5605d38",
+  "known_linear_filters": [
+    {
+      "hz": 330,
+      "gain_db": -12.0,
+      "q": 0.7
+    },
+    {
+      "hz": 2900,
+      "gain_db": 6.0,
+      "q": 0.75
+    }
+  ],
+  "sample_rate": 48000,
+  "constant_rms_return_gain_db": 4.802629428146804,
+  "output_sha256": "5f58494d3f2e28781c8db8168231de3582d35d4eadd4f342afcc9b60c04b1684",
+  "purpose": "Controlled EQ recovery experiment on real licensed music, not an actual bad recording or a subjective listening judgment."
+}
