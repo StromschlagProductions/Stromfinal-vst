@@ -1,4 +1,4 @@
-# LIVE SERIES · Designsystem 1.3 · Referenz Stromclip v1.0
+# LIVE SERIES · Designsystem 1.5 · Referenz Stromclip v1.0
 
 Verbindlich für **Stromclip, Stromvoice, Stromspacer und Stromfinal**. Plugin-Auswahl, Metadaten, Bundle-/Dateinamen und Downloads verwenden diese normale Schreibweise. Innerhalb des GUI darf der Produktname weiterhin als STROMCLIP, STROMVOICE, STROMSPACER bzw. STROMFINAL gesetzt werden. Bestehende technische IDs werden bei rein visuellen Änderungen niemals neu vergeben.
 
@@ -87,3 +87,7 @@ Konkrete APIs, Kopierumfang und Beispielcode: [GUI-Wiederverwendung](LIVE-SERIES
 ## Verbindlicher Versionsstandard für offizielle Releases
 
 Alle vier Produkte verwenden ein kleines v ohne Leerzeichen vor der öffentlichen Versionsnummer: **LIVE SERIES · v1.0 · VST3**. Entwicklungsstände tragen **v0.1 DEV**, **v0.2 DEV** usw. Dieser Release-Abschluss übernimmt den vorhandenen Look, das Original-Logo, Selawik Bold und die bestehende Palette unverändert.
+
+## Verbindliche Download-Paketierung für Folgereleases
+
+Das einzelne Windows-VST3-ZIP enthält **ausschließlich `<Produkt>.vst3/`**, ohne lose Dokumentation, Assets, Prüfnachweise oder Lizenzordner daneben. Pflichtlizenzen innerhalb des Bundles unter `Contents/Resources/Licenses/`; Source und Dokumentation bleiben vollständig im separaten Source-Archiv. Paketwerkzeuge und Archiv-Gates vor dem nächsten Release entsprechend anpassen. Vorhandene v1.0-Tags und Release-Assets bleiben unverändert. [Vollständiger Paketstandard](PAKETIERUNG.md).

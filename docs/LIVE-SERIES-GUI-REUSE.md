@@ -139,3 +139,7 @@ Der Stromclip-Audio-Callback liest keinerlei Fensterdaten. Neue Produkte dürfen
 Stromclip selbst behält alle alten IDs. **Ein neues Produkt braucht hingegen einen eigenen Plugin-Code, eine eigene Bundle-ID und eigene stabile Parameter-IDs.** Das Herstellerkürzel Strm bleibt gemeinsam; Stcl und audio.stromschlag.stromclip dürfen nicht für ein anderes Produkt kopiert werden.
 
 Vor Abgabe eines neuen Produkts tatsächliche Editor-Screenshots bei Minimum, Standard, Zwischenwerten, Maximum und HiDPI vergleichen; Texte, Überlappungen, Griff, kontinuierliches Ziehen, Zustands-Recall und Bildschirm-Fitting prüfen. Die nativen Windows-Referenzbilder stehen beim [Release v1.0](https://github.com/StromschlagProductions/Stromclip-vst/releases/tag/v1.0). Keine neuen manuellen Studio-One-Prüfungen behaupten, wenn nur automatisierte Prüfungen vorliegen.
+
+## Paketstandard bei der Übernahme
+
+Für Folgereleases gilt zusätzlich der [aktuelle Paketstandard](PAKETIERUNG.md): Im Windows-Installations-ZIP nur der Produkt-VST3-Ordner, keine lose Dokumentation oder Assets daneben. Pflichtlizenzen im Bundle ablegen. Die historischen Paketwerkzeuge des eingefrorenen v1.0-Tags müssen vor einer neuen Veröffentlichung samt ihren Prüf-Gates daran angepasst werden; das bestehende v1.0 bleibt erhalten.
