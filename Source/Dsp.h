@@ -1,4 +1,4 @@
-// Stromfinal v0.3 DEV — AGPL-3.0-only
+// Stromfinal v0.4 DEV — AGPL-3.0-only
 #pragma once
 #include "DspBasics.h"
 namespace stromfinal {
@@ -19,7 +19,7 @@ inline double enhanceAmount(double e) noexcept {
     return e * (0.8 + 0.2 * e);
 }
 inline double glueAmount(double e) noexcept {
-    return 0.65 * e;
+    return e * (0.8 + 0.2 * e);
 }
 enum class Shape { bell, lowShelf, highShelf };
 struct ToneFilter {
@@ -69,19 +69,26 @@ inline Shape shapeFor(std::size_t i) noexcept {
     return i == 0 ? Shape::lowShelf : i == eqBands - 1 ? Shape::highShelf : Shape::bell;
 }
 struct Calibration {
-    static constexpr int architecture = 3;
+    static constexpr int architecture = 4;
     std::array<double, eqBands> eq{};
     std::array<double, 6> groupReference{-10, -6, -6, -10, -17, -24};
     std::array<double, spectrumBands> bandReference{};
-    double threshold = -18, makeup = 0, workGainDb = 12, inputP10 = -38, inputP50 = -26, inputP70 = -24,
-           inputP90 = -19;
+    std::array<double, 5> makeupCurve{};
+    double threshold = -26, makeup = 0, inputP10 = -38, inputP50 = -26, inputP70 = -24, inputP90 = -19;
     double detectorP10 = -40, detectorP50 = -28, detectorP70 = -24, detectorP90 = -20;
-    double bodyP10 = -44, bodyP50 = -30, bodyP70 = -26, bodyP90 = -22;
     double crest = 12, dynamicRange = 0, correlation = 1, sideRatio = 0, validSeconds = 0;
-    bool learned = false, needsRelearn = false;
+    bool learned = false, needsRelearn = false, automatic = false;
     bool valid() const noexcept {
         for (double x : eq)
-            if (!std::isfinite(x) || std::abs(x) > 1e-12)
+            if (!std::isfinite(x) || std::abs(x) > 3.000001)
+                return false;
+        for (double x : makeupCurve)
+            if (!std::isfinite(x) || x < 0 || x > 8)
+                return false;
+        if (makeupCurve[0] != 0 || (learned && needsRelearn))
+            return false;
+        for (std::size_t j = 1; j < makeupCurve.size(); ++j)
+            if (makeupCurve[j] < makeupCurve[j - 1])
                 return false;
         for (double x : groupReference)
             if (!std::isfinite(x) || x < -120 || x > 12)
@@ -89,13 +96,12 @@ struct Calibration {
         for (double x : bandReference)
             if (!std::isfinite(x) || x < -160 || x > 12)
                 return false;
-        for (double x : {inputP10, inputP50, inputP70, inputP90, detectorP10, detectorP50, detectorP70,
-                         detectorP90, bodyP10, bodyP50, bodyP70, bodyP90})
+        for (double x :
+             {inputP10, inputP50, inputP70, inputP90, detectorP10, detectorP50, detectorP70, detectorP90})
             if (!std::isfinite(x) || x < -120 || x > 12)
                 return false;
-        return std::isfinite(threshold) && threshold >= -95 && threshold <= 0 && std::isfinite(workGainDb) &&
-               workGainDb >= -24 && workGainDb <= 72 && std::isfinite(makeup) && makeup >= 0 &&
-               makeup <= 0.8 && std::isfinite(crest) && crest >= 0 && crest <= 80 &&
+        return std::isfinite(threshold) && threshold >= -95 && threshold <= 0 && std::isfinite(makeup) &&
+               makeup >= 0 && makeup <= 8 && std::isfinite(crest) && crest >= 0 && crest <= 80 &&
                std::isfinite(dynamicRange) && dynamicRange >= 0 && dynamicRange <= 120 &&
                std::isfinite(correlation) && std::abs(correlation) <= 1 && std::isfinite(sideRatio) &&
                sideRatio >= 0 && sideRatio <= 1 && std::isfinite(validSeconds) && validSeconds >= 0 &&
@@ -105,7 +111,7 @@ struct Calibration {
 struct Feature {
     std::array<double, spectrumBands> bands{};
     double energy = 0, peak = 0, cross = 0, left = 0, right = 0, side = 0, inputEnergy = 0, outputEnergy = 0,
-           detectorPower = 0, detectorPeak = 0, warmthEnergy = 0;
+           detectorPower = 0, detectorPeak = 0;
     unsigned clipped = 0, invalid = 0, session = 0;
     double seconds = 0;
 };
@@ -113,7 +119,7 @@ struct Meter {
     std::array<float, spectrumBands> spectrum{};
     std::array<float, eqBands> eq{};
     std::array<float, 2> peak{}, inputPeak{};
-    float inputRms = -120, detectorDb = -120, threshold = -18, workGainDb = 12, gr = 0;
+    float inputRms = -120, detectorDb = -120, threshold = -18, makeupDb = 0, gr = 0;
     unsigned appliedRevision = 0;
     bool clipped = false;
 };
@@ -147,9 +153,9 @@ class BritishGlue {
   public:
     void prepare(double sr) noexcept {
         direct.prepare(sr);
-        attack = pole(35, sr);
-        fast = pole(140, sr);
-        slow = pole(700, sr);
+        attack = pole(30, sr);
+        fast = pole(100, sr);
+        slow = pole(600, sr);
         reduction = program = applied = 0;
     }
     static double curve(double level, double threshold, double ratio = 2, double knee = 3) noexcept {
@@ -161,7 +167,7 @@ class BritishGlue {
         return s * (x + knee / 2) * (x + knee / 2) / (2 * knee);
     }
     double tickPower(double power, double threshold, double amount) noexcept {
-        double wanted = std::min(3.0 / 0.65, curve(10 * std::log10(std::max(power, 1e-24)), threshold));
+        double wanted = std::min(36.0, curve(10 * std::log10(std::max(power, 1e-24)), threshold));
         program = slow * program + (1 - slow) * wanted;
         double release = fast + (slow - fast) * std::clamp(program / 4., 0., 1.);
         double c = wanted > reduction ? attack : release;
@@ -174,59 +180,26 @@ class BritishGlue {
     }
     double gr() const noexcept { return applied; }
 };
-// ADAA of u/sqrt(1+k²u²), analytically rationalised. The linear average is subtracted
-// INSIDE the residual; no delayed dry signal or transport buffer is introduced.
-inline double saturationResidual(double current, double previous, double drive) noexcept {
-    double sum = current + previous;
-    return sum / (std::sqrt(1 + drive * drive * current * current) +
-                  std::sqrt(1 + drive * drive * previous * previous)) -
-           0.5 * sum;
+inline double makeupAt(const std::array<double, 5> &values, double amount) noexcept {
+    double pos = std::clamp(amount, 0., 1.) * 4;
+    auto i = std::min(std::size_t(pos), std::size_t(3));
+    return values[i] + (values[i + 1] - values[i]) * (pos - double(i));
 }
-// A shared physical body filter feeds BOTH learning and the colour stage.
-struct WarmthBody {
-    std::array<SVF, 2> lp;
-    void prepare(double sr) noexcept {
-        lp[0].prepare(sr, 2200, 0.5411961);
-        lp[1].prepare(sr, 2200, 1.30656296);
-    }
-    double tick(double x) noexcept { return lp[1].tick(lp[0].tick(x)[0])[0]; }
-};
-// ADAA of z²/(1+z²): antiderivative z-atan(z). The local expansion avoids cancellation.
-inline double evenAverage(double u, double v) noexcept {
-    double d = u - v, m = .5 * (u + v), q = 1 + m * m;
-    if (std::abs(d) < 1e-4 * (1 + std::max(std::abs(u), std::abs(v))))
-        return m * m / q + d * d * (1 - 3 * m * m) / (12 * q * q * q);
-    return 1 - std::atan2(d, 1 + u * v) / d;
+inline double makeupAt(const Calibration &c, double amount) noexcept {
+    return makeupAt(c.makeupCurve, amount);
 }
-struct WarmColour {
-    std::array<SVF, 2> lp;
-    SVF dc;
-    double previous = 0;
-    void prepare(double sr) noexcept {
-        lp[0].prepare(sr, 4500, 0.5411961);
-        lp[1].prepare(sr, 4500, 1.30656296);
-        dc.prepare(sr, 12);
-        previous = 0;
-    }
-    double tick(double x, double body, double w, double workGain) noexcept {
-        double u = body * workGain, v = previous * workGain, drive = 1.5 + 1.5 * w;
-        double odd = saturationResidual(u, v, drive);
-        double even = evenAverage(u * drive, v * drive) / drive;
-        previous = body;
-        double residual = dc.tick(lp[1].tick(lp[0].tick((.16 * odd + .18 * even) / workGain)[0])[0])[2];
-        return x + w * residual;
-    }
-};
 class Engine {
     double sr = 48000;
     unsigned frameSamples = 4800, frameCount = 0, controlCount = 0, revision = ~0u, session = 0;
     bool learning = false;
-    double elapsed = 0;
+    double elapsed = 0, frameGr = 0, blockGr = 0;
     std::array<std::array<SVF, spectrumBands>, 2> analysis{};
-    std::array<WarmColour, 2> colour{};
-    std::array<WarmthBody, 2> bodyFilter{};
+    std::array<std::array<ToneFilter, eqBands>, 2> eqFilters{};
+    std::array<Smooth, eqBands> eqSmooth{};
+    std::array<Smooth, 5> makeupSmooth{};
+    std::array<double, eqBands> appliedEq{};
     std::array<double, 6> recentGroups{-10, -6, -6, -10, -17, -24};
-    Smooth enhance, warmth, output, bypass, threshold, makeup, work;
+    Smooth enhance, dynamics, output, bypass, threshold;
     Calibration current{};
     Feature feature{};
     BritishGlue glue;
@@ -238,51 +211,59 @@ class Engine {
     Queue<Meter, 64> meters;
     Queue<Target, 16> targets;
     std::atomic<unsigned> droppedFeatures{0};
-    void prepare(double rate, double e = 0.5, double w = 0.2, double o = 0, bool by = false) noexcept {
+    void prepare(double rate, double e = 0.5, double d = 0.5, double o = 0, bool by = false) noexcept {
         sr = std::clamp(rate, 8000., 384000.);
         frameSamples = unsigned(sr * 0.1);
         frameCount = controlCount = 0;
         feature = {};
         peak = {};
         inputPeak = {};
-        elapsed = 0;
+        elapsed = frameGr = blockGr = 0;
         recentGroups = current.groupReference;
         for (auto &c : analysis)
             for (std::size_t b = 0; b < spectrumBands; ++b)
                 c[b].prepare(sr, bandHz[b], 3.0);
-        for (auto &c : colour)
-            c.prepare(sr);
-        for (auto &c : bodyFilter)
-            c.prepare(sr);
+        for (auto &channel : eqFilters)
+            for (std::size_t b = 0; b < eqBands; ++b) {
+                channel[b].prepare(sr, eqHz[b]);
+                channel[b].set(current.eq[b] * enhanceAmount(e), eqQ[b], shapeFor(b));
+            }
+        for (std::size_t b = 0; b < eqBands; ++b) {
+            eqSmooth[b].prepare(sr, 500, current.eq[b]);
+            appliedEq[b] = current.eq[b] * enhanceAmount(e);
+        }
+        for (std::size_t j = 0; j < 5; ++j)
+            makeupSmooth[j].prepare(sr, 1000, current.makeupCurve[j]);
         detector.prepare(sr);
         glue.prepare(sr);
         enhance.prepare(sr, 60, e);
-        warmth.prepare(sr, 60, w);
+        dynamics.prepare(sr, 60, d);
         output.prepare(sr, 40, o);
         bypass.prepare(sr, 10, by ? 1 : 0);
         threshold.prepare(sr, 1000, current.threshold);
-        makeup.prepare(sr, 1000, current.makeup);
-        work.prepare(sr, 1000, current.workGainDb);
     }
-    void setParameters(double e, double w, double o, bool by) noexcept {
+    void setParameters(double e, double d, double o, bool by) noexcept {
         enhance.set(std::clamp(e, 0., 1.));
-        warmth.set(std::clamp(w, 0., 1.));
+        dynamics.set(std::clamp(d, 0., 1.));
         output.set(std::clamp(o, -24., 24.));
         bypass.set(by ? 1 : 0);
     }
     double reduction() const noexcept { return glue.gr(); }
+    double meanReduction(int samples) const noexcept { return samples > 0 ? blockGr / samples : 0; }
     unsigned appliedRevision() const noexcept { return revision; }
     double workingThreshold() const noexcept { return threshold.value; }
-    double workingGainDb() const noexcept { return work.value; }
     template <class T> void process(T *const *channels, int count, int samples) noexcept {
+        blockGr = 0;
         Target t;
         while (targets.pop(t)) {
             if (t.calibration.valid() && t.revision != revision) {
                 current = t.calibration;
                 revision = t.revision;
                 threshold.set(current.threshold);
-                makeup.set(current.makeup);
-                work.set(current.workGainDb);
+                for (std::size_t b = 0; b < eqBands; ++b)
+                    eqSmooth[b].set(current.eq[b]);
+                for (std::size_t j = 0; j < 5; ++j)
+                    makeupSmooth[j].set(current.makeupCurve[j]);
             }
             if (t.session != session || t.learning != learning) {
                 session = t.session;
@@ -317,19 +298,41 @@ class Engine {
             double power = detector.tick(l, r);
             feature.detectorPower += power;
             feature.detectorPeak = std::max(feature.detectorPeak, power);
-            double e = enhance.next(), w = warmth.next(), o = output.next(), by = bypass.next(),
-                   th = threshold.next(), mk = makeup.next(), wg = gain(work.next());
-            double bl = bodyFilter[0].tick(l), br = bodyFilter[1].tick(r);
-            feature.warmthEnergy += .5 * (bl * bl + br * br);
-            double yl = colour[0].tick(l, bl, w, wg), yr = colour[1].tick(r, br, w, wg);
-            double comp = glue.tickPower(power, th, glueAmount(e)) * gain(mk * e);
+            double e = enhance.next(), d = dynamics.next(), o = output.next(), by = bypass.next(),
+                   th = threshold.next();
+            // Fixed pre-EQ sidechain: learning and compression see the same raw input.
+            // ENHANCE cannot change the measured GR or the learned detector distribution.
+            std::array<double, eqBands> eqValues{};
+            for (std::size_t b = 0; b < eqBands; ++b)
+                eqValues[b] = eqSmooth[b].next() * enhanceAmount(e);
+            if (++controlCount >= 32) {
+                controlCount = 0;
+                appliedEq = eqValues;
+                for (auto &channel : eqFilters)
+                    for (std::size_t b = 0; b < eqBands; ++b)
+                        channel[b].set(appliedEq[b], eqQ[b], shapeFor(b));
+            }
+            double yl = l, yr = r;
+            for (std::size_t b = 0; b < eqBands; ++b) {
+                yl = eqFilters[0][b].tick(yl);
+                yr = eqFilters[1][b].tick(yr);
+            }
+            if (e == 0) {
+                yl = l;
+                yr = r;
+            }
+            std::array<double, 5> makeupValues{};
+            for (std::size_t j = 0; j < 5; ++j)
+                makeupValues[j] = makeupSmooth[j].next();
+            double comp = glue.tickPower(power, th, glueAmount(d)) * gain(makeupAt(makeupValues, d));
+            blockGr += glue.gr() * (1 - by);
+            frameGr = std::max(frameGr, glue.gr() * (1 - by));
             yl *= comp;
             yr *= comp;
-            // No automatic EQ, Clarity or Harmonic Polish. Direct dry path remains unbuffered.
             double og = gain(o);
             yl = yl * og * (1 - by) + l * by;
             yr = yr * og * (1 - by) + r * by;
-            if ((e == 0 && w == 0 && o == 0) || by == 1) {
+            if ((e == 0 && d == 0 && o == 0) || by == 1) {
                 yl = l;
                 yr = r;
             }
@@ -344,9 +347,9 @@ class Engine {
             feature.outputEnergy += 0.5 * (yl * yl + yr * yr);
             if (++frameCount == frameSamples) {
                 double norm = 1 / double(frameSamples);
-                for (double *v : {&feature.energy, &feature.left, &feature.right, &feature.cross,
-                                  &feature.side, &feature.inputEnergy, &feature.outputEnergy,
-                                  &feature.detectorPower, &feature.warmthEnergy})
+                for (double *v :
+                     {&feature.energy, &feature.left, &feature.right, &feature.cross, &feature.side,
+                      &feature.inputEnergy, &feature.outputEnergy, &feature.detectorPower})
                     *v *= norm;
                 Meter m;
                 std::array<double, 6> groups{};
@@ -361,14 +364,14 @@ class Engine {
                     for (std::size_t g = 0; g < 6; ++g)
                         recentGroups[g] = 10 * std::log10(std::max(groups[g], 1e-24) / std::max(all, 1e-24));
                 for (std::size_t b = 0; b < eqBands; ++b)
-                    m.eq[b] = 0;
+                    m.eq[b] = float(appliedEq[b] * (1 - by));
                 m.peak = {float(peak[0]), float(peak[1])};
                 m.inputPeak = {float(inputPeak[0]), float(inputPeak[1])};
                 m.inputRms = float(10 * std::log10(std::max(feature.energy, 1e-24)));
-                m.gr = float(glue.gr() * (1 - by));
+                m.gr = float(frameGr);
                 m.clipped = std::max(peak[0], peak[1]) >= 1;
                 m.threshold = float(th);
-                m.workGainDb = float(work.value);
+                m.makeupDb = float(makeupAt(current, d));
                 m.detectorDb = float(10 * std::log10(std::max(feature.detectorPower, 1e-24)));
                 m.appliedRevision = revision;
                 meters.push(m);
@@ -379,6 +382,7 @@ class Engine {
                     if (!features.push(feature))
                         droppedFeatures.fetch_add(1, std::memory_order_relaxed);
                 }
+                frameGr = 0;
                 feature = {};
                 peak = {};
                 inputPeak = {};

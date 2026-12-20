@@ -92,7 +92,8 @@ juce::AudioProcessorParameter *parameter(juce::AudioPluginInstance &p, const cha
 }
 void macros(juce::AudioPluginInstance &p, double e, double w) {
     parameter(p, "Enhance")->setValueNotifyingHost(float(e));
-    parameter(p, "Warmth")->setValueNotifyingHost(float(w));
+    auto name = p.getPluginDescription().version.startsWith("0.4") ? "Dynamics" : "Warmth";
+    parameter(p, name)->setValueNotifyingHost(float(w));
     parameter(p, "Output")->setValueNotifyingHost(0.5f);
     parameter(p, "Bypass")->setValueNotifyingHost(0);
     pump(20);
@@ -148,7 +149,7 @@ int auditMain(int argc, char **argv) {
         require(desc.name == "Stromfinal", "Wrong plugin loaded");
         const bool legacy = desc.version.startsWith("0.1");
         std::ofstream csv(folder.getChildFile("vst3-integration.csv").getFullPathName().toStdString());
-        csv << "version,input_rms_dbfs,threshold,work_gain_db,enhance_percent,warmth_percent,matched_"
+        csv << "version,input_rms_dbfs,threshold,work_gain_db,enhance_percent,second_macro_percent,matched_"
                "difference_db\n";
         double firstEnhance = -999, firstWarmth = -999;
         for (double level : {-35., -25., -18., -12.}) {

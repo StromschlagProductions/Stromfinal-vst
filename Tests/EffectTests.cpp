@@ -1,86 +1,118 @@
 #include "SignalFixture.h"
 #include "Test.h"
 #include <iomanip>
+using namespace stromfinal;
+Calibration spectrum(double bump, double slope = -1, bool alternate = false) {
+    Learner learner;
+    learner.start(false);
+    for (int i = 0; i < 120; ++i) {
+        Feature f;
+        f.energy = .005 * (1 + .3 * std::sin(i * .33));
+        f.detectorPower = f.energy;
+        f.peak = std::sqrt(f.energy) * 2;
+        f.left = f.right = f.cross = f.energy;
+        f.session = learner.session;
+        f.seconds = .1 * (i + 1);
+        for (std::size_t b = 0; b < spectrumBands; ++b) {
+            double x = std::log2(bandHz[b] / 330.);
+            f.bands[b] =
+                f.energy *
+                std::pow(10., (-16 + slope * x +
+                               (alternate && i % 2 ? -bump : bump) * std::exp(-x * x / (2 * .45 * .45))) /
+                                  10);
+        }
+        learner.accept(f);
+    }
+    CHECK(learner.finish());
+    return learner.calibration;
+}
 int main() {
-    using namespace stromfinal;
     std::cout << std::setprecision(9);
-    double referenceGr = -1, referenceWarm = -999;
+    // A spectral tilt by itself is not a defect; bumps and valleys can be corrected in both directions.
+    for (double slope : {-3., -1., 0., 1.})
+        for (double x : spectrum(0, slope).eq)
+            NEAR(x, 0, 1e-10);
+    auto bump = spectrum(10), valley = spectrum(-10), changing = spectrum(10, -1, true);
+    CHECK(bump.eq[1] < -1);
+    CHECK(valley.eq[1] > 1);
+    CHECK(std::abs(changing.eq[1]) < .2);
+    // The actual minimum-phase audio transfer must agree with the displayed response.
+    for (double rate : {44100., 48000., 96000.})
+        for (std::size_t b = 0; b < eqBands; ++b)
+            for (double d : {-2., 2.})
+                for (double frequency : {80., 330., 1000., 3000., 10000.}) {
+                    ToneFilter f;
+                    f.prepare(rate, eqHz[b]);
+                    f.set(d, eqQ[b], shapeFor(b));
+                    double xx = 0, yy = 0;
+                    for (int i = 0; i < int(rate * .15); ++i) {
+                        double x = .1 * std::sin(2 * pi * frequency * i / rate), y = f.tick(x);
+                        if (i > rate * .075) {
+                            xx += x * x;
+                            yy += y * y;
+                        }
+                    }
+                    NEAR(10 * std::log10(yy / xx), db(f.magnitude(rate, frequency)), .08);
+                }
+    double reference = -1;
     for (double level : {-35., -25., -18., -12.}) {
         auto input = fixture::music(32, 48000, level);
         auto c = fixture::learn(input);
-        CHECK(c.learned && c.valid());
-        for (double v : c.eq)
-            CHECK(v == 0);
-        NEAR(c.threshold, std::clamp(c.detectorP90 - 1., -95., 0.), 1e-10);
-        NEAR(c.workGainDb, -16 - std::max(c.bodyP90, c.inputP90 - 18.), 1e-10);
+        CHECK(c.valid() && c.learned);
         auto alternate = fixture::learn(input, 1, 1);
-        NEAR(alternate.threshold, c.threshold, 1e-10);
-        NEAR(alternate.workGainDb, c.workGainDb, 1e-10);
+        NEAR(c.threshold, alternate.threshold, 1e-10);
+        for (std::size_t i = 0; i < eqBands; ++i)
+            NEAR(c.eq[i], alternate.eq[i], 1e-10);
         auto test = fixture::dense(input);
-        for (int mode = 0; mode < 2; ++mode)
-            for (double p : {0., .25, .5, .75, 1.}) {
-                double e = mode ? 0 : p, w = mode ? p : 0;
-                auto result = fixture::render(test, c, e, w);
-                double difference = fixture::matchedDifference(test, result.output);
-                std::cout << level << "," << e << "," << w << "," << result.meanGr << "," << result.maxGr
-                          << "," << difference << "\n";
-                CHECK(std::isfinite(difference));
-                CHECK(result.maxGr <= 3 * e + 1e-9);
-                for (double eq : result.meanEq)
-                    CHECK(eq == 0);
-                if (p == 0)
-                    for (std::size_t i = 0; i < test.left.size(); ++i) {
-                        CHECK(test.left[i] == result.output.left[i]);
-                        CHECK(test.right[i] == result.output.right[i]);
-                    }
-                if (p == 1 && mode == 0) {
-                    if (referenceGr < 0)
-                        referenceGr = result.meanGr;
-                    else
-                        NEAR(referenceGr, result.meanGr, .005);
-                    CHECK(result.meanGr < 1.5);
-                }
-                if (p == 1 && mode == 1) {
-                    CHECK(difference > -45);
-                    if (referenceWarm == -999)
-                        referenceWarm = difference;
-                    else
-                        NEAR(referenceWarm, difference, .001);
-                }
+        double last = -1;
+        for (double p : {0., .25, .5, .75, 1.}) {
+            auto eq = fixture::render(test, bump, p, 0), dyn = fixture::render(test, c, 0, p),
+                 both = fixture::render(test, c, p, p);
+            CHECK(eq.maxGr == 0);
+            CHECK(dyn.maxGr >= last - 1e-8);
+            last = dyn.maxGr;
+            for (double v : dyn.meanEq)
+                CHECK(v == 0);
+            NEAR(dyn.meanGr, both.meanGr, 1e-10);
+            std::cout << level << "," << p << "," << dyn.meanGr << "," << dyn.maxGr << ","
+                      << fixture::matchedDifference(test, eq.output) << "\n";
+            if (p == 0)
+                CHECK(eq.output.left == test.left && dyn.output.left == test.left);
+            if (p == 1) {
+                CHECK(dyn.maxGr > 2 && dyn.maxGr < 12);
+                if (reference < 0)
+                    reference = dyn.meanGr;
+                else
+                    NEAR(reference, dyn.meanGr, .005);
             }
+        }
     }
-    // A stable, narrow-band source is not classified as a spectral defect.
-    auto steady = fixture::music(12);
-    for (std::size_t i = 0; i < steady.left.size(); ++i)
-        steady.left[i] = steady.right[i] = .1 * std::sin(2 * pi * 1000 * i / steady.rate);
-    auto c = fixture::learn(steady);
-    CHECK(c.learned);
-    for (double v : c.eq)
+    // Sparse sources are not filled into a full orchestral spectrum.
+    auto narrow = fixture::music(4);
+    for (std::size_t i = 0; i < narrow.left.size(); ++i)
+        narrow.left[i] = narrow.right[i] = .1 * std::sin(2 * pi * 1000 * i / 48000.);
+    for (double v : fixture::learn(narrow).eq)
         CHECK(v == 0);
-    auto rendered = fixture::render(steady, c, 1, 0);
-    CHECK(fixture::matchedDifference(steady, rendered.output) < -45);
-    // Instrumentation changes do not create any automatic static or dynamic EQ.
-    for (double frequency : {110., 330., 1000., 3000., 8000.}) {
-        auto signal = steady;
-        for (std::size_t i = 0; i < signal.left.size(); ++i)
-            signal.left[i] = signal.right[i] = .1 * std::sin(2 * pi * frequency * i / signal.rate);
-        auto learned = fixture::learn(signal);
-        CHECK(learned.learned);
-        for (double v : learned.eq)
-            CHECK(v == 0);
-    }
-    // Zero colour is exact independently of the compressor and filter history.
-    WarmthBody body;
-    WarmColour colour;
-    body.prepare(48000);
-    colour.prepare(48000);
-    for (int i = 0; i < 48000; ++i) {
-        double x = .2 * std::sin(i * .1), b = body.tick(x);
-        double y = colour.tick(x, b, i < 24000 ? 1 : 0, 4);
-        if (i >= 24000)
-            CHECK(y == x);
+    // Turning EQ off is exact even after an active curve has built filter history.
+    auto e = std::make_unique<Engine>();
+    e->prepare(48000, 1, 0);
+    Target t;
+    t.calibration = bump;
+    t.revision = 9;
+    e->targets.push(t);
+    double l[512], r[512];
+    double *channels[]{l, r};
+    for (int j = 0; j < 800; ++j) {
+        if (j == 100)
+            e->setParameters(0, 0, 0, false);
+        for (int i = 0; i < 512; ++i)
+            l[i] = r[i] = .1 * std::sin((j * 512 + i) * .04);
+        e->process(channels, 2, 512);
+        if (j > 700)
+            for (int i = 0; i < 512; ++i)
+                CHECK(l[i] == .1 * std::sin((j * 512 + i) * .04));
     }
     std::cout << "SUCCESS effect " << checks
-              << " checks; neutral EQ, bounded GR, work-level invariance and optional colour (no minimum "
-                 "ENHANCE effect required)\n";
+              << " checks; independent real EQ/dynamics, no spectral tilt target, level invariance and "
+                 "audible-candidate range (no preference claim)\n";
 }

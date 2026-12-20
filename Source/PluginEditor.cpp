@@ -27,18 +27,17 @@ StromfinalEditor::StromfinalEditor(StromfinalProcessor &p) : AudioProcessorEdito
         s.setDoubleClickReturnValue(true, def);
     };
     setup(enhance, "Enhance",
-          "Sanfte, begrenzte VCA-Buskompression. Keine automatische EQ-Zielkurve. Doppelklick: 50 %.", 50,
-          " %");
-    setup(warmth, "Warmth",
-          "Optionale Klangfärbung mit überwiegend geraden Obertönen. LEARN MIX kalibriert den Körperbereich. "
-          "Doppelklick: 20 %.",
-          20, " %");
+          "Materialabhängige tonale EQ-Bearbeitung. Keine Kompression. Doppelklick: 50 %.", 50, " %");
+    setup(dynamics, "Dynamics",
+          "Stereo-gekoppelte British-Glue-Buskompression mit festem, gelerntem Pegelausgleich. "
+          "Keine EQ-Steuerung. Doppelklick: 50 %.",
+          50, " %");
     setup(output, "Output", "Ausgangsverstärkung −24 bis +24 dB. Keine Spitzenbegrenzung. Doppelklick: 0 dB.",
           0, " dB");
     attachments[0] = std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(
         p.parameters, "sf_enhance", enhance);
     attachments[1] = std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(
-        p.parameters, "sf_warmth", warmth);
+        p.parameters, "sf_dynamics", dynamics);
     attachments[2] = std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(
         p.parameters, "sf_output", output);
     for (auto *b : {&learn, &cancel, &reset, &compare}) {
@@ -55,9 +54,9 @@ StromfinalEditor::StromfinalEditor(StromfinalProcessor &p) : AudioProcessorEdito
     compare.setClickingTogglesState(true);
     bypassAttachment = std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment>(
         p.parameters, "sf_bypass", compare);
-    learn.setTooltip(
-        juce::String::fromUTF8("45 Sekunden repräsentative Musik analysieren. Stille verlängert die Analyse "
-                               "bis 60 Sekunden. FINISH beendet nach mindestens 10 Sekunden Nutzsignal."));
+    learn.setTooltip(juce::String::fromUTF8(
+        "Repräsentative Musik analysieren. Bei stabilen Daten automatisch ab 8 Sekunden fertig. "
+        "FINISH ab 3 Sekunden Nutzsignal; maximal 60 Sekunden inklusive Stille."));
     cancel.setTooltip(
         juce::String::fromUTF8("Analyse abbrechen; letzte gültige Kalibrierung bleibt erhalten."));
     reset.setTooltip(juce::String::fromUTF8(
@@ -91,7 +90,7 @@ void StromfinalEditor::resized() {
     content.setTransform(juce::AffineTransform::scale(scale).translated(
         (float(getWidth()) - 660 * scale) * 0.5f, (float(getHeight()) - 804 * scale) * 0.5f));
     enhance.setBounds(34, 530, 184, 132);
-    warmth.setBounds(238, 530, 184, 132);
+    dynamics.setBounds(238, 530, 184, 132);
     output.setBounds(442, 530, 184, 132);
     learn.setBounds(24, 746, 186, 34);
     cancel.setBounds(222, 746, 116, 34);
@@ -143,7 +142,7 @@ void StromfinalEditor::timerCallback() {
     needle += 0.18f * (meter.gr - needle);
     bool active = processor.learnStatus() == stromfinal::LearnStatus::learning;
     learn.setButtonText(active ? "FINISH" : "LEARN MIX");
-    cancel.setEnabled(active);
+    cancel.setEnabled(active || processor.learnStatus() == stromfinal::LearnStatus::automatic);
     compare.setButtonText(compare.getToggleState() ? "BYPASSED" : "BYPASS");
     content.repaint();
 }
@@ -206,7 +205,8 @@ void StromfinalEditor::drawTonal(juce::Graphics &g) {
     g.setColour(live::gold);
     g.strokePath(correction, juce::PathStrokeType(1.8f));
     g.restoreState();
-    if (processor.learnStatus() == stromfinal::LearnStatus::learning) {
+    if (processor.learnStatus() == stromfinal::LearnStatus::learning ||
+        processor.learnStatus() == stromfinal::LearnStatus::automatic) {
         g.setColour(live::control);
         g.fillRoundedRectangle(42, 332, 576, 3, 1.5f);
         g.setColour(live::gold);
@@ -289,13 +289,16 @@ std::vector<live::Caption> StromfinalEditor::captions() const {
     constexpr int centre = juce::Justification::centred, right = juce::Justification::centredRight;
     const char *statusText = "READY";
     switch (processor.learnStatus()) {
+    case stromfinal::LearnStatus::automatic:
+        statusText = "AUTO ANALYSING";
+        break;
     case stromfinal::LearnStatus::ready:
         break;
     case stromfinal::LearnStatus::learning:
         statusText = "LEARNING";
         break;
     case stromfinal::LearnStatus::calibrated:
-        statusText = "CALIBRATED";
+        statusText = processor.calibration().automatic ? "AUTO CALIBRATED" : "CALIBRATED";
         break;
     case stromfinal::LearnStatus::insufficient:
         statusText = "INSUFFICIENT SIGNAL";
@@ -320,20 +323,20 @@ std::vector<live::Caption> StromfinalEditor::captions() const {
             {"ZERO LATENCY MIX FINALIZER", {126, 101, 510, 24}, 14, gold},
             ZeroLatencyBadge::captions(latencyBadge)[0],
             ZeroLatencyBadge::captions(latencyBadge)[1],
-            {"INPUT SPECTRUM", {42, 152, 200, 24}, 14, secondary, juce::Justification::centredLeft, true},
+            {"TONAL BALANCE", {42, 152, 200, 24}, 14, secondary, juce::Justification::centredLeft, true},
             {statusText, {268, 152, 350, 24}, 13, status, right, true},
             {"INPUT · 32 BANDS / dBFS", {42, 178, 285, 17}, 12.5f, input},
-            {"EQ OFF · 0 dB", {407, 178, 211, 17}, 12.5f, gold, right},
+            {"APPLIED EQ · dB", {407, 178, 211, 17}, 12.5f, gold, right},
             {"20", {55, 306, 36, 19}, 12.5f, secondary, centre},
             {"100", {int(fx(100)) - 20, 306, 40, 19}, 12.5f, secondary, centre},
             {"1k", {int(fx(1000)) - 20, 306, 40, 19}, 12.5f, secondary, centre},
             {"10k", {int(fx(10000)) - 20, 306, 40, 19}, 12.5f, secondary, centre},
             {"20k Hz", {563, 306, 57, 19}, 12.5f, secondary, right},
             {"ENHANCE", {34, 502, 184, 25}, 15, text, centre, true},
-            {"WARMTH", {238, 502, 184, 25}, 15, text, centre, true},
+            {"DYNAMICS", {238, 502, 184, 25}, 15, text, centre, true},
             {"OUTPUT", {442, 502, 184, 25}, 15, text, centre, true},
             {"LIVE SERIES", {24, 784, 170, 20}, 12.5f, gold, juce::Justification::centredLeft, true},
-            {"v0.3 DEV", {250, 784, 160, 20}, 12.5f, secondary, centre},
+            {"v0.4 DEV", {250, 784, 160, 20}, 12.5f, secondary, centre},
             {"VST3", {520, 784, 105, 20}, 12.5f, secondary, right}};
 }
 void StromfinalEditor::paintContent(juce::Graphics &g) {
@@ -389,8 +392,8 @@ juce::StringArray StromfinalEditor::layoutProblems() const {
             if (c.bounds.intersects(labels[j].bounds))
                 issues.add("Overlapping labels: " + c.text + " / " + labels[j].text);
     }
-    std::array<const juce::Component *, 7> controls{&enhance, &warmth, &output, &learn,
-                                                    &cancel,  &reset,  &compare};
+    std::array<const juce::Component *, 7> controls{&enhance, &dynamics, &output, &learn,
+                                                    &cancel,  &reset,    &compare};
     for (std::size_t i = 0; i < controls.size(); ++i) {
         auto b = controls[i]->getBounds();
         if (!content.getLocalBounds().contains(b))

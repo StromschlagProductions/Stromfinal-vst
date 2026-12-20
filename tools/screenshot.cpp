@@ -1,3 +1,4 @@
+#include "../Tests/SignalFixture.h"
 #include "PluginEditor.h"
 #include <iostream>
 int main(int argc, char **argv) {
@@ -12,21 +13,23 @@ int main(int argc, char **argv) {
     juce::AudioBuffer<float> b(2, 512);
     std::unique_ptr<juce::AudioProcessorEditor> editor(p.createEditor());
     auto *e = static_cast<StromfinalEditor *>(editor.get());
-    for (int block = 0; block < 500; ++block) {
-        for (int i = 0; i < 512; ++i) {
-            double t = double(block * 512 + i) / 48000;
-            float v =
-                float(0.39 *
-                      (std::sin(2 * stromfinal::pi * 110 * t) + 0.4 * std::sin(2 * stromfinal::pi * 331 * t) +
-                       0.25 * std::sin(2 * stromfinal::pi * 1900 * t)) *
-                      (0.6 + 0.4 * std::sin(2 * stromfinal::pi * 0.6 * t)));
-            b.setSample(0, i, v);
-            b.setSample(1, i, v * 0.93f);
+    auto input = fixture::readRaw(std::string(TEST_FIXTURE_DIR) + "/orchestra-reference.f32");
+    p.command(StromfinalProcessor::start);
+    p.serviceAnalysis();
+    for (std::size_t offset = 0; offset < input.left.size(); offset += 512) {
+        int n = int(std::min(std::size_t(512), input.left.size() - offset));
+        b.setSize(2, n);
+        for (int i = 0; i < n; ++i) {
+            b.setSample(0, i, float(input.left[offset + std::size_t(i)]));
+            b.setSample(1, i, float(input.right[offset + std::size_t(i)]));
         }
         p.processBlock(b, midi);
-        if (block % 3 == 0)
-            e->refreshVisualisation();
+        p.serviceAnalysis();
+        e->refreshVisualisation();
     }
+    p.command(StromfinalProcessor::finish);
+    p.serviceAnalysis();
+    e->refreshVisualisation();
     juce::Array<juce::var> names;
     for (int pc : {75, 100, 125, 150, 200}) {
         int w = 660 * pc / 100;
@@ -36,7 +39,7 @@ int main(int argc, char **argv) {
             std::cerr << issues.joinIntoString("\n") << '\n';
             return 2;
         }
-        auto name = "Stromfinal-0.3-DEV-" + juce::String(pc) + ".png";
+        auto name = "Stromfinal-0.4-DEV-" + juce::String(pc) + ".png";
         auto f = folder.getChildFile(name);
         f.deleteFile();
         juce::FileOutputStream stream(f);
@@ -46,10 +49,10 @@ int main(int argc, char **argv) {
             return 3;
         names.add(name);
         std::cout << name << " " << w << "x" << editor->getHeight()
-                  << " actual JUCE editor / synthetic test signal\n";
+                  << " actual JUCE editor / licensed Beethoven reference (not a listening verdict)\n";
     }
     editor->setSize(660, live::EditorGeometry::heightFor(660));
-    auto f = folder.getChildFile("Stromfinal-0.3-DEV-100-HiDPI.png");
+    auto f = folder.getChildFile("Stromfinal-0.4-DEV-100-HiDPI.png");
     f.deleteFile();
     juce::FileOutputStream stream(f);
     if (!juce::PNGImageFormat().writeImageToStream(
@@ -57,8 +60,8 @@ int main(int argc, char **argv) {
         return 4;
     auto *manifest = new juce::DynamicObject();
     manifest->setProperty("images", names);
-    manifest->setProperty("source",
-                          "Actual JUCE editor, synthetic 110/331/1900 Hz input. No music listening test.");
+    manifest->setProperty("source", "Actual JUCE editor, licensed Beethoven reference, real processor LEARN "
+                                    "and audio. No musical listening judgment.");
     folder.getChildFile("screenshots.json").replaceWithText(juce::JSON::toString(juce::var(manifest)));
     return 0;
 }

@@ -11,13 +11,13 @@ int main() {
     CHECK(live::productFont().getTypefaceName() == "Selawik");
     StromfinalProcessor p;
     CHECK(p.getName() == "Stromfinal");
-    CHECK(p.getParameters().size() == 4);
+    CHECK(p.getParameters().size() == 5);
     CHECK(p.getBypassParameter() != nullptr);
     juce::MidiBuffer midi;
     for (double sr : {44100., 48000., 96000., 192000.})
         for (int size : {1, 7, 64, 512, 1024}) {
             set(p, "sf_enhance", 0);
-            set(p, "sf_warmth", 0);
+            set(p, "sf_dynamics", 0);
             set(p, "sf_output", 0);
             p.prepareToPlay(sr, size);
             CHECK(p.getLatencySamples() == 0);
@@ -33,7 +33,7 @@ int main() {
             }
         }
     set(p, "sf_enhance", 100);
-    set(p, "sf_warmth", 100);
+    set(p, "sf_dynamics", 100);
     set(p, "sf_output", 24);
     set(p, "sf_bypass", 1);
     p.prepareToPlay(48000, 64);
@@ -53,7 +53,7 @@ int main() {
     set(p, "sf_bypass", 0);
     set(p, "sf_output", 0);
     set(p, "sf_enhance", 50);
-    set(p, "sf_warmth", 20);
+    set(p, "sf_dynamics", 20);
     p.prepareToPlay(48000, 512);
     p.command(StromfinalProcessor::start);
     p.serviceAnalysis();
@@ -104,7 +104,7 @@ int main() {
     }
     CHECK(applied.appliedRevision == q.engine.appliedRevision());
     NEAR(applied.threshold, q.calibration().threshold, 0.0001);
-    NEAR(applied.workGainDb, q.calibration().workGainDb, 0.0001);
+
     // Unmodified XML exported by an independently loaded REAL v0.1 VST3.
     auto oldXml = juce::XmlDocument::parse(
         juce::File(juce::String(TEST_FIXTURE_DIR)).getChildFile("actual-vst3-0.1-state.xml"));
@@ -117,7 +117,7 @@ int main() {
     CHECK(migrated.learnStatus() == stromfinal::LearnStatus::relearn);
     CHECK(migrated.calibration().needsRelearn && !migrated.calibration().learned);
     CHECK(migrated.editorWidth() == 660);
-    for (auto id : {"sf_enhance", "sf_warmth", "sf_output", "sf_bypass"})
+    for (auto id : {"sf_enhance", "sf_warmth", "sf_output", "sf_bypass", "sf_dynamics"})
         NEAR(migrated.parameters.getRawParameterValue(id)->load(), 0, 0.000001);
     auto old02 = juce::XmlDocument::parse(
         juce::File(juce::String(TEST_FIXTURE_DIR)).getChildFile("actual-vst3-0.2-state.xml"));
@@ -134,8 +134,52 @@ int main() {
     migrated.getStateInformation(migratedState);
     auto migrationXml =
         juce::AudioProcessor::getXmlFromBinary(migratedState.getData(), int(migratedState.getSize()));
-    CHECK(migrationXml->getIntAttribute("schema") == 3);
+    CHECK(migrationXml->getIntAttribute("schema") == 4);
     CHECK(migrationXml->getChildByName("CALIBRATION")->getBoolAttribute("needsRelearn"));
+    NEAR(migrated.parameters.getRawParameterValue("sf_dynamics")->load(), 0, .000001);
+    auto old03 = juce::XmlDocument::parse(
+        juce::File(juce::String(TEST_FIXTURE_DIR)).getChildFile("actual-vst3-0.3-state.xml"));
+    CHECK(old03 != nullptr);
+    for (auto *child : old03->getChildIterator())
+        if (child->getStringAttribute("id") == "sf_warmth")
+            child->setAttribute("value", 99.);
+    juce::MemoryBlock state03;
+    juce::AudioProcessor::copyXmlToBinary(*old03, state03);
+    migrated.setStateInformation(state03.getData(), int(state03.getSize()));
+    migrated.serviceAnalysis();
+    CHECK(migrated.learnStatus() == stromfinal::LearnStatus::relearn);
+    NEAR(migrated.parameters.getRawParameterValue("sf_warmth")->load(), 99, .00001);
+    NEAR(migrated.parameters.getRawParameterValue("sf_dynamics")->load(), 0, .00001);
+    // Old automation is accepted on its retained ID but has absolutely no audio effect.
+    StromfinalProcessor compatibility;
+    set(compatibility, "sf_enhance", 0);
+    set(compatibility, "sf_dynamics", 0);
+    set(compatibility, "sf_warmth", 100);
+    compatibility.prepareToPlay(48000, 512);
+    juce::AudioBuffer<float> dry(2, 512);
+    dry.clear();
+    dry.setSample(0, 0, .2f);
+    dry.setSample(1, 0, .1f);
+    compatibility.processBlock(dry, midi);
+    CHECK(dry.getSample(0, 0) == .2f && dry.getSample(1, 0) == .1f);
+    CHECK(!compatibility.parameters.getParameter("sf_warmth")->isAutomatable());
+    StromfinalProcessor factory;
+    factory.prepareToPlay(48000, 512);
+    factory.serviceAnalysis();
+    for (int block = 0; block < 1200; ++block) {
+        juce::AudioBuffer<float> signal(2, 512);
+        for (int i = 0; i < 512; ++i) {
+            float x = float(.2 * std::sin((block * 512 + i) * .15) * (1 + .2 * std::sin(block * .01)));
+            signal.setSample(0, i, x);
+            signal.setSample(1, i, x * .9f);
+        }
+        factory.processBlock(signal, midi);
+        if (block % 8 == 0)
+            factory.serviceAnalysis();
+    }
+    factory.serviceAnalysis();
+    CHECK(factory.calibration().learned && factory.calibration().automatic);
+    CHECK(factory.engine.reduction() > 0); // Usable without an explicit LEARN command.
     auto broken = state;
     broken[0] = 0;
     q.setStateInformation(broken.getData(), int(broken.getSize()));
@@ -161,7 +205,8 @@ int main() {
     CHECK(q.learnStatus() == stromfinal::LearnStatus::cancelled);
     q.command(StromfinalProcessor::reset);
     q.serviceAnalysis();
-    CHECK(q.learnStatus() == stromfinal::LearnStatus::ready);
+    CHECK(q.learnStatus() == stromfinal::LearnStatus::ready ||
+          q.learnStatus() == stromfinal::LearnStatus::automatic);
     std::unique_ptr<juce::AudioProcessorEditor> editor(q.createEditor());
     auto *actual = static_cast<StromfinalEditor *>(editor.get());
     for (int percent : {75, 100, 125, 150, 200}) {

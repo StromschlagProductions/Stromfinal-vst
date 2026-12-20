@@ -20,3 +20,5 @@
 - Fulda / Beethoven bleibt (O) EFF Open Audio License v1.0; keine Gleichsetzung mit der Lizenz anderer Aufnahmen.
 
 Vollständige Quellen, Künstler, Lizenzlinks/-texte, Originalmetadaten, Revisions-IDs und SHA256 in Tests/fixtures/corpus03 und den Audioarchiven. Verschiedene Lizenzaufnahmen bleiben getrennte Audiodateien. Die Audio-Zusammenstellung ändert weder ihre Lizenzen noch die AGPL der Software. Historische 0.2-DSP-Kopien sind ausschließlich interne AGPL-Diagnose-/Referenzwerkzeuge und werden nicht in den ausgelieferten VST3-Prozessor eingebunden.
+
+Die Orchesterquellen und Lizenzen aus Tests/fixtures/corpus03 werden für v0.4 unverändert weiterverwendet. Historische Diagnosequellen unter tools/history03 sind Referenzmaterial und werden nicht in den ausgelieferten VST3-Prozessor eingebunden. Aktuelle Vergleichsverarbeitung und konstante Lautheitsanpassung werden als Änderungen gekennzeichnet.

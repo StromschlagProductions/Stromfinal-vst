@@ -66,7 +66,6 @@ Feature fixture(unsigned session, double seconds, double level = 0.1) {
     f.peak = level * 2;
     f.inputEnergy = f.outputEnergy = f.energy;
     f.detectorPower = f.energy * 0.7;
-    f.warmthEnergy = f.energy * 0.8;
     for (std::size_t b = 0; b < spectrumBands; ++b)
         f.bands[b] = f.energy * gain(-12 - double(b) * 2);
     return f;
@@ -131,7 +130,7 @@ int main() {
             late = g.gr();
     }
     CHECK(early < late);
-    CHECK(late > 4 && late < 6);
+    CHECK(late > 5 && late < 8);
     double before = g.gr();
     for (int i = 0; i < 24000; ++i)
         g.tick(0, 0, -18, 1);
@@ -139,7 +138,7 @@ int main() {
     std::cout << "PASS 2:1 curve, soft knee, attack and programme release\n";
     {
         Engine e;
-        e.prepare(48000, 0.7, 0);
+        e.prepare(48000, 0, 0.7);
         double l[512]{}, r[512]{};
         double *p[]{l, r};
         for (int b = 0; b < 100; ++b) {
@@ -191,7 +190,7 @@ int main() {
     }
     std::cout << "PASS smoothing, silence and nonfinite recovery\n";
     Learner learner;
-    learner.start();
+    learner.start(false);
     for (int i = 0; i < 300; ++i)
         learner.accept(fixture(learner.session, (i + 1) * 0.1, i < 100 ? 0.015 : (i < 200 ? 0.08 : 0.3)));
     if (learner.isActive())
@@ -201,13 +200,13 @@ int main() {
     CHECK(learner.calibration.dynamicRange > 20);
     CHECK(learner.calibration.threshold >= -95);
     auto saved = learner.calibration;
-    learner.start();
+    learner.start(false);
     for (int i = 0; i < 10; ++i)
         learner.accept(fixture(learner.session, (i + 1) * 0.1));
     CHECK(!learner.finish());
     CHECK(learner.status == LearnStatus::insufficient);
     NEAR(learner.calibration.threshold, saved.threshold, 0);
-    learner.start();
+    learner.start(false);
     for (int i = 0; i < 300; ++i) {
         auto f = fixture(learner.session, (i + 1) * 0.1);
         f.clipped = 1;
@@ -217,19 +216,19 @@ int main() {
         CHECK(!learner.finish());
     CHECK(learner.status == LearnStatus::clipped);
     NEAR(learner.calibration.threshold, saved.threshold, 0);
-    learner.start();
+    learner.start(false);
     for (int i = 0; i < 601; ++i) {
         auto f = fixture(learner.session, (i + 1) * 0.1, 0);
         learner.accept(f);
     }
     CHECK(learner.status == LearnStatus::insufficient);
-    learner.start();
+    learner.start(false);
     learner.cancel();
     CHECK(learner.status == LearnStatus::cancelled);
     NEAR(learner.calibration.threshold, saved.threshold, 0);
     learner.reset();
     CHECK(!learner.calibration.learned);
-    learner.start();
+    learner.start(false);
     for (int i = 0; i < 100; ++i)
         learner.accept(fixture(learner.session, (i + 1) * 0.1));
     CHECK(learner.finish());
@@ -237,6 +236,14 @@ int main() {
     for (auto q : learner.calibration.eq) {
         CHECK(q == 0);
     }
+    Learner startup;
+    startup.start(true, true);
+    for (int i = 0; i < 700; ++i)
+        startup.accept(fixture(startup.session, .1 * (i + 1), 0));
+    CHECK(startup.isActive());
+    for (int i = 700; i < 820; ++i)
+        startup.accept(fixture(startup.session, .1 * (i + 1), .1));
+    CHECK(startup.calibration.learned && startup.calibration.automatic);
     Calibration bad;
     bad.eq[0] = 5;
     CHECK(!bad.valid());
@@ -248,7 +255,7 @@ int main() {
         Engine e;
         Learner learner;
         e.prepare(48000, 0.5, 0.2);
-        learner.start();
+        learner.start(false);
         Target t;
         t.learning = true;
         t.session = learner.session;

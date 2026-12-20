@@ -47,18 +47,18 @@ class StromfinalProcessor final : public juce::AudioProcessor, private juce::Thr
     void run() override;
     template <class T> void process(juce::AudioBuffer<T> &b, bool hostBypass = false) {
         juce::ScopedNoDenormals denormals;
-        engine.setParameters(enhance->load() * 0.01, warmth->load() * 0.01, output->load(),
+        engine.setParameters(enhance->load() * 0.01, dynamics->load() * 0.01, output->load(),
                              hostBypass || bypass->load() > 0.5f);
         engine.process(b.getArrayOfWritePointers(), b.getNumChannels(), b.getNumSamples());
     }
     std::atomic<float> *enhance = nullptr;
-    std::atomic<float> *warmth = nullptr;
+    std::atomic<float> *dynamics = nullptr;
     std::atomic<float> *output = nullptr;
     std::atomic<float> *bypass = nullptr;
     mutable juce::CriticalSection analysisLock;
     stromfinal::Learner learner;
     unsigned revision = 1;
-    bool pending = true;
+    bool pending = true, allowBootstrap = true;
     std::atomic<int> requested{0}, status{0}, uiWidth{660};
     std::atomic<float> progress{0};
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(StromfinalProcessor)

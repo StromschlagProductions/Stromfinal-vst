@@ -48,9 +48,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: Stromfinal-0.3-DEV-Windows-x64
+          name: Stromfinal-0.4-DEV-Windows-x64
           path: |
-            downloads/Stromfinal-0.3-DEV-*.zip
+            downloads/Stromfinal-0.4-DEV-*.zip
             downloads/SHA256SUMS-0.3.txt
             windows-tests.txt
             docs/Stromfinal-*.png
@@ -89,7 +89,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: Stromfinal-0.3-DEV-Linux-validation
+          name: Stromfinal-0.4-DEV-Linux-validation
           path: |
             linux-tests.txt
             docs/validation/linux-pluginval/
@@ -105,5 +105,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: Stromfinal-0.3-DEV-Sanitizers
+          name: Stromfinal-0.4-DEV-Sanitizers
           path: sanitizers.txt

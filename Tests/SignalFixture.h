@@ -65,7 +65,7 @@ inline stromfinal::Calibration learn(const Stereo &s, double e = 0.5, double w =
     auto engine = std::make_unique<stromfinal::Engine>();
     stromfinal::Learner learner;
     engine->prepare(s.rate, e, w);
-    learner.start();
+    learner.start(false);
     stromfinal::Target t;
     t.learning = true;
     t.session = learner.session;
@@ -88,6 +88,7 @@ inline stromfinal::Calibration learn(const Stereo &s, double e = 0.5, double w =
 }
 struct Render {
     Stereo output;
+    std::vector<stromfinal::Meter> trace;
     double meanGr = 0, maxGr = 0;
     std::array<double, stromfinal::eqBands> meanEq{};
 };
@@ -118,6 +119,8 @@ inline Render render(const Stereo &input, const stromfinal::Calibration &calibra
         while (engine->meters.pop(meter)) {
             if (index >= warmup) {
                 ++meterCount;
+                result.maxGr = std::max(result.maxGr, double(meter.gr));
+                result.trace.push_back(meter);
                 for (std::size_t j = 0; j < result.meanEq.size(); ++j)
                     result.meanEq[j] += meter.eq[j];
             }
@@ -128,7 +131,7 @@ inline Render render(const Stereo &input, const stromfinal::Calibration &calibra
                 result.output.left[offset + std::size_t(i)] = l[i];
                 result.output.right[offset + std::size_t(i)] = r[i];
             }
-            result.meanGr += engine->reduction() * n;
+            result.meanGr += engine->meanReduction(n) * n;
             result.maxGr = std::max(result.maxGr, engine->reduction());
         }
     }
