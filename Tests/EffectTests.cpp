@@ -93,6 +93,19 @@ int main() {
         narrow.left[i] = narrow.right[i] = .1 * std::sin(2 * pi * 1000 * i / 48000.);
     for (double v : fixture::learn(narrow).eq)
         CHECK(v == 0);
+    auto orchestra = fixture::readRaw(std::string(TEST_FIXTURE_DIR) + "/orchestra-reference.f32");
+    ToneFilter perturbL, perturbR;
+    perturbL.prepare(48000, 330);
+    perturbR.prepare(48000, 330);
+    perturbL.set(8, .7, Shape::bell);
+    perturbR.set(8, .7, Shape::bell);
+    for (std::size_t i = 0; i < orchestra.left.size(); ++i) {
+        orchestra.left[i] = perturbL.tick(orchestra.left[i]) * .5;
+        orchestra.right[i] = perturbR.tick(orchestra.right[i]) * .5;
+    }
+    auto known = fixture::learn(orchestra);
+    CHECK(known.learned);
+    CHECK(known.eq[1] < -1);
     // Turning EQ off is exact even after an active curve has built filter history.
     auto e = std::make_unique<Engine>();
     e->prepare(48000, 1, 0);

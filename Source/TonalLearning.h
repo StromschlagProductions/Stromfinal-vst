@@ -20,17 +20,19 @@ inline std::array<double, eqBands> tonalProposal(const std::vector<Feature> &fra
         std::array<std::vector<double>, 2> contrast, support;
         for (const auto &f : frames) {
             std::array<double, spectrumBands> spectrum{};
-            double largest = -160;
+            double largest = -160, filterPower = 0, largestPower = 0;
             for (std::size_t b = 0; b < spectrumBands; ++b) {
                 spectrum[b] = 10 * std::log10(std::max(f.bands[b], 1e-24) / std::max(f.energy, 1e-24));
                 largest = std::max(largest, spectrum[b]);
+                filterPower += f.bands[b];
+                largestPower = std::max(largestPower, f.bands[b]);
             }
             // Avoid "filling in" the missing spectrum of a solo/narrow-band source.
             int occupied = 0;
             for (auto v : spectrum)
                 if (v > largest - 24)
                     ++occupied;
-            if (occupied < 18 || largest > -5)
+            if (occupied < 18 || largestPower > .28 * filterPower)
                 continue;
             double sx = 0, sy = 0, sxx = 0, sxy = 0, n = 0, centre = 0, cn = 0;
             for (std::size_t b = 0; b < spectrumBands; ++b) {
