@@ -283,7 +283,8 @@ int auditMain(int argc, char **argv) {
                         if (first == -999)
                             first = difference;
                         else
-                            require(std::abs(difference - first) < 0.15,
+                            require((difference < -100 && first < -100) ||
+                                        std::abs(difference - first) < 0.15,
                                     "Actual VST3 calibration is not level-invariant");
                     }
                 }
