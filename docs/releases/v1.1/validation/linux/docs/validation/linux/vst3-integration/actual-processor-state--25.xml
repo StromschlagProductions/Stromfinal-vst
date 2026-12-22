@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<STROMFINAL_STATE schema="6" diagnosticLearnStatus="2" diagnosticLearnProgress="1.0"
+                  uiW="660">
+  <PARAM id="sf_bypass" value="0.0"/>
+  <PARAM id="sf_dynamics" value="0.0"/>
+  <PARAM id="sf_enhance" value="0.0"/>
+  <PARAM id="sf_loudness" value="0.0"/>
+  <PARAM id="sf_output" value="0.0"/>
+  <PARAM id="sf_style" value="0.0"/>
+  <PARAM id="sf_warmth" value="20.0"/>
+  <CALIBRATION architecture="5" depth="2.0" detectedStyle="1" trim0="0.0" trim1="0.0"
+               trim2="0.0" trim3="0.0" trim4="0.0" found0="0.0" found1="0.0"
+               found2="0.0" found3="0.0" found4="0.0" found5="0.0" needsRelearn="0"
+               learned="1" automatic="0" makeup0="0.0" makeup1="0.4839768037350775"
+               makeup2="1.168121244161399" makeup3="2.075907361739013" makeup4="3.230875954065313"
+               eq0="0.0" eq1="0.0" eq2="0.0" eq3="0.0" eq4="0.0" eq5="0.0" band0="-19.41276247441602"
+               band1="-17.22019609448819" band2="-14.76585641975368" band3="-11.8617908462231"
+               band4="-8.147633991544801" band5="-3.21777842362103" band6="-1.510901455052991"
+               band7="-6.177961276929016" band8="-8.729534926782172" band9="-7.49235502901017"
+               band10="-10.34017108348629" band11="-13.19172806702829" band12="-15.67135393576736"
+               band13="-17.16125979297455" band14="-15.38970561583897" band15="-15.11072692903724"
+               band16="-18.91434044371835" band17="-19.57502249652701" band18="-17.71277415593207"
+               band19="-21.49358553699093" band20="-25.07111259342986" band21="-26.87923414867223"
+               band22="-25.73702069814623" band23="-25.75194333865362" band24="-30.11153424230029"
+               band25="-33.23651998563426" band26="-35.0736748965658" band27="-34.05391605084091"
+               band28="-34.30873260932336" band29="-39.91459123940009" band30="-44.35681003772545"
+               band31="-49.41173068312904" group0="-1.345614912846833" group1="-6.685764761762663"
+               group2="-13.6423535727964" group3="-20.98090912506169" group4="-32.95144495401875"
+               group5="-36.49806124542087" threshold="-38.20302470453145" makeup="3.230875954065313"
+               inputP10="-34.79699660308003" inputP50="-33.71747705923849" inputP70="-33.23500052822529"
+               inputP90="-32.94436492045074" detectorP10="-35.02150128098823"
+               detectorP50="-34.04165887192052" detectorP70="-33.47760673231556"
+               detectorP90="-33.20302470453145" crest="7.162624163095456" dynamicRange="1.852631682629294"
+               correlation="0.9872451290220194" sideRatio="0.008864432427454978"
+               seconds="8.0"/>
+</STROMFINAL_STATE>

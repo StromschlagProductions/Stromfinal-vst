@@ -1,0 +1,47 @@
+{
+  "product": "Stromfinal",
+  "version": "1.1.0",
+  "public_version": "1.1",
+  "channel": "stable",
+  "release_tag": "v1.1",
+  "build_commit": "2579d8e5c8e29a3e85ddb590f9aa85b216deba98",
+  "tested_code_commit": "2579d8e5c8e29a3e85ddb590f9aa85b216deba98",
+  "source_commit": "2579d8e5c8e29a3e85ddb590f9aa85b216deba98",
+  "release_commit": "2579d8e5c8e29a3e85ddb590f9aa85b216deba98",
+  "windows_plugin_sha256": "f05339e65b592d7dda43445ee61e358fba6c2a82883c86a7867c0bb15e4d975a",
+  "windows_binary_sha256": "f05339e65b592d7dda43445ee61e358fba6c2a82883c86a7867c0bb15e4d975a",
+  "accepted_commit": "37fe08a8ef907814fc813af3320d2b45453a7262",
+  "accepted_branch": "dev/1.1",
+  "accepted_frozen_sources": {
+    "Source/LiveSeries.h": "a0e4128cc45106920d07adc5f2b45e6c6cecef511db9ff03451eb1db59f7a299",
+    "Source/EditorGeometry.h": "ef20b45de8b6b5b212ca059936718608b66f698b6a712f257c802778db0e4491",
+    "Source/ProductTypography.cpp": "7d285aa831895e8897647c36c251333a94737364a5a76bc008ee588dc9aa2cc8",
+    "Source/ProductTypography.h": "4a70264ac964a7c563ee1ee413565b5a5dec3945b08360ebaaeee34a6a2fdacc",
+    "Source/GlueGeometry.h": "0e0741c8893f66bb779e95d12924bc805d925fc4c0da1b45cc751772d7d7bfc8"
+  },
+  "vst3_cids": [
+    "ABCDEF019182FAEB5374726D5374666E",
+    "ABCDEF011234ABCD5374726D5374666E"
+  ],
+  "juce_commit": "f72bad64d29715216226685810c5196bd0d79d77",
+  "product_font": {
+    "family": "Selawik",
+    "style": "Bold",
+    "embedded": true,
+    "sha256": "f0db5e174a90e0956ad7d2844bdca1d5e6da92ec65b2c04e57ba9b180668c904"
+  },
+  "validation_run": "https://github.com/StromschlagProductions/Stromfinal-vst/actions/runs/51101363301",
+  "windows_tests": "passed",
+  "windows_pluginval_strictness": 8,
+  "official_release": true,
+  "windows_zip_layout": "bundle-only with legal notices inside Resources/Licenses",
+  "manual_acceptance": "The owner approved the new sound in a listening comparison rendered from his own orchestral recording and authorized the release; no Studio One session is asserted.",
+  "gui_version": "v1.1",
+  "numeric_version": "1.1.0",
+  "build_platform": "Windows-2025Server-10.0.26100-SP0",
+  "created_utc": "2026-12-22T16:01:17.317575+00:00",
+  "stromclip_final_reference_tag": "v1.0",
+  "stromclip_final_reference_commit": "1dbd5a908664a2178f76e49331c991c08dc03e85",
+  "calibration_architecture": 5,
+  "product_font_sha256": "f0db5e174a90e0956ad7d2844bdca1d5e6da92ec65b2c04e57ba9b180668c904"
+}
