@@ -90,9 +90,13 @@ int main() {
     NEAR(q.parameters.getRawParameterValue("sf_output")->load(), -4, 0.001f);
     NEAR(q.parameters.getRawParameterValue("sf_enhance")->load(), 42, 0.001f);
     NEAR(q.parameters.getRawParameterValue("sf_loudness")->load(), 35, 0.001f);
-    CHECK(q.calibration().polish.eq == p.calibration().polish.eq &&
-          q.calibration().polish.trim == p.calibration().polish.trim &&
-          q.calibration().polish.loudness == p.calibration().polish.loudness);
+    // Saved as decimal text, like the values below: equal up to the last digit.
+    for (std::size_t j = 0; j < stromfinal::Polish::filters; ++j)
+        NEAR(q.calibration().polish.eq[j], p.calibration().polish.eq[j], 1e-10);
+    for (std::size_t j = 0; j < 5; ++j)
+        NEAR(q.calibration().polish.trim[j], p.calibration().polish.trim[j], 1e-10);
+    NEAR(q.calibration().polish.side, p.calibration().polish.side, 1e-10);
+    NEAR(q.calibration().polish.loudness, p.calibration().polish.loudness, 1e-10);
     CHECK(q.editorWidth() == 825);
     CHECK(q.calibration().valid());
     CHECK(q.calibration().learned);

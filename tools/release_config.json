@@ -35,7 +35,7 @@
     "Tests/DSPTests.cpp": "ee440b3a99868580c8bf5f8761443933801bbf8af35071252bd925e31444fccd",
     "Tests/EffectTests.cpp": "17646531875ae390915abe41a5592a22632ca004ad8ad7b35eb07000654862be",
     "Tests/LegacyIntegrity.cpp": "d2b32c9e05d71e8dc675eeba7201b9ea917c70e81e34d69a8ab1f96e17023543",
-    "Tests/ProcessorTests.cpp": "612cdc65ee05d6dd3a57ac8b5ec33acd7ce695828d00c7b75b58ce1cad4bca6d",
+    "Tests/ProcessorTests.cpp": "d51890463ff14523869b5c08c7b979b4475d5d814a7d91178d6e190e7b0227b6",
     "Tests/Release11Tests.cpp": "976099090e3cb70866ed6b8ad85365dcac40b8090634e6921417dcd1a2711e7e",
     "Tests/SignalFixture.h": "ff3b95e5df8f6762c2eaf96a040e65f164776d9aed46a256f2a6ea6724a5f99c",
     "Tests/Test.h": "c7df9d3f6915142057a61d2bd20ace47ec8407bb691fac070beb6befc47391e4",
