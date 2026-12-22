@@ -138,6 +138,7 @@ int main() {
         a.calibration.threshold = b.calibration.threshold = -24;
         a.calibration.learned = b.calibration.learned = a.calibration.legacy = true;
         a.calibration.depth = 0;
+        a.calibration.polish = Polish::off();
         now->targets.push(a);
         old->targets.push(b);
         now->process<double>(nullptr, 0, 0);
@@ -194,7 +195,108 @@ int main() {
             CHECK(l[i] == 0);
         CHECK(std::abs(l[20]) > .4);
     }
-    // 7. The real orchestral reference is recognised and stays recognised with sensible corrections.
+    // 7. The three sound controls do what their names say, on real music, at any level and without delay.
+    {
+        const auto source = fixture::readRaw(std::string(TEST_FIXTURE_DIR) + "/orchestra-reference.f32");
+        struct Result {
+            double loud = 0, high = 0, mid = 0, peak = 0, makeup = 0, gr = 0;
+        };
+        auto play = [&](double level, double e, double d, double lo, const Calibration &c) {
+            auto engine = std::make_unique<Engine>();
+            Target t;
+            t.calibration = c;
+            t.revision = 3;
+            t.immediate = true;
+            engine->targets.push(t);
+            engine->prepare(48000, e, d, 0, false, lo);
+            std::array<SVF, 2> high, mid;
+            for (auto &f : high)
+                f.prepare(48000, 5000);
+            for (auto &f : mid)
+                f.prepare(48000, 700, 1);
+            Result r;
+            const std::size_t n = std::min<std::size_t>(source.left.size(), 48000 * 30);
+            for (std::size_t i = 0; i < n; ++i) {
+                double x = level * source.left[i], y = level * source.right[i], *p[]{&x, &y};
+                engine->process(p, 2, 1);
+                r.peak = std::max({r.peak, std::abs(x), std::abs(y)});
+                if (i < 48000 * 6)
+                    continue;
+                const double h = high[0].tick(x)[2], g = high[1].tick(y)[2], m = mid[0].tick(x)[1],
+                             k = mid[1].tick(y)[1];
+                r.high += h * h + g * g;
+                r.mid += m * m + k * k;
+                r.loud += x * x + y * y;
+                Meter meter;
+                while (engine->meters.pop(meter)) {
+                    r.makeup = std::max(r.makeup, double(meter.makeupDb));
+                    r.gr = std::max(r.gr, double(meter.gr));
+                }
+            }
+            return r;
+        };
+        auto ratio = [](double a, double b) { return 10 * std::log10(a / b); };
+        for (double level : {.25, 1.}) {
+            auto scaled = source;
+            for (auto *channel : {&scaled.left, &scaled.right})
+                for (auto &v : *channel)
+                    v *= level;
+            const auto c = fixture::learn(scaled);
+            CHECK(c.learned && c.polish.valid());
+            const auto dry = play(level, 0, 0, 0, c), tone = play(level, 1, 0, 0, c), half = play(level, .5, 0, 0, c),
+                       dense = play(level, 0, 1, 0, c), loud = play(level, 0, 0, 1, c), all = play(level, 1, 1, 1, c);
+            std::cout << "ENHANCE high " << ratio(tone.high, dry.high) << " / half " << ratio(half.high, dry.high)
+                      << " dB, level " << ratio(tone.loud, dry.loud) << " | DYNAMICS GR " << dense.gr << " make-up "
+                      << dense.makeup << " level " << ratio(dense.loud, dry.loud) << " | LOUDNESS "
+                      << ratio(loud.loud, dry.loud) << " | all " << ratio(all.loud, dry.loud) << " peak "
+                      << db(all.peak) << "\n";
+            CHECK(ratio(tone.high, dry.high) > 5 && ratio(half.high, dry.high) > 2);
+            CHECK(std::abs(ratio(tone.loud, dry.loud)) < 3);
+            CHECK(dense.gr > 2 && dense.makeup > 1);
+            CHECK(std::abs(ratio(dense.loud, dry.loud)) < 2);
+            CHECK(ratio(loud.loud, dry.loud) > 2.5);
+            CHECK(all.peak <= gain(PeakProtect::ceilingDb));
+        }
+        // Noise in pauses gets the static gains of the chain, never an additional lift.
+        auto quiet = std::make_unique<Engine>();
+        quiet->prepare(48000, 1, 1, 0, false, 1);
+        double worst = 0;
+        std::mt19937 rng(4);
+        std::uniform_real_distribution<double> hiss(-1e-4, 1e-4);
+        for (int i = 0; i < 48000 * 20; ++i) {
+            const double music = i < 48000 * 5 ? .3 * std::sin(i * .05) : 0;
+            double x = music + hiss(rng), y = music + hiss(rng), *p[]{&x, &y};
+            quiet->process(p, 2, 1);
+            if (i > 48000 * 7)
+                worst = std::max({worst, std::abs(x), std::abs(y)});
+        }
+        std::cout << "pause noise raised by " << db(worst / 1e-4) << " dB peak" << std::endl;
+        CHECK(db(worst / 1e-4) < 28); // all controls at 100 %
+        // Switching every control off again is exact even with filter history.
+        auto off = std::make_unique<Engine>();
+        off->prepare(48000, 1, 1, 0, false, 1);
+        for (int i = 0; i < 48000; ++i) {
+            const double s = .4 * std::sin(i * .07) + .2 * std::sin(i * .9);
+            double x = s, y = .5 * s, *p[]{&x, &y};
+            if (i == 24000)
+                off->setParameters(0, 0, 0, false, 0);
+            off->process(p, 2, 1);
+            if (i > 36000)
+                CHECK(x == s && y == .5 * s);
+        }
+        // Every sample rate stays finite and bounded.
+        for (double rate : {8000., 22050., 44100., 192000.}) {
+            auto any = std::make_unique<Engine>();
+            any->prepare(rate, 1, 1, 6, false, 1);
+            std::uniform_real_distribution<double> wild(-1.2, 1.2);
+            for (int i = 0; i < 60000; ++i) {
+                double x = i % 9000 < 4000 ? wild(rng) : 0, y = -x, *p[]{&x, &y};
+                any->process(p, 2, 1);
+                CHECK(std::isfinite(x) && std::isfinite(y) && std::abs(x) < 1 && std::abs(y) < 1);
+            }
+        }
+    }
+    // 8. The real orchestral reference is recognised and stays recognised with sensible corrections.
     {
         const auto c =
             fixture::learn(fixture::readRaw(std::string(TEST_FIXTURE_DIR) + "/orchestra-reference.f32"));

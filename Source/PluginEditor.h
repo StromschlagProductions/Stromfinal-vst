@@ -29,11 +29,11 @@ class StromfinalEditor final : public juce::AudioProcessorEditor, private juce::
     StromfinalProcessor &processor;
     live::Look look;
     Content content{*this};
-    juce::Slider enhance, dynamics, output;
+    juce::Slider enhance, dynamics, loudness, output;
     juce::ComboBox style;
     std::unique_ptr<juce::AudioProcessorValueTreeState::ComboBoxAttachment> styleAttachment;
     juce::TextButton learn{"LEARN MIX"}, cancel{"CANCEL"}, reset{"RESET"}, compare{"BYPASS"};
-    std::array<std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment>, 3> attachments;
+    std::array<std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment>, 4> attachments;
     std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> bypassAttachment;
     juce::TooltipWindow tips{this, 600};
     juce::Image logo;

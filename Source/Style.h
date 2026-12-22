@@ -167,6 +167,50 @@ inline TonalPlan planFor(const Bands &measured, Style style) {
     }
     return plan;
 }
+// What ENHANCE adds beyond the correction, and how far LOUDNESS may drive. Bright, bassy or already wide
+// recordings get less of the same, dull or narrow ones more.
+inline Polish polishFor(const Calibration &c, Style style) {
+    if (c.legacy)
+        return Polish::off();
+    constexpr std::array<double, 6> amount{1, 1, .85, .9, .8, .5};
+    const double a = amount[std::size_t(style)];
+    const auto &found = c.deviation;
+    Polish p;
+    p.eq[0] = 2.2 * a * std::clamp(.85 - .1 * found[0], .2, 1.1);
+    p.eq[1] = -1.8 * a;
+    p.eq[2] = 3.6 * a * std::clamp(1.03 - .07 * .5 * (found[3] + found[4]), .3, 1.15) -
+              .3 * std::max(0., .5 * (c.eq[3] + c.eq[4]));
+    p.eq[3] = 5.5 * a * std::clamp(.8 - .09 * found[5], .25, 1.15) - .4 * std::max(0., c.eq[5]);
+    p.eq[2] = std::max(0., p.eq[2]);
+    p.eq[3] = std::max(0., p.eq[3]);
+    p.warmth = .4 * a;
+    p.shine = .75 * a * std::clamp(1 - .05 * std::max(0., found[4]), .4, 1.);
+    p.side = style == Style::speech ? 0 : std::clamp(1.8 + 9 * (.33 - c.sideRatio), 0., 2.6);
+    // Aim for a dense, still breathing level: much for quiet recordings, little for finished masters.
+    p.loudness = c.learned ? std::clamp(-12.5 - c.inputP90, 3., 9.) : 4;
+    const Bands level = c.learned ? c.bandReference : targetFor(style == Style::automatic ? Style::orchestral : style);
+    std::array<ToneFilter, Polish::filters> filters;
+    for (int step = 1; step <= 4; ++step) {
+        const double e = double(step) / 4;
+        for (std::size_t j = 0; j < Polish::filters; ++j) {
+            filters[j].prepare(48000, Polish::hz[j]);
+            filters[j].set(p.eq[j] * e, Polish::q[j],
+                           j == 0 ? Shape::lowShelf : j == 1 ? Shape::bell : Shape::highShelf);
+        }
+        double before = 0, after = 0;
+        for (std::size_t b = 0; b < spectrumBands; ++b) {
+            const double power = std::pow(10., (level[b] + loudnessWeight(bandHz[b])) / 10);
+            double m = 1;
+            for (auto &f : filters)
+                m *= f.magnitude(48000, bandHz[b]);
+            before += power;
+            after += power * m * m;
+        }
+        const double wide = 1 + c.sideRatio * (gain(2 * p.side * e) - 1); // power of the widened sides
+        p.trim[std::size_t(step)] = std::clamp(-10 * std::log10(after / before * wide), -8., 0.);
+    }
+    return p;
+}
 // Percussion, bass and treble evidence decide between the styles; speech is recognised by its syllabic,
 // broadband level movement. Deliberately simple and always overridable by choosing a style.
 struct StyleEvidence {

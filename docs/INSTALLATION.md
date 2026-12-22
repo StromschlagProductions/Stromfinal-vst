@@ -1,7 +1,10 @@
-# Stromfinal 1.0 · Windows-Installation
+# Stromfinal 1.1 · Installation (Windows)
 
-Das [Windows-x64-VST3-Paket](https://github.com/StromschlagProductions/Stromfinal-vst/releases/download/v1.0/Stromfinal-v1.0-Windows-x64-VST3.zip) enthält den vollständigen Ordner **Stromfinal.vst3**. Vor dem Austausch DAW schließen, Projekt und bisheriges Bundle sichern. Diesen gesamten Ordner nach `C:\Program Files\Common Files\VST3\` kopieren; keine innere DLL einzeln installieren. Keine zweite umbenannte Kopie mit derselben ID anlegen.
+1. DAW schließen. Projekt und bisherigen Ordner `Stromfinal.vst3` sichern.
+2. [ZIP laden](https://github.com/StromschlagProductions/Stromfinal-vst/releases/download/v1.1/Stromfinal-v1.1-Windows-x64-VST3.zip) und entpacken.
+3. Den ganzen Ordner `Stromfinal.vst3` nach `C:\Program Files\Common Files\VST3` kopieren und den alten ersetzen. Keine umbenannte Zweitkopie daneben legen.
+4. DAW neu starten oder Plugins neu scannen. In der Fußzeile steht **v1.1**.
 
-Host neu starten oder neu scannen. Hersteller **Stromschlag Audio**, Produkt **Stromfinal**, Versionsanzeige **v1.0**. Statische MSVC-Laufzeit; kein separates Redistributable erforderlich. Entfernung durch Löschen ausschließlich dieses Bundle-Ordners bei geschlossenem Host.
+Es wird nichts weiter benötigt. Zum Entfernen den Ordner bei geschlossener DAW löschen. Lizenzen liegen im Plugin-Ordner unter `Contents/Resources/Licenses`.
 
-[Upgrade und Zustandskompatibilität](UPGRADE.md). Originale IDs, Parameter, Standardwerte und gespeicherte Fenstergröße bleiben erhalten. Die praktische Abnahme des angegebenen Entwicklungsstands wurde durch den Nutzer bestätigt; für das offizielle Release werden automatisierte native Tests erneut ausgeführt.
+[Upgrade und ältere Projekte](UPGRADE.md)

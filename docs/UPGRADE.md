@@ -1,5 +1,9 @@
-# Stromfinal 1.0 · Upgrade und Zustand
+# Stromfinal 1.1 · Upgrade
 
-Gegenüber dem abgenommenen **dev/0.4** bleiben DSP, fünf technische Parameter-IDs, Kalibrierungsarchitektur 4 und deren Zustandsverhalten unverändert. Aktuelle 0.4-Profile bleiben nutzbar. Beim Laden älterer Schema-1/2/3-Zustände gilt weiterhin **RELEARN MIX**; DYNAMICS beginnt dabei bei 0 %. Die alte WARMTH-ID bleibt stillgelegt und wirkungslos und wird niemals auf DYNAMICS umgeleitet. Ältere ENHANCE-Automation hat die bereits dokumentierte geänderte Bedeutung gegenüber 0.3. Die bestehende Migration wird nicht erweitert oder verändert. Vollständige Details: [Migration](MIGRATION.md).
+- **Projekte aus 1.0 mit gelerntem Profil** behalten ihren Klang: gleicher EQ, gleiche Kompression, LOUDNESS auf 0. Neu ist nur der Spitzenschutz ab −2 dBFS. Die Anzeige weist darauf hin. Erst **LEARN MIX** schaltet auf den neuen Klang um.
+- **Projekte, die vor Abschluss der Analyse gespeichert wurden**, analysieren nach dem Laden weiter und nutzen gleich den neuen Klang. LOUDNESS steht auf 0.
+- **Projekte aus Entwicklungsversionen vor 0.4** verlangen wie bisher ein neues LEARN.
+- **Neue Instanzen** starten mit ENHANCE 50 %, DYNAMICS 50 %, LOUDNESS 30 %.
+- Mit 1.1 gespeicherte Einstellungen kann 1.0 nicht laden. Deshalb vorher Projekt und alten Plugin-Ordner sichern.
 
-Vor dem Austausch DAW schließen, Projekt und vollständigen bisherigen Bundle-Ordner sichern. Gleiche Plugin-/Hersteller-/VST3-IDs: keine parallelen umbenannten Kopien installieren. Host neu einlesen; Fußzeile v1.0. Frühere Klangstände bleiben in ihren historischen Branches und Downloads verfügbar.
+Plugin-Kennung und alle bisherigen Automationen bleiben erhalten; STYLE und LOUDNESS sind hinten angehängt. Einzelheiten: [MIGRATION.md](MIGRATION.md).

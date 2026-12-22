@@ -51,7 +51,7 @@ class StromfinalProcessor final : public juce::AudioProcessor, private juce::Thr
     template <class T> void process(juce::AudioBuffer<T> &b, bool hostBypass = false) {
         juce::ScopedNoDenormals denormals;
         engine.setParameters(enhance->load() * 0.01, dynamics->load() * 0.01, output->load(),
-                             hostBypass || bypass->load() > 0.5f);
+                             hostBypass || bypass->load() > 0.5f, loudness->load() * 0.01);
         engine.process(b.getArrayOfWritePointers(), b.getNumChannels(), b.getNumSamples());
     }
     std::atomic<float> *enhance = nullptr;
@@ -59,6 +59,7 @@ class StromfinalProcessor final : public juce::AudioProcessor, private juce::Thr
     std::atomic<float> *output = nullptr;
     std::atomic<float> *bypass = nullptr;
     std::atomic<float> *style = nullptr;
+    std::atomic<float> *loudness = nullptr;
     mutable juce::CriticalSection analysisLock;
     stromfinal::Learner learner;
     unsigned revision = 1;

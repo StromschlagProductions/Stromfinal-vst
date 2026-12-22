@@ -1,33 +1,35 @@
-# Stromfinal v1.0 · Technik
+# Stromfinal 1.1 · Technik
 
-## Zwei unabhängig dosierte Funktionen
+Signalweg: Eingang → Korrektur-EQ → Veredelung (ENHANCE) → Buskompression, Bandverdichtung und Make-up (DYNAMICS) → Lautheitsstufe (LOUDNESS) → OUTPUT → Spitzenschutz. Alles kausal und Sample für Sample: kein Lookahead, keine Verzögerung, minimalphasige Filter. Stehen ENHANCE, DYNAMICS, LOUDNESS und OUTPUT auf 0, ist der Ausgang bitgleich mit dem Eingang.
 
-Eingang → ENHANCE-EQ → DYNAMICS/British Glue → OUTPUT. Identische EQ-Filter links/rechts, identischer Kompressionsgain auf beiden Kanälen. Kein Stereo-Enhancer, kein Bass-Mono, keine absichtliche Nichtlinearität. 0 Samples Transportlatenz und Hostmeldung; kein Lookahead, Signal-Delay oder Linear-Phase-Filter. Die separate 100-ms-Analyse puffert keine Hauptsignalausgabe.
+## Analyse
 
-Der **pre-EQ-Detektor** greift denselben Roh-Eingang ab wie die Lernstatistik: 80-Hz-Sidechain-HP je Kanal, maximumgekoppelte Leistung, 3-ms-RMS-Glättung. Eine EQ-Änderung verändert damit nicht die Detektorverteilung oder die angezeigte GR. Das ist eine bewusste Feed-forward-Referenz: breitbandige Gain Reduction wird auf das nachfolgend EQ-bearbeitete Hauptsignal angewendet. Keine zweite abweichende Lern-Sidechain.
+32 logarithmische Bänder von 35 Hz bis 18 kHz in 100-ms-Fenstern, dazu Pegel, Detektorpegel und Seitenanteil. Material unter −50 dBFS RMS und Stellen mehr als 20 dB unter dem Mittel zählen nicht. Die Automatik übernimmt nach 8 s Musik ein erstes Profil und verfeinert es bei 20, 40 und 60 s. LEARN MIX endet bei gleichmäßigem Material nach 8 s, sonst spätestens nach 30 s Musik oder 60 s insgesamt. Einzelne Übersteuerungen verwerfen die Analyse nicht.
 
-## Materialrelativer EQ statt fester Orchester-Zielverteilung
+## STYLE und Korrektur-EQ
 
-32 logarithmische konstante-Q-Analysefilter, 35–18.000 Hz, analysieren das unbearbeitete Material. Keine sechs absoluten Gruppen-Sollenergien aus 0.2. Für jede der sechs breiten Filtermitten wird pro Analysefenster die lokale logarithmische Spektralform betrachtet: Zentrum ±0,38 Oktaven; lokale Gerade aus Nachbarn in 0,75–1,8 Oktaven Abstand. Die Gerade erhält den örtlichen spektralen Grundabfall. Ein linearer Tilt in logarithmischer Frequenz hat daher Null-Korrektur; „dunkel“ wird nicht automatisch „zu dunkel“.
+Jeder Stil hat einen Zielverlauf mit Toleranzbereich (`Source/Style.h`). ORCHESTRAL beruht auf gemessenen Orchesteraufnahmen, etwas geöffnet; ACOUSTIC, POP und ROCK auf veröffentlichten Langzeitspektren; SPEECH auf gemessenen Sprechern. Das sind Arbeitsziele, keine Definition von gutem Klang. AUTO unterscheidet nach Schlaganteil, Pegelbewegung, Bass und Höhen; ROCK wählt AUTO nicht.
 
-Die Abweichungen werden getrennt für untere/obere Hälfte der Eingangsenergieverteilung robust durch Mediane zusammengefasst. Nur gleiche Vorzeichen in beiden Populationen werden übernommen; die kleinere Abweichung bestimmt die Stärke. Mindestens 75 % der gültigen Fenster müssen dasselbe Vorzeichen unterstützen. Weniger als 18 innerhalb von 24 dB belegte Analysebänder oder ein einzelnes Band mit mehr als 28 % der summierten Filterbankenergie führen zur Zurückhaltung bei schmalbandigen/solistischen Quellen. Keine lautheitsgewichtete Dominanz des Tutti.
+Sechs Filter (110, 330, 1.050, 2.900, 6.200, 10.000 Hz) bringen das Spektrum in den Bereich, höchstens +6/−7 dB je Band und 8 dB gesamt. Innerhalb des Bereichs keine Korrektur. Fehlende Register und Soloquellen werden nicht aufgefüllt.
 
-Toleranz: 2 dB bei Bells, bewusst weite 6 dB an den natürlichen spektralen Rändern. Danach 55 % des verbleibenden Kontrasts, maximal ±2,5 dB je Bell bzw. ±1,5 dB je Shelf. Anhebungen benötigen vorhandene Energie (mindestens −28 dB relativ zum Eingang im Zentrum in beiden Populationen). Die zusammengesetzte vorgeschlagene Kurve wird auf ungefähr ±3,5 dB begrenzt. Kein Mindestgain. Ziel ist eine vorsichtige Glättung beständiger breiter Kontraste; fehlende Instrumente werden nicht rekonstruiert.
+## Veredelung
 
-Minimum-Phase-TPT-SVF: Low Shelf 110 Hz, Bells 330/1.050/2.900/6.200 Hz, High Shelf 10.000 Hz. ENHANCE multipliziert die Ziele mit `e*(0.8+0.2*e)`. Kalibrierungswechsel 500 ms geglättet, Makro 60 ms, Koeffizienten alle 32 Samples. Die GUI berechnet den Frequenzgang aus denselben tatsächlich angewandten Gainwerten, Formen und Q-Werten; kein dekorativer Vorschau-EQ.
+Bei 100 % und mittlerem Material: Tiefen +1,9 dB (90 Hz), Mulm −1,8 dB (330 Hz), Präsenz +3,6 dB (ab 2,6 kHz), Höhen +4,4 dB (ab 8 kHz). Obertöne zweiter und dritter Ordnung aus 70–220 Hz und 2,2–6,5 kHz, pegelunabhängig dosiert. Seitensignal oberhalb 450 Hz bis +2,6 dB. Die Beträge richten sich nach dem gelernten Profil: Helles, Bassreiches und bereits Breites bekommt weniger. Ein fester, aus dem Spektrum berechneter Ausgleich hält die Lautheit ungefähr gleich.
 
-**Begründung und Grenze:** Eine universelle Spektralverteilung für natürliche Orchestrierung ist nicht begründbar. Der neue Ansatz erhält den lokalen Grundtrend, benötigt zeitliche und pegelbezogene Übereinstimmung und toleriert natürliche Randabfälle. Dennoch ist ein beständiger Kontrast allein kein Beweis eines musikalischen Fehlers. Der Algorithmus ist eine offen dokumentierte Bearbeitungshypothese. Er wird mit drei realen Aufnahmen und bekannten kontrollierten EQ-Veränderungen geprüft; erst die Anwenderpräferenz entscheidet über den Nutzen. Nicht alle Instrumentationswechsel werden automatisch als solche erkannt. ENHANCE 0 % bleibt ein gültiger Kandidat.
+## DYNAMICS
 
-## British Glue
+- **British Glue:** 2:1, 3 dB Knie, 30 ms Ansprechzeit, programmabhängiges Zurücklaufen 100–600 ms, Detektor vor dem EQ mit 80-Hz-Hochpass. Schwelle fest auf P90 des Detektors minus 5 dB, ab 20 % Reglerweg bis 2 dB tiefer.
+- **Bandverdichtung:** drei Bänder (Trennung 180 Hz und 2,5 kHz), geregelt relativ zum eigenen Pegel der letzten Sekunden: bis −8 dB bei Spitzen, bis +5 dB bei leisen Details. Der große Bogen bleibt. Ausklänge und Rauschen werden nicht zusätzlich angehoben. Umgesetzt mit Shelf-Filtern, daher ohne Phasendrehung im Ruhezustand.
+- **Make-up:** Mittelwert der tatsächlichen Absenkung über rund 4 s, nach Leistung gewichtet, höchstens 12 dB je Stufe. Er folgt der Absenkung, nicht dem Pegel: In Pausen steigt nichts an. Die Nadel zeigt Glue und Bandverdichtung zusammen.
 
-2:1, weiches 3-dB-Knee, 30-ms-GR-Attack, programmabhängiges Release zwischen 100 und 600 ms. P90 der tatsächlich gemessenen Detektorfenster minus 5 dB bestimmt den festen Arbeitspunkt, begrenzt auf −95…0 dBFS. Bei typischen dichten P90-Stellen ergeben sich damit ungefähr 2,5 dB statische Voll-Kompression; höhere Transienten ermöglichen mehrere dB darüber. Kein pauschales 3-dB-Limit, keine Mindest-GR, kein Threshold-Nachführen im Betrieb. Eine rein technische 36-dB-Sicherheitsgrenze liegt weit außerhalb des musikalischen Regelbereichs.
+## LOUDNESS und Spitzenschutz
 
-DYNAMICS dosiert den dB-Kompressionsanteil mit `d*(0.8+0.2*d)` (0/21,25/45/71,25/100 %). Der Threshold bleibt beim Drehen fest. Werk-Threshold −26 dBFS; einmaliges Startlernen passt ihn ohne Bedienpflicht an reale Pegel an. Kompression bei unrepräsentativem Lernen kann unpassend sein; eine neue repräsentative Lernpassage ist dafür vorgesehen.
+Anhebung bei 100 % zwischen 3 und 9 dB, abhängig vom gelernten Pegel. Dahinter ein kurzer Pegelregler und eine sofort greifende, weiche Decke bei −1 dBFS. Am Ausgang der Spitzenschutz: Knie −2 dBFS, Samplespitzen unter −0,5 dBFS. Ohne Vorausschau lassen sich Spitzen zwischen den Samples nicht sicher begrenzen; bei sehr hellem Material wurden mit allen Reglern auf 100 % bis +2 dBTP gemessen. Kein Ersatz für einen True-Peak-Limiter.
 
-Eine fünfpunktige feste Makeup-Kurve (D0/25/50/75/100) wird aus den aufgezeichneten 100-ms-Detektorenergien und der Attack-/Release-Hüllkurve als Schätzung des Leistungsverlusts berechnet. 85 % der geschätzten Kompensation, maximal 8 dB, da Zwischenpeaks und musikalische Hüllkurve nicht exakt aus 100-ms-Werten rekonstruierbar sind. Interpolation folgt DYNAMICS; Profilwechsel 1 s geglättet. Kein laufendes Angleichen musikalischer Phrasen, keine automatische Eingangsverstärkung. Lautheit und Ausgangsspitzen werden separat gemessen. Hördateien erhalten einen zusätzlichen dokumentierten konstanten Offline-LUFS-Abgleich; dieses Verfahren ist kein Teil des Plugins.
+## Messwerte
 
-## Lernen und Echtzeit
+Orchesterausschnitt, −13,9 LUFS, alle Regler 100 %: −10,5 LUFS, Lautheitsumfang 5,6 → 3,0 LU, Höhen um 6 kHz +8,5 dB, um 13 kHz +12 dB. 21 weitere Aufnahmen (Orchester, Klavier, Pop, Elektronik, Sprache): ENHANCE allein ändert die Lautheit meist um weniger als 1 dB, im Einzelfall um 2 dB; DYNAMICS allein um −1,1 bis +1,4 dB.
 
-Nur die Eingangsfilterbank, der gemeinsame Detektor und feste SPSC-Queues laufen im Audio-Callback. Statistik, Mediane und Zielberechnung erfolgen im Worker. Keine Audio-Callback-Allokation oder Worker-Sperre im Hauptsignal. Vorberechnete Ziele werden blockweise übernommen und sampleweise geglättet. Repräsentative frühe Daten können ab 8 s automatisch fertig werden, wenn beide Zeithälften im Median-Detektorpegel weniger als 2 dB und mittleren Spektralmerkmal weniger als 3 dB auseinanderliegen. Sonst 30 s gültige Daten, maximal 60 s inkl. Stille. FINISH ab 3 s. Clipping/ungültige Werte/zu kurze oder stille Analyse ersetzt kein gültiges Profil.
+## Projekte
 
-Neues Gerät ohne Profil: einmaliges AUTO ANALYSING (wartet bei Stille auch länger als 60 s auf Nutzsignal), anschließend eingefrorenes AUTO CALIBRATED. Kein permanentes Neu-Lernen. Alte Architektur: RELEARN MIX und kein automatisches Umdeuten des Profils. Zustände: Schema und Architektur 4. Details in MIGRATION.md.
+Schema 6, Kalibrierungsarchitektur 5. Gelernte v1.0-Profile bleiben bis zum nächsten LEARN samplegleich, unterhalb des Spitzenschutzes. Gespeicherte Profile gelten ab dem ersten Block. Einzelheiten in [MIGRATION.md](MIGRATION.md).

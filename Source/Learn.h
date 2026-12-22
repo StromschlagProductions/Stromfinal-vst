@@ -129,6 +129,7 @@ class Learner {
         c.eq = plan.eq;
         c.trimCurve = plan.trim;
         c.deviation = plan.deviation;
+        c.polish = polishFor(c, resolved(style, c));
     }
     bool evaluate() {
         // Single overs or a few broken blocks must not waste the analysis; mostly broken input does.
@@ -188,6 +189,8 @@ class Learner {
         c.detectorP90 = quantile(detectors, 0.9);
         c.threshold = std::clamp(c.detectorP90 - 5., -95., 0.);
         c.detectedStyle = int(detectStyle(evidenceFor(frames, c.bandReference)));
+        // sideRatio is known only now; the polish depends on it.
+        c.sideRatio = std::clamp(side / double(used.size()), 0., 1.);
         applyPlan(c);
         // A fixed predicted power compensation at five macro positions, never an AGC.
         // Replay the actual detector distribution with the same 30/100..600-ms envelope.
@@ -206,7 +209,7 @@ class Learner {
                 after += f.energy * gain(-2 * reduction * amount);
             }
             c.makeupCurve[std::size_t(step)] =
-                std::clamp(.95 * 10 * std::log10(std::max(before, 1e-24) / std::max(after, 1e-24)), 0., 8.);
+                std::clamp(10 * std::log10(std::max(before, 1e-24) / std::max(after, 1e-24)), 0., 8.);
         }
         for (std::size_t j = 1; j < c.makeupCurve.size(); ++j)
             c.makeupCurve[j] = std::max(c.makeupCurve[j], c.makeupCurve[j - 1]);
@@ -214,7 +217,6 @@ class Learner {
         c.makeup = c.makeupCurve[4];
         c.crest = std::clamp(crest / n, 0., 80.);
         c.correlation = std::clamp(correlation / n, -1., 1.);
-        c.sideRatio = std::clamp(side / n, 0., 1.);
         c.dynamicRange = c.inputP90 - c.inputP10;
         if (!c.valid())
             return false;

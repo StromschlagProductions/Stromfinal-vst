@@ -1,6 +1,7 @@
-// Stromfinal v0.4 DEV — AGPL-3.0-only
+// Stromfinal 1.1 — AGPL-3.0-only
 #pragma once
 #include "DspBasics.h"
+#include "Finish.h"
 namespace stromfinal {
 constexpr std::size_t spectrumBands = 32, eqBands = 6;
 constexpr std::array<double, eqBands> eqHz{110, 330, 1050, 2900, 6200, 10000};
@@ -99,8 +100,9 @@ struct Calibration {
     std::array<double, 5> makeupCurve{0, .6, 1.3, 2.2, 3.2}; // factory estimate until something is learned
     std::array<double, 5> trimCurve{};                       // static EQ loudness compensation
     std::array<double, eqBands> deviation{};                 // finding shown to the user
-    double depth = 6; // extra threshold depth in the upper DYNAMICS range; 0 for v1.0 profiles
+    double depth = 2; // extra threshold depth in the upper DYNAMICS range; 0 for v1.0 profiles
     int detectedStyle = 0;
+    Polish polish{}; // derived from this profile, not stored
     bool legacy = false; // learned by v1.0: EQ and compression stay unchanged until the next LEARN
     double threshold = -23, makeup = 0, inputP10 = -38, inputP50 = -26, inputP70 = -24, inputP90 = -19;
     double detectorP10 = -40, detectorP50 = -28, detectorP70 = -24, detectorP90 = -20;
@@ -116,6 +118,8 @@ struct Calibration {
         for (double x : deviation)
             if (!std::isfinite(x) || std::abs(x) > 200)
                 return false;
+        if (!polish.valid())
+            return false;
         if (!(depth >= 0 && depth <= 10) || detectedStyle < 0 || detectedStyle > 5)
             return false;
         for (double x : makeupCurve)
@@ -154,6 +158,7 @@ struct Feature {
 struct Meter {
     std::array<float, spectrumBands> spectrum{};
     std::array<float, eqBands> eq{};
+    std::array<float, Polish::filters> polish{};
     std::array<float, 2> peak{}, inputPeak{};
     float inputRms = -120, detectorDb = -120, threshold = -18, makeupDb = 0, gr = 0, limit = 0;
     unsigned appliedRevision = 0;
@@ -216,6 +221,26 @@ class BritishGlue {
         return tickPower(direct.tick(l, r), threshold, amount);
     }
     double gr() const noexcept { return applied; }
+    double full() const noexcept { return reduction; } // at 100 %, independent of the control
+};
+// Gives back what the compression takes, averaged over a few seconds and weighted by power. It follows the
+// reduction, never the level: quiet passages stay quiet and nothing rises in pauses. The averages are kept
+// for the 100 % setting, so turning DYNAMICS has its full make-up at once.
+class MakeUp {
+    double c = 0, weight = 0, lost = 0;
+
+  public:
+    static constexpr double limit = 12;
+    void prepare(double sr, double expected) noexcept {
+        c = pole(4000, sr);
+        weight = 1e-7; // the learned estimate counts until music has been heard
+        lost = expected * weight;
+    }
+    void tick(double power, double reduction) noexcept {
+        weight = c * weight + (1 - c) * power;
+        lost = c * lost + (1 - c) * power * reduction;
+    }
+    double value() const noexcept { return weight > 1e-20 ? std::clamp(lost / weight, -4., limit) : 0; }
 };
 inline double makeupAt(const std::array<double, 5> &values, double amount) noexcept {
     double pos = std::clamp(amount, 0., 1.) * 4;
@@ -239,6 +264,18 @@ class Engine {
     std::array<Smooth, 5> makeupSmooth{}, trimSmooth{};
     Smooth depth;
     PeakProtect protect;
+    Harmonics warmth, shine;
+    Density density;
+    MakeUp glueMakeup, densityMakeup;
+    double shownMakeup = 0;
+    Loudness loud;
+    std::array<std::array<ToneFilter, Polish::filters>, 2> polishFilters{};
+    std::array<std::array<ToneFilter, 2>, 2> densityFilters{};
+    ToneFilter width;
+    Polish polish{}; // glides to current.polish
+    std::array<double, Polish::filters> appliedPolish{};
+    double polishGlide = 0;
+    Smooth loudness;
     double frameLimit = 0;
     std::array<double, eqBands> appliedEq{};
     std::array<double, 6> recentGroups{-10, -6, -6, -10, -17, -24};
@@ -250,11 +287,39 @@ class Engine {
     std::array<double, 2> peak{}, inputPeak{};
 
   public:
+  private:
+    static Shape polishShape(std::size_t i) noexcept {
+        return i == 0 ? Shape::lowShelf : i == 1 ? Shape::bell : Shape::highShelf;
+    }
+    void setPolish(double e) noexcept {
+        for (std::size_t j = 0; j < Polish::filters; ++j) {
+            appliedPolish[j] = polish.eq[j] * e;
+            for (auto &channel : polishFilters)
+                channel[j].set(appliedPolish[j], Polish::q[j], polishShape(j));
+        }
+        width.set(polish.side * e, .70710678, Shape::highShelf);
+    }
+    void glidePolish(double c) noexcept {
+        const auto &t = current.polish;
+        auto move = [c](double &v, double to) { v = to + c * (v - to); };
+        for (std::size_t j = 0; j < Polish::filters; ++j)
+            move(polish.eq[j], t.eq[j]);
+        for (std::size_t j = 0; j < 5; ++j)
+            move(polish.trim[j], t.trim[j]);
+        move(polish.warmth, t.warmth);
+        move(polish.shine, t.shine);
+        move(polish.side, t.side);
+        move(polish.density, t.density);
+        move(polish.loudness, t.loudness);
+    }
+
+  public:
     Queue<Feature, 1024> features;
     Queue<Meter, 64> meters;
     Queue<Target, 16> targets;
     std::atomic<unsigned> droppedFeatures{0};
-    void prepare(double rate, double e = 0.5, double d = 0.5, double o = 0, bool by = false) noexcept {
+    void prepare(double rate, double e = 0.5, double d = 0.5, double o = 0, bool by = false,
+                 double lo = 0) noexcept {
         sr = std::clamp(rate, 8000., 384000.);
         frameSamples = unsigned(sr * 0.1);
         frameCount = controlCount = 0;
@@ -281,6 +346,27 @@ class Engine {
             trimSmooth[j].prepare(sr, 500, current.trimCurve[j]);
         depth.prepare(sr, 1000, current.depth);
         protect.prepare(sr);
+        warmth.prepare(sr, 70, 220, 110);
+        shine.prepare(sr, 2200, 6500, 5500);
+        density.prepare(sr);
+        glueMakeup.prepare(sr, current.makeupCurve[4]);
+        densityMakeup.prepare(sr, 0);
+        shownMakeup = 0;
+        loud.prepare(sr);
+        for (auto &channel : polishFilters)
+            for (std::size_t j = 0; j < Polish::filters; ++j)
+                channel[j].prepare(sr, Polish::hz[j]);
+        for (auto &channel : densityFilters) {
+            channel[0].prepare(sr, 180);
+            channel[1].prepare(sr, 2500);
+            channel[0].set(0, .70710678, Shape::lowShelf);
+            channel[1].set(0, .70710678, Shape::highShelf);
+        }
+        width.prepare(sr, 450);
+        polishGlide = std::exp(-32 / (.4 * sr));
+        polish = current.polish;
+        setPolish(e);
+        loudness.prepare(sr, 60, lo);
         frameLimit = 0;
         detector.prepare(sr);
         glue.prepare(sr);
@@ -290,7 +376,8 @@ class Engine {
         bypass.prepare(sr, 10, by ? 1 : 0);
         threshold.prepare(sr, 1000, current.threshold);
     }
-    void setParameters(double e, double d, double o, bool by) noexcept {
+    void setParameters(double e, double d, double o, bool by, double lo = 0) noexcept {
+        loudness.set(std::clamp(lo, 0., 1.));
         enhance.set(std::clamp(e, 0., 1.));
         dynamics.set(std::clamp(d, 0., 1.));
         output.set(std::clamp(o, -24., 24.));
@@ -316,6 +403,8 @@ class Engine {
                     trimSmooth[j].set(current.trimCurve[j]);
                 depth.set(current.depth);
                 if (t.immediate) {
+                    polish = current.polish;
+                    glueMakeup.prepare(sr, current.makeupCurve[4]);
                     threshold.settle();
                     depth.settle();
                     for (auto &s : eqSmooth)
@@ -373,11 +462,25 @@ class Engine {
                 for (auto &channel : eqFilters)
                     for (std::size_t b = 0; b < eqBands; ++b)
                         channel[b].set(appliedEq[b], eqQ[b], shapeFor(b));
+                glidePolish(polishGlide);
+                setPolish(e);
             }
             double yl = l, yr = r;
             for (std::size_t b = 0; b < eqBands; ++b) {
                 yl = eqFilters[0][b].tick(yl);
                 yr = eqFilters[1][b].tick(yr);
+            }
+            const double warm = polish.warmth * e, bright = polish.shine * e;
+            for (std::size_t j = 0; j < Polish::filters; ++j) {
+                yl = polishFilters[0][j].tick(yl);
+                yr = polishFilters[1][j].tick(yr);
+            }
+            yl += warmth.tick(0, l, warm, .7 * warm) + shine.tick(0, l, .6 * bright, bright);
+            yr += warmth.tick(1, r, warm, .7 * warm) + shine.tick(1, r, .6 * bright, bright);
+            const double middle = .5 * (yl + yr), difference = width.tick(.5 * (yl - yr));
+            if (polish.side > 0) {
+                yl = middle + difference;
+                yr = middle - difference;
             }
             if (e == 0) {
                 yl = l;
@@ -390,21 +493,51 @@ class Engine {
             for (std::size_t j = 0; j < 5; ++j)
                 trimValues[j] = trimSmooth[j].next();
             double comp = glue.tickPower(power, th, glueAmount(d)) *
-                          gain(makeupAt(makeupValues, d) + makeupAt(trimValues, e));
+                          gain((current.legacy ? makeupAt(makeupValues, d) : 0) + makeupAt(trimValues, e) +
+                               makeupAt(polish.trim, e));
             blockGr += glue.gr() * (1 - by);
-            frameGr = std::max(frameGr, glue.gr() * (1 - by));
             yl *= comp;
             yr *= comp;
+            glueMakeup.tick(power, glue.full());
+            const double learnedMakeup = makeupAt(makeupValues, d);
+            const double glueBack = current.legacy ? 0 : glueAmount(d) * glueMakeup.value();
+            density.tick(yl, yr, d * polish.density);
+            if ((controlCount & 15) == 0)
+                for (auto &channel : densityFilters) {
+                    channel[0].set(density.gainDb[0] - density.gainDb[1], .70710678, Shape::lowShelf);
+                    channel[1].set(density.gainDb[2] - density.gainDb[1], .70710678, Shape::highShelf);
+                }
+            const double dl = densityFilters[0][1].tick(densityFilters[0][0].tick(yl)),
+                         dr = densityFilters[1][1].tick(densityFilters[1][0].tick(yr));
+            if (d > 0 && polish.density > 0) {
+                const double body = gain(density.gainDb[1]);
+                yl = dl * body;
+                yr = dr * body;
+            }
+            // The needle shows everything DYNAMICS takes away at this moment.
+            frameGr = std::max(frameGr, (glue.gr() + std::max(0., -d * polish.density * density.full())) * (1 - by));
+            densityMakeup.tick(density.weight(), -density.full());
+            const double densityBack = d * polish.density * densityMakeup.value();
+            shownMakeup = current.legacy ? learnedMakeup : glueBack + densityBack;
+            const double back = gain(glueBack + densityBack);
+            yl *= back;
+            yr *= back;
+            const double lo = loudness.next();
+            const double drive = gain(lo * polish.loudness);
+            const double push = loud.tick(std::max(std::abs(yl), std::abs(yr)) * drive);
+            const double pushed = 1 - std::min(1., 25 * lo) * (1 - push);
+            yl *= drive * pushed;
+            yr *= drive * pushed;
             double og = gain(o);
             yl *= og;
             yr *= og;
             // Fades in over the first percent of any control, so the neutral setting stays bit exact.
-            const double use = std::min(1., 25 * std::max({e, d, std::abs(o) / 24}));
+            const double use = std::min(1., 25 * std::max({e, d, lo, std::abs(o) / 24}));
             const double limiter = 1 - use * (1 - protect.tick(std::max(std::abs(yl), std::abs(yr))));
-            frameLimit = std::max(frameLimit, use > 0 && by < 1 ? protect.reductionDb() : 0.);
+            frameLimit = std::max(frameLimit, use > 0 && by < 1 ? protect.reductionDb() - db(pushed) : 0.);
             yl = yl * limiter * (1 - by) + l * by;
             yr = yr * limiter * (1 - by) + r * by;
-            if ((e == 0 && d == 0 && o == 0) || by == 1) {
+            if ((e == 0 && d == 0 && lo == 0 && o == 0) || by == 1) {
                 yl = l;
                 yr = r;
             }
@@ -437,6 +570,8 @@ class Engine {
                         recentGroups[g] = 10 * std::log10(std::max(groups[g], 1e-24) / std::max(all, 1e-24));
                 for (std::size_t b = 0; b < eqBands; ++b)
                     m.eq[b] = float(appliedEq[b] * (1 - by));
+                for (std::size_t j = 0; j < Polish::filters; ++j)
+                    m.polish[j] = float(appliedPolish[j] * (1 - by));
                 m.peak = {float(peak[0]), float(peak[1])};
                 m.inputPeak = {float(inputPeak[0]), float(inputPeak[1])};
                 m.inputRms = float(10 * std::log10(std::max(feature.energy, 1e-24)));
@@ -445,7 +580,7 @@ class Engine {
                 frameLimit = 0;
                 m.clipped = std::max(peak[0], peak[1]) >= 1;
                 m.threshold = float(th);
-                m.makeupDb = float(makeupAt(current, d));
+                m.makeupDb = float(shownMakeup * (1 - by));
                 m.detectorDb = float(10 * std::log10(std::max(feature.detectorPower, 1e-24)));
                 m.appliedRevision = revision;
                 meters.push(m);

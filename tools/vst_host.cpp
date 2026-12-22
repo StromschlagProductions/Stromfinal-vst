@@ -94,6 +94,8 @@ void macros(juce::AudioPluginInstance &p, double e, double w) {
     parameter(p, "Enhance")->setValueNotifyingHost(float(e));
     auto name = (p.getPluginDescription().version.startsWith("0.4") || p.getPluginDescription().version.startsWith("1.")) ? "Dynamics" : "Warmth";
     parameter(p, name)->setValueNotifyingHost(float(w));
+    if (p.getPluginDescription().version.startsWith("1.1"))
+        parameter(p, "Loudness")->setValueNotifyingHost(0);
     parameter(p, "Output")->setValueNotifyingHost(0.5f);
     parameter(p, "Bypass")->setValueNotifyingHost(0);
     pump(20);

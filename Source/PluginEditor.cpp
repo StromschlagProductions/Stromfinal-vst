@@ -22,19 +22,24 @@ StromfinalEditor::StromfinalEditor(StromfinalProcessor &p) : AudioProcessorEdito
         s.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);
         s.setRotaryParameters(juce::MathConstants<float>::pi * 1.25f, juce::MathConstants<float>::pi * 2.75f,
                               true);
-        s.setTextBoxStyle(juce::Slider::TextBoxBelow, false, 134, 30);
+        s.setTextBoxStyle(juce::Slider::TextBoxBelow, false, 116, 30);
         s.setTextValueSuffix(suffix);
         s.setDoubleClickReturnValue(true, def);
     };
     setup(enhance, "Enhance",
-          "Zieht den Klang in den Zielbereich des gewählten Stils. 0 % = aus, 50 % = dezent hörbar, "
-          "100 % = deutlich. Die Lautstärke bleibt dabei etwa gleich. Doppelklick: 50 %.",
+          "Macht den Klang offener, wärmer und breiter und zieht ihn in den Zielbereich des gewählten Stils. "
+          "0 % = aus, 100 % = sehr deutlich. Die Lautstärke bleibt dabei etwa gleich. Doppelklick: 50 %.",
           50, " %");
     setup(dynamics, "Dynamics",
-          "Buskompression mit gelerntem Pegelausgleich. Greift in der oberen Hälfte kräftiger zu. "
-          "0 % = aus. Doppelklick: 50 %.",
+          "Verdichtet: laute Stellen werden gebremst, leise Details kommen nach vorn. Das MAKE-UP holt die "
+          "Lautstärke von selbst wieder zurück. 0 % = aus. Doppelklick: 50 %.",
           50, " %");
-    setup(output, "Output", "Ausgangspegel −24 bis +24 dB. Der Spitzenschutz hält Samplespitzen unter −0,5 dBFS. "
+    setup(loudness, "Loudness",
+          "Macht das Ergebnis lauter und fängt die Spitzen ab. Leise Aufnahmen werden stärker angehoben als "
+          "fertig laute. 0 % = aus. Doppelklick: 30 %.",
+          30, " %");
+    setup(output, "Output",
+          "Ausgangspegel −24 bis +24 dB. Der Spitzenschutz hält Samplespitzen unter −0,5 dBFS. "
           "Doppelklick: 0 dB.",
           0, " dB");
     attachments[0] = std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(
@@ -43,6 +48,8 @@ StromfinalEditor::StromfinalEditor(StromfinalProcessor &p) : AudioProcessorEdito
         p.parameters, "sf_dynamics", dynamics);
     attachments[2] = std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(
         p.parameters, "sf_output", output);
+    attachments[3] = std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(
+        p.parameters, "sf_loudness", loudness);
     look.setColour(juce::ComboBox::backgroundColourId, live::control);
     look.setColour(juce::ComboBox::outlineColourId, live::line);
     look.setColour(juce::ComboBox::textColourId, live::text);
@@ -110,9 +117,10 @@ void StromfinalEditor::resized() {
     content.setBounds(0, 0, 660, 804);
     content.setTransform(juce::AffineTransform::scale(scale).translated(
         (float(getWidth()) - 660 * scale) * 0.5f, (float(getHeight()) - 804 * scale) * 0.5f));
-    enhance.setBounds(34, 530, 184, 132);
-    dynamics.setBounds(238, 530, 184, 132);
-    output.setBounds(442, 530, 184, 132);
+    enhance.setBounds(27, 530, 144, 132);
+    dynamics.setBounds(181, 530, 144, 132);
+    loudness.setBounds(335, 530, 144, 132);
+    output.setBounds(489, 530, 144, 132);
     style.setBounds(178, 151, 160, 25);
     learn.setBounds(24, 746, 186, 34);
     cancel.setBounds(222, 746, 116, 34);
@@ -191,9 +199,11 @@ void StromfinalEditor::drawTonal(juce::Graphics &g) {
         live::label(g, juce::String(d), {29, int(y) - 9, 31, 18}, 12.5f, live::input,
                     juce::Justification::centredRight);
     }
-    for (int d : {9, 0, -9}) {
-        float y = plot.getCentreY() - float(d) / 9 * plot.getHeight() / 2;
-        live::label(g, juce::String(d > 0 ? "+" : "") + juce::String(d), {586, int(y) - 9, 35, 18}, 12.5f,
+    for (int d : {15, 0, -15}) {
+        float y = plot.getCentreY() - float(d) / 15 * plot.getHeight() / 2;
+        live::label(g, (d > 0 ? juce::String("+") : d < 0 ? juce::String::fromUTF8("−") : juce::String()) +
+                           juce::String(std::abs(d)),
+                    {586, int(y) - (d > 0 ? 5 : 9), 35, 18}, 12.5f,
                     live::gold);
     }
     g.saveState();
@@ -243,12 +253,24 @@ void StromfinalEditor::drawTonal(juce::Graphics &g) {
         filters[j].prepare(rate, stromfinal::eqHz[j]);
         filters[j].set(meter.eq[j], stromfinal::eqQ[j], stromfinal::shapeFor(j));
     }
+    std::array<stromfinal::ToneFilter, stromfinal::Polish::filters> polish;
+    for (std::size_t j = 0; j < polish.size(); ++j) {
+        polish[j].prepare(rate, stromfinal::Polish::hz[j]);
+        polish[j].set(meter.polish[j], stromfinal::Polish::q[j],
+                      j == 0   ? stromfinal::Shape::lowShelf
+                      : j == 1 ? stromfinal::Shape::bell
+                               : stromfinal::Shape::highShelf);
+    }
     juce::Path correction;
+    std::array<double, 511> applied{};
     for (int x = 0; x <= 510; ++x) {
         double hz = 20 * std::pow(1000., double(x) / 510), mag = 1;
         for (auto &f : filters)
             mag *= f.magnitude(rate, hz);
-        float y = plot.getCentreY() - float(stromfinal::db(mag)) / 9 * plot.getHeight() / 2;
+        for (auto &f : polish)
+            mag *= f.magnitude(rate, hz);
+        applied[std::size_t(x)] = stromfinal::db(mag);
+        float y = plot.getCentreY() - float(stromfinal::db(mag)) / 15 * plot.getHeight() / 2;
         if (x == 0)
             correction.startNewSubPath(plot.getX(), y);
         else
@@ -257,6 +279,19 @@ void StromfinalEditor::drawTonal(juce::Graphics &g) {
     g.setColour(live::gold);
     g.strokePath(correction, juce::PathStrokeType(1.8f));
     g.restoreState();
+    // The amount in plain numbers, right at the curve.
+    for (double hz : {60., 330., 1500., 9000.}) {
+        const float x = fx(hz);
+        const double d = applied[std::size_t(x - plot.getX())];
+        if (std::abs(d) < 0.45)
+            continue;
+        const float y = plot.getCentreY() - float(std::clamp(d, -13., 11.)) / 15 * plot.getHeight() / 2;
+        const auto text = (d > 0 ? juce::String("+") : juce::String::fromUTF8("−")) + juce::String(std::abs(d), 1);
+        const juce::Rectangle<int> box(int(x) - 21, int(d > 0 ? y - 19 : y + 4), 42, 16);
+        g.setColour(live::chassis.withAlpha(0.72f));
+        g.fillRoundedRectangle(box.toFloat(), 3);
+        live::label(g, text, box, 12.5f, live::gold, juce::Justification::centred, true);
+    }
     if (processor.learnStatus() == stromfinal::LearnStatus::learning ||
         processor.learnStatus() == stromfinal::LearnStatus::automatic) {
         g.setColour(live::control);
@@ -301,10 +336,15 @@ void StromfinalEditor::drawGlue(juce::Graphics &g) {
                 true);
     live::label(g, "AUTOMATIC VCA BUS COMPRESSION", {326, 364, 292, 22}, 12.5f, live::secondary,
                 juce::Justification::centredRight);
-    live::label(g, juce::String(meter.gr, 1), {434, 395, 178, 52}, 40, live::activity,
+    live::label(g, juce::String(meter.gr, 1), {434, 386, 178, 44}, 38, live::activity,
                 juce::Justification::centredRight, true);
-    live::label(g, "dB REDUCTION", {434, 451, 178, 24}, 14, live::secondary,
+    live::label(g, "dB REDUCTION", {434, 429, 178, 22}, 14, live::secondary,
                 juce::Justification::centredRight);
+    const float makeup = std::abs(meter.makeupDb) < 0.05f ? 0.f : meter.makeupDb;
+    live::label(g,
+                juce::String("MAKE-UP ") + (makeup < 0 ? juce::String::fromUTF8("−") : juce::String("+")) +
+                    juce::String(std::abs(makeup), 1) + " dB",
+                {422, 457, 190, 24}, 16, live::gold, juce::Justification::centredRight, true);
 }
 void StromfinalEditor::drawMeters(juce::Graphics &g) {
     for (int section = 0; section < 2; ++section) {
@@ -416,11 +456,12 @@ std::vector<live::Caption> StromfinalEditor::captions() const {
             {"1k", {int(fx(1000)) - 20, 306, 40, 19}, 12.5f, secondary, centre},
             {"10k", {int(fx(10000)) - 20, 306, 40, 19}, 12.5f, secondary, centre},
             {"20k Hz", {563, 306, 57, 19}, 12.5f, secondary, right},
-            {"ENHANCE", {34, 502, 184, 25}, 15, text, centre, true},
-            {"DYNAMICS", {238, 502, 184, 25}, 15, text, centre, true},
-            {"OUTPUT", {442, 502, 184, 25}, 15, text, centre, true},
+            {"ENHANCE", {27, 502, 144, 25}, 15, text, centre, true},
+            {"DYNAMICS", {181, 502, 144, 25}, 15, text, centre, true},
+            {"LOUDNESS", {335, 502, 144, 25}, 15, text, centre, true},
+            {"OUTPUT", {489, 502, 144, 25}, 15, text, centre, true},
             {"LIVE SERIES", {24, 784, 170, 20}, 12.5f, gold, juce::Justification::centredLeft, true},
-            {"v1.1 TEST", {250, 784, 160, 20}, 12.5f, secondary, centre},
+            {"v1.1", {250, 784, 160, 20}, 12.5f, secondary, centre},
             {"VST3", {520, 784, 105, 20}, 12.5f, secondary, right}};
 }
 void StromfinalEditor::paintContent(juce::Graphics &g) {
@@ -476,7 +517,7 @@ juce::StringArray StromfinalEditor::layoutProblems() const {
             if (c.bounds.intersects(labels[j].bounds))
                 issues.add("Overlapping labels: " + c.text + " / " + labels[j].text);
     }
-    std::array<const juce::Component *, 8> controls{&style,  &enhance, &dynamics, &output, &learn,
+    std::array<const juce::Component *, 9> controls{&style,  &enhance, &dynamics, &loudness, &output, &learn,
                                                     &cancel,  &reset,    &compare};
     for (std::size_t i = 0; i < controls.size(); ++i) {
         auto b = controls[i]->getBounds();

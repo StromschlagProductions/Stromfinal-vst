@@ -10,7 +10,7 @@ if juce is None:raise SystemExit('Complete JUCE source missing')
 commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()
 metadata=json.loads(re.sub(r',([\s]*[}\]])',r'\1',(bundle/'Contents/Resources/moduleinfo.json').read_text()))
 if metadata['Name']!='Stromfinal' or metadata['Version']!=version:raise SystemExit('Unexpected plugin identity')
-info={**json.loads((root/'docs/BUILDINFO.json').read_text()),'version':version,'gui_version':label,'numeric_version':version,'source_commit':commit,'build_platform':platform.platform(),'created_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'juce_commit':'f72bad64d29715216226685810c5196bd0d79d77','stromclip_final_reference_tag':'v1.0','stromclip_final_reference_commit':'1dbd5a908664a2178f76e49331c991c08dc03e85','calibration_architecture':4,'official_release':True}
+info={**json.loads((root/'docs/BUILDINFO.json').read_text()),'version':version,'gui_version':label,'numeric_version':version,'source_commit':commit,'build_platform':platform.platform(),'created_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'juce_commit':'f72bad64d29715216226685810c5196bd0d79d77','stromclip_final_reference_tag':'v1.0','stromclip_final_reference_commit':'1dbd5a908664a2178f76e49331c991c08dc03e85','calibration_architecture':5,'windows_zip_layout':'bundle-only with legal notices inside Resources/Licenses','official_release':True}
 font_hash=hashlib.sha256((root/'Assets/fonts/selawkb.ttf').read_bytes()).hexdigest()
 if font_hash!='f0db5e174a90e0956ad7d2844bdca1d5e6da92ec65b2c04e57ba9b180668c904':raise SystemExit('Unexpected product font resource')
 info['product_font_sha256']=font_hash
@@ -18,14 +18,15 @@ info['product_font_sha256']=font_hash
 def tree(z,source,target,excluded=(),skip_raw=False):
  for f in sorted(source.rglob('*')):
   if f.is_file() and not any(x in f.relative_to(source).parts for x in excluded) and not(skip_raw and f.suffix in ('.f32','.f64')):z.write(f,str(pathlib.PurePosixPath(target)/f.relative_to(source).as_posix()))
-def docs(z):
- for name in ['README.md','LICENSE','THIRD_PARTY.md']:z.write(root/name,name)
- tree(z,root/'docs','docs',('history',),True);tree(z,root/'Assets','Assets');z.write(juce/'LICENSE.md','JUCE-LICENSE.md')
- for license_file in juce.rglob('*'):
-  if license_file.is_file() and license_file.name.upper().startswith(('LICENSE','COPYING','NOTICE')):z.write(license_file,'ThirdPartyLicenses/JUCE/'+license_file.relative_to(juce).as_posix())
- if a.tests:z.write(a.tests,'validation/'+pathlib.Path(a.tests).name)
 binary=out/f'{prefix}-{a.platform}-VST3.zip'
-with zipfile.ZipFile(binary,'w',zipfile.ZIP_DEFLATED,compresslevel=7) as z:tree(z,bundle,'Stromfinal.vst3');docs(z)
+legal='Stromfinal.vst3/Contents/Resources/Licenses/'
+with zipfile.ZipFile(binary,'w',zipfile.ZIP_DEFLATED,compresslevel=7) as z:
+ # Only the complete plug-in folder; licences and the source reference live inside it.
+ tree(z,bundle,'Stromfinal.vst3')
+ for target,file in [('Stromfinal-LICENSE.txt','LICENSE'),('THIRD_PARTY.md','THIRD_PARTY.md'),('Selawik-OFL.txt','Assets/fonts/OFL.txt'),('Lucide-ISC.txt','Assets/LUCIDE-LICENSE')]:z.write(root/file,legal+target)
+ for f in sorted(juce.rglob('*')):
+  if f.is_file() and f.name.upper().startswith(('LICENSE','COPYING','NOTICE')):z.write(f,legal+'JUCE/'+f.relative_to(juce).as_posix())
+ z.writestr(legal+'Source-Reference.txt',f'Complete corresponding source, JUCE and licenses: https://github.com/StromschlagProductions/Stromfinal-vst/releases/download/{label}/{prefix}-Source.zip\nSource repository/tag: https://github.com/StromschlagProductions/Stromfinal-vst/tree/{label}\n')
 source=out/f'{prefix}-Source.zip'
 tracked=subprocess.check_output(['git','ls-files','-z'],cwd=root).decode().split('\0')
 with zipfile.ZipFile(source,'w',zipfile.ZIP_DEFLATED,compresslevel=7) as z:

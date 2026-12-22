@@ -32,6 +32,9 @@ juce::AudioProcessorValueTreeState::ParameterLayout layout() {
     for (int s = 0; s < stromfinal::styleCount; ++s)
         styles.add(stromfinal::styleName(s));
     p.add(std::make_unique<juce::AudioParameterChoice>(juce::ParameterID{"sf_style", 2}, "Style", styles, 0));
+    p.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID{"sf_loudness", 2}, "Loudness",
+                                                      juce::NormalisableRange<float>(0, 100, 0.01f), 30,
+                                                      percent));
     return p;
 }
 } // namespace
@@ -45,6 +48,7 @@ StromfinalProcessor::StromfinalProcessor()
     output = parameters.getRawParameterValue("sf_output");
     bypass = parameters.getRawParameterValue("sf_bypass");
     style = parameters.getRawParameterValue("sf_style");
+    loudness = parameters.getRawParameterValue("sf_loudness");
     setLatencySamples(0);
     startThread();
 }
@@ -53,7 +57,7 @@ StromfinalProcessor::~StromfinalProcessor() {
 }
 void StromfinalProcessor::prepareToPlay(double sr, int) {
     engine.prepare(sr, enhance->load() * 0.01, dynamics->load() * 0.01, output->load(),
-                   bypass->load() > 0.5f);
+                   bypass->load() > 0.5f, loudness->load() * 0.01);
     setLatencySamples(0);
     serviceAnalysis(); // hand a restored profile over before the first block, not 20 ms later
 }
@@ -158,7 +162,7 @@ stromfinal::Calibration StromfinalProcessor::calibration() const {
 }
 void StromfinalProcessor::getStateInformation(juce::MemoryBlock &b) {
     auto state = parameters.copyState();
-    state.setProperty("schema", 5, nullptr);
+    state.setProperty("schema", 6, nullptr);
     // Read-only diagnostics for native VST3 integration reports; ignored on restore.
     state.setProperty("diagnosticLearnStatus", int(learnStatus()), nullptr);
     state.setProperty("diagnosticLearnProgress", learnProgress(), nullptr);
@@ -212,12 +216,12 @@ void StromfinalProcessor::setStateInformation(const void *bytes, int count) {
     if (!xml || !xml->hasTagName("STROMFINAL_STATE"))
         return;
     const int schema = xml->getIntAttribute("schema", 0);
-    if (schema < 1 || schema > 5)
+    if (schema < 1 || schema > 6)
         return;
     auto state = juce::ValueTree::fromXml(*xml);
-    std::array<bool, 6> found{};
-    constexpr std::array<const char *, 6> ids{"sf_enhance", "sf_warmth",   "sf_output",
-                                              "sf_bypass",  "sf_dynamics", "sf_style"};
+    std::array<bool, 7> found{};
+    constexpr std::array<const char *, 7> ids{"sf_enhance",  "sf_warmth", "sf_output",  "sf_bypass",
+                                              "sf_dynamics", "sf_style",  "sf_loudness"};
     for (auto child : state) {
         if (child.hasType("CALIBRATION"))
             continue;
@@ -229,7 +233,7 @@ void StromfinalProcessor::setStateInformation(const void *bytes, int count) {
                 double v = stateNumber(child["value"]);
                 if (found[j] || !std::isfinite(v))
                     return;
-                if (((j < 2 || j == 4) && (v < 0 || v > 100)) || (j == 2 && (v < -24 || v > 24)) ||
+                if (((j < 2 || j == 4 || j == 6) && (v < 0 || v > 100)) || (j == 2 && (v < -24 || v > 24)) ||
                     (j == 3 && (v != 0 && v != 1)) ||
                     (j == 5 && (v < 0 || v >= stromfinal::styleCount || v != std::floor(v))))
                     return;
@@ -239,8 +243,16 @@ void StromfinalProcessor::setStateInformation(const void *bytes, int count) {
             return;
     }
     for (std::size_t j = 0; j < found.size(); ++j)
-        if (!found[j] && !(schema < 4 && j == 4) && !(schema < 5 && j == 5))
+        if (!found[j] && !(schema < 4 && j == 4) && !(schema < 5 && j == 5) && !(schema < 6 && j == 6))
             return;
+    if (schema < 6) {
+        if (found[6])
+            return;
+        juce::ValueTree loudnessState("PARAM"); // projects from before keep their level
+        loudnessState.setProperty("id", "sf_loudness", nullptr);
+        loudnessState.setProperty("value", 0., nullptr);
+        state.addChild(loudnessState, -1, nullptr);
+    }
     if (schema < 5) {
         if (found[5])
             return;
@@ -326,6 +338,12 @@ void StromfinalProcessor::setStateInformation(const void *bytes, int count) {
                 c.deviation[std::size_t(j)] = number("found" + juce::String(j));
         }
     }
+    auto restoredStyle = stromfinal::Style(0);
+    for (auto child : state)
+        if (child["id"].toString() == "sf_style")
+            restoredStyle = stromfinal::Style(int(stateNumber(child["value"])));
+    if (c.learned && c.valid())
+        c.polish = stromfinal::polishFor(c, stromfinal::Learner::resolved(restoredStyle, c));
     if (!c.valid())
         return;
     {
@@ -337,10 +355,7 @@ void StromfinalProcessor::setStateInformation(const void *bytes, int count) {
             c = {};
         learner.calibration = c;
         learner.cancel();
-        learner.style = stromfinal::Style(0);
-        for (auto child : state)
-            if (child["id"].toString() == "sf_style")
-                learner.style = stromfinal::Style(int(stateNumber(child["value"])));
+        learner.style = restoredStyle;
         immediate = true;
         learner.status = c.needsRelearn ? stromfinal::LearnStatus::relearn
                                         : (c.learned ? stromfinal::LearnStatus::calibrated
