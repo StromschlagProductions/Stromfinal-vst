@@ -1,3 +1,4 @@
+#include "SignalFixture.h"
 #include "GlueGeometry.h"
 #include "PluginEditor.h"
 #include "PluginProcessor.h"
@@ -11,7 +12,7 @@ int main() {
     CHECK(live::productFont().getTypefaceName() == "Selawik");
     StromfinalProcessor p;
     CHECK(p.getName() == "Stromfinal");
-    CHECK(p.getParameters().size() == 5);
+    CHECK(p.getParameters().size() == 6);
     CHECK(p.getBypassParameter() != nullptr);
     juce::MidiBuffer midi;
     for (double sr : {44100., 48000., 96000., 192000.})
@@ -134,7 +135,7 @@ int main() {
     migrated.getStateInformation(migratedState);
     auto migrationXml =
         juce::AudioProcessor::getXmlFromBinary(migratedState.getData(), int(migratedState.getSize()));
-    CHECK(migrationXml->getIntAttribute("schema") == 4);
+    CHECK(migrationXml->getIntAttribute("schema") == 5);
     CHECK(migrationXml->getChildByName("CALIBRATION")->getBoolAttribute("needsRelearn"));
     NEAR(migrated.parameters.getRawParameterValue("sf_dynamics")->load(), 0, .000001);
     auto old03 = juce::XmlDocument::parse(
@@ -184,7 +185,7 @@ int main() {
     broken[0] = 0;
     q.setStateInformation(broken.getData(), int(broken.getSize()));
     NEAR(q.parameters.getRawParameterValue("sf_output")->load(), -4, 0.001f);
-    for (const char *invalid : {"nan", "inf", "garbage", "1.5 trailing", "5.5"}) {
+    for (const char *invalid : {"nan", "inf", "garbage", "1.5 trailing", "8.5"}) {
         auto xml = juce::AudioProcessor::getXmlFromBinary(state.getData(), int(state.getSize()));
         CHECK(xml != nullptr);
         auto badTree = juce::ValueTree::fromXml(*xml);
@@ -197,12 +198,110 @@ int main() {
         NEAR(q.parameters.getRawParameterValue("sf_enhance")->load(), 42, 0.001f);
         NEAR(q.calibration().eq[0], p.calibration().eq[0], 1e-10);
     }
+    {
+        auto play = [&](StromfinalProcessor &x, double seconds, double level) {
+            juce::AudioBuffer<float> audio(2, 512);
+            for (int block = 0; block < int(seconds * 48000 / 512); ++block) {
+                for (int i = 0; i < 512; ++i) {
+                    const auto s = fixture::sample(double(block * 512 + i) / 48000 + 20);
+                    audio.setSample(0, i, float(level * s[0]));
+                    audio.setSample(1, i, float(level * s[1]));
+                }
+                x.processBlock(audio, midi);
+                x.serviceAnalysis();
+            }
+        };
+        // Saved before the analysis was complete: v1.0 never learned in such a project again.
+        StromfinalProcessor early;
+        early.prepareToPlay(48000, 512);
+        play(early, 2, .3);
+        CHECK(!early.calibration().learned);
+        juce::MemoryBlock premature;
+        early.getStateInformation(premature);
+        StromfinalProcessor reopened;
+        reopened.setStateInformation(premature.getData(), int(premature.getSize()));
+        reopened.prepareToPlay(48000, 512);
+        play(reopened, 10, .3);
+        CHECK(reopened.calibration().learned);
+        // STYLE is stored, restored and applied without a new analysis.
+        const auto automaticEq = p.calibration().eq;
+        StromfinalProcessor styled;
+        styled.setStateInformation(state.getData(), int(state.getSize()));
+        CHECK(styled.calibration().eq == automaticEq);
+        for (int s = 1; s < stromfinal::styleCount; ++s) {
+            set(styled, "sf_style", float(s));
+            styled.serviceAnalysis();
+            CHECK(styled.activeStyle() == s);
+            CHECK(styled.calibration().valid());
+            juce::MemoryBlock saved;
+            styled.getStateInformation(saved);
+            StromfinalProcessor again;
+            again.setStateInformation(saved.getData(), int(saved.getSize()));
+            CHECK(again.chosenStyle() == s && again.activeStyle() == s);
+            CHECK(again.calibration().eq == styled.calibration().eq);
+            CHECK(again.calibration().trimCurve == styled.calibration().trimCurve);
+        }
+        // A genuine v1.0 profile keeps its EQ, threshold and makeup until LEARN is used.
+        auto old10 = juce::XmlDocument::parse(
+            juce::File(juce::String(TEST_FIXTURE_DIR)).getChildFile("actual-1.0-state.xml"));
+        CHECK(old10 != nullptr);
+        juce::MemoryBlock state10;
+        juce::AudioProcessor::copyXmlToBinary(*old10, state10);
+        StromfinalProcessor kept;
+        kept.setStateInformation(state10.getData(), int(state10.getSize()));
+        auto stays = [&](StromfinalProcessor &x) {
+            const auto c = x.calibration();
+            const auto *was = old10->getChildByName("CALIBRATION");
+            CHECK(c.learned && c.legacy && c.depth == 0 && x.activeStyle() == 0);
+            for (std::size_t j = 0; j < stromfinal::eqBands; ++j)
+                NEAR(c.eq[j], was->getDoubleAttribute("eq" + juce::String(int(j))), 1e-12);
+            NEAR(c.threshold, was->getDoubleAttribute("threshold"), 1e-12);
+        };
+        stays(kept);
+        set(kept, "sf_style", 3);
+        kept.serviceAnalysis();
+        stays(kept);
+        juce::MemoryBlock resaved;
+        kept.getStateInformation(resaved);
+        StromfinalProcessor twice;
+        twice.setStateInformation(resaved.getData(), int(resaved.getSize()));
+        stays(twice);
+        twice.prepareToPlay(48000, 512);
+        twice.command(StromfinalProcessor::start);
+        play(twice, 12, .3);
+        CHECK(twice.calibration().learned && !twice.calibration().legacy && twice.activeStyle() == 3);
+        // A restored profile is in force with the first block.
+        StromfinalProcessor loaded, settled;
+        loaded.setStateInformation(state.getData(), int(state.getSize()));
+        loaded.prepareToPlay(48000, 512);
+        settled.setStateInformation(state.getData(), int(state.getSize()));
+        settled.prepareToPlay(48000, 512);
+        juce::AudioBuffer<float> one(2, 512);
+        one.clear();
+        for (int i = 0; i < 400; ++i)
+            settled.processBlock(one, midi);
+        settled.prepareToPlay(48000, 512);
+        for (int block = 0; block < 40; ++block) {
+            juce::AudioBuffer<float> a(2, 512), z(2, 512);
+            for (int i = 0; i < 512; ++i) {
+                const auto s = fixture::sample(double(block * 512 + i) / 48000 + 20);
+                for (int channel = 0; channel < 2; ++channel) {
+                    a.setSample(channel, i, float(.3 * s[std::size_t(channel)]));
+                    z.setSample(channel, i, float(.3 * s[std::size_t(channel)]));
+                }
+            }
+            loaded.processBlock(a, midi);
+            settled.processBlock(z, midi);
+            for (int i = 0; i < 512; ++i)
+                NEAR(a.getSample(0, i), z.getSample(0, i), 1e-4);
+        }
+    }
     q.command(StromfinalProcessor::start);
     q.serviceAnalysis();
     CHECK(q.learnStatus() == stromfinal::LearnStatus::learning);
     q.command(StromfinalProcessor::cancel);
     q.serviceAnalysis();
-    CHECK(q.learnStatus() == stromfinal::LearnStatus::cancelled);
+    CHECK(q.learnStatus() == stromfinal::LearnStatus::calibrated);
     q.command(StromfinalProcessor::reset);
     q.serviceAnalysis();
     CHECK(q.learnStatus() == stromfinal::LearnStatus::ready ||

@@ -34,6 +34,9 @@ class StromfinalProcessor final : public juce::AudioProcessor, private juce::Thr
     stromfinal::Calibration calibration() const;
     stromfinal::LearnStatus learnStatus() const noexcept { return stromfinal::LearnStatus(status.load()); }
     float learnProgress() const noexcept { return progress.load(); }
+    // Concrete style in use; with STYLE on AUTO the detected one, or 0 before anything was learned.
+    int activeStyle() const noexcept { return shownStyle.load(); }
+    int chosenStyle() const noexcept { return int(style->load() + 0.5f); }
     int editorWidth() const noexcept { return uiWidth.load(); }
     void rememberEditorWidth(int w) {
         const int next = std::clamp(w, 240, 1320);
@@ -55,11 +58,12 @@ class StromfinalProcessor final : public juce::AudioProcessor, private juce::Thr
     std::atomic<float> *dynamics = nullptr;
     std::atomic<float> *output = nullptr;
     std::atomic<float> *bypass = nullptr;
+    std::atomic<float> *style = nullptr;
     mutable juce::CriticalSection analysisLock;
     stromfinal::Learner learner;
     unsigned revision = 1;
-    bool pending = true, allowBootstrap = true;
-    std::atomic<int> requested{0}, status{0}, uiWidth{660};
+    bool pending = true, allowBootstrap = true, immediate = false;
+    std::atomic<int> requested{0}, status{0}, uiWidth{660}, shownStyle{0};
     std::atomic<float> progress{0};
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(StromfinalProcessor)
 };

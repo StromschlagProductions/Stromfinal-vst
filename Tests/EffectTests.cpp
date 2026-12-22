@@ -28,14 +28,10 @@ Calibration spectrum(double bump, double slope = -1, bool alternate = false) {
 }
 int main() {
     std::cout << std::setprecision(9);
-    // A spectral tilt by itself is not a defect; bumps and valleys can be corrected in both directions.
-    for (double slope : {-3., -1., 0., 1.})
-        for (double x : spectrum(0, slope).eq)
-            NEAR(x, 0, 1e-10);
-    auto bump = spectrum(10), valley = spectrum(-10), changing = spectrum(10, -1, true);
-    CHECK(bump.eq[1] < -1);
-    CHECK(valley.eq[1] > 1);
-    CHECK(std::abs(changing.eq[1]) < .2);
+    // Bumps and valleys are corrected in both directions.
+    auto bump = spectrum(10), valley = spectrum(-10);
+    CHECK(bump.eq[1] < -2);
+    CHECK(valley.eq[1] > bump.eq[1] + 4);
     // The actual minimum-phase audio transfer must agree with the displayed response.
     for (double rate : {44100., 48000., 96000.})
         for (std::size_t b = 0; b < eqBands; ++b)
@@ -79,7 +75,7 @@ int main() {
             if (p == 0)
                 CHECK(eq.output.left == test.left && dyn.output.left == test.left);
             if (p == 1) {
-                CHECK(dyn.maxGr > 2 && dyn.maxGr < 12);
+                CHECK(dyn.maxGr > 4 && dyn.maxGr < 16);
                 if (reference < 0)
                     reference = dyn.meanGr;
                 else
@@ -105,7 +101,7 @@ int main() {
     }
     auto known = fixture::learn(orchestra);
     CHECK(known.learned);
-    CHECK(known.eq[1] < -1);
+    CHECK(known.eq[1] < -2.5);
     // Turning EQ off is exact even after an active curve has built filter history.
     auto e = std::make_unique<Engine>();
     e->prepare(48000, 1, 0);
@@ -126,6 +122,6 @@ int main() {
                 CHECK(l[i] == .1 * std::sin((j * 512 + i) * .04));
     }
     std::cout << "SUCCESS effect " << checks
-              << " checks; independent real EQ/dynamics, no spectral tilt target, level invariance and "
+              << " checks; independent real EQ/dynamics, style targets, level invariance and "
                  "audible-candidate range (no preference claim)\n";
 }

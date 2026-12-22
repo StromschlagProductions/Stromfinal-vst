@@ -24,11 +24,14 @@ class StromfinalEditor final : public juce::AudioProcessorEditor, private juce::
     void drawGlue(juce::Graphics &);
     void drawMeters(juce::Graphics &);
     std::vector<live::Caption> captions() const;
+    juce::String finding() const;
     int fit(int) const;
     StromfinalProcessor &processor;
     live::Look look;
     Content content{*this};
     juce::Slider enhance, dynamics, output;
+    juce::ComboBox style;
+    std::unique_ptr<juce::AudioProcessorValueTreeState::ComboBoxAttachment> styleAttachment;
     juce::TextButton learn{"LEARN MIX"}, cancel{"CANCEL"}, reset{"RESET"}, compare{"BYPASS"};
     std::array<std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment>, 3> attachments;
     std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> bypassAttachment;
@@ -37,7 +40,9 @@ class StromfinalEditor final : public juce::AudioProcessorEditor, private juce::
     stromfinal::Meter meter{};
     float needle = 0, scale = 1;
     bool sizeReady = false, hasSpectrum = false;
-    int clipHold = 0, idleTicks = 0;
+    int clipHold = 0, limitHold = 0, idleTicks = 0;
+    double zoneOffset = 0;
+    bool zoneReady = false;
     juce::Rectangle<int> lastUserArea;
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(StromfinalEditor)
 };

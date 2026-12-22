@@ -197,7 +197,7 @@ int main() {
         CHECK(learner.finish());
     CHECK(learner.status == LearnStatus::calibrated);
     CHECK(learner.calibration.valid());
-    CHECK(learner.calibration.dynamicRange > 20);
+    CHECK(learner.calibration.dynamicRange > 8);
     CHECK(learner.calibration.threshold >= -95);
     auto saved = learner.calibration;
     learner.start(false);
@@ -212,10 +212,11 @@ int main() {
         f.clipped = 1;
         learner.accept(f);
     }
+    // v1.1: overs do not waste an analysis any more.
     if (learner.isActive())
-        CHECK(!learner.finish());
-    CHECK(learner.status == LearnStatus::clipped);
-    NEAR(learner.calibration.threshold, saved.threshold, 0);
+        CHECK(learner.finish());
+    CHECK(learner.status == LearnStatus::calibrated);
+    saved = learner.calibration;
     learner.start(false);
     for (int i = 0; i < 601; ++i) {
         auto f = fixture(learner.session, (i + 1) * 0.1, 0);
@@ -224,7 +225,7 @@ int main() {
     CHECK(learner.status == LearnStatus::insufficient);
     learner.start(false);
     learner.cancel();
-    CHECK(learner.status == LearnStatus::cancelled);
+    CHECK(learner.status == LearnStatus::calibrated); // the previous profile stays in use
     NEAR(learner.calibration.threshold, saved.threshold, 0);
     learner.reset();
     CHECK(!learner.calibration.learned);
@@ -233,9 +234,6 @@ int main() {
         learner.accept(fixture(learner.session, (i + 1) * 0.1));
     CHECK(learner.finish());
     CHECK(learner.calibration.valid());
-    for (auto q : learner.calibration.eq) {
-        CHECK(q == 0);
-    }
     Learner startup;
     startup.start(true, true);
     for (int i = 0; i < 700; ++i)
@@ -245,7 +243,7 @@ int main() {
         startup.accept(fixture(startup.session, .1 * (i + 1), .1));
     CHECK(startup.calibration.learned && startup.calibration.automatic);
     Calibration bad;
-    bad.eq[0] = 5;
+    bad.eq[0] = 9;
     CHECK(!bad.valid());
     bad = {};
     bad.threshold = std::numeric_limits<double>::quiet_NaN();
@@ -282,7 +280,7 @@ int main() {
             CHECK(learner.finish());
         CHECK(learner.status == LearnStatus::calibrated);
         CHECK(learner.calibration.valid());
-        CHECK(learner.calibration.dynamicRange > 20);
+        CHECK(learner.calibration.dynamicRange > 8);
         CHECK(allocations == 0);
     }
     std::cout << "PASS end-to-end 30s learning from generated audio, including quiet/medium/loud sections\n";

@@ -68,20 +68,56 @@ struct ToneFilter {
 inline Shape shapeFor(std::size_t i) noexcept {
     return i == 0 ? Shape::lowShelf : i == eqBands - 1 ? Shape::highShelf : Shape::bell;
 }
+// Zero-latency sample-peak protection of the finished signal. No lookahead; inter-sample peaks may lie
+// slightly above the ceiling. Below the knee the gain is exactly 1.
+class PeakProtect {
+    double release = 0, knee = 1, span = 0, envelope = 0, last = 1;
+
+  public:
+    static constexpr double kneeDb = -2, ceilingDb = -0.5;
+    void prepare(double sr) noexcept {
+        release = pole(60, sr);
+        knee = gain(kneeDb);
+        span = gain(ceilingDb) - knee;
+        envelope = 0;
+        last = 1;
+    }
+    double tick(double magnitude) noexcept {
+        envelope = std::max(magnitude, envelope * release);
+        if (envelope <= knee)
+            return last = 1;
+        const double over = envelope - knee;
+        return last = (knee + span * over / (over + span)) / envelope;
+    }
+    double reductionDb() const noexcept { return last >= 1 ? 0 : -db(last); }
+};
 struct Calibration {
-    static constexpr int architecture = 4;
+    static constexpr int architecture = 5; // 4 = profile learned by v1.0, kept exactly as it was
     std::array<double, eqBands> eq{};
     std::array<double, 6> groupReference{-10, -6, -6, -10, -17, -24};
     std::array<double, spectrumBands> bandReference{};
-    std::array<double, 5> makeupCurve{};
-    double threshold = -26, makeup = 0, inputP10 = -38, inputP50 = -26, inputP70 = -24, inputP90 = -19;
+    std::array<double, 5> makeupCurve{0, .6, 1.3, 2.2, 3.2}; // factory estimate until something is learned
+    std::array<double, 5> trimCurve{};                       // static EQ loudness compensation
+    std::array<double, eqBands> deviation{};                 // finding shown to the user
+    double depth = 6; // extra threshold depth in the upper DYNAMICS range; 0 for v1.0 profiles
+    int detectedStyle = 0;
+    bool legacy = false; // learned by v1.0: EQ and compression stay unchanged until the next LEARN
+    double threshold = -23, makeup = 0, inputP10 = -38, inputP50 = -26, inputP70 = -24, inputP90 = -19;
     double detectorP10 = -40, detectorP50 = -28, detectorP70 = -24, detectorP90 = -20;
     double crest = 12, dynamicRange = 0, correlation = 1, sideRatio = 0, validSeconds = 0;
     bool learned = false, needsRelearn = false, automatic = false;
     bool valid() const noexcept {
         for (double x : eq)
-            if (!std::isfinite(x) || std::abs(x) > 3.000001)
+            if (!std::isfinite(x) || std::abs(x) > 8)
                 return false;
+        for (double x : trimCurve)
+            if (!std::isfinite(x) || std::abs(x) > 4.000001)
+                return false;
+        for (double x : deviation)
+            if (!std::isfinite(x) || std::abs(x) > 200)
+                return false;
+        if (!(depth >= 0 && depth <= 10) || detectedStyle < 0 || detectedStyle > 5)
+            return false;
         for (double x : makeupCurve)
             if (!std::isfinite(x) || x < 0 || x > 8)
                 return false;
@@ -119,7 +155,7 @@ struct Meter {
     std::array<float, spectrumBands> spectrum{};
     std::array<float, eqBands> eq{};
     std::array<float, 2> peak{}, inputPeak{};
-    float inputRms = -120, detectorDb = -120, threshold = -18, makeupDb = 0, gr = 0;
+    float inputRms = -120, detectorDb = -120, threshold = -18, makeupDb = 0, gr = 0, limit = 0;
     unsigned appliedRevision = 0;
     bool clipped = false;
 };
@@ -127,6 +163,7 @@ struct Target {
     Calibration calibration{};
     unsigned revision = 0, session = 0;
     bool learning = false;
+    bool immediate = false; // restored state: start on it instead of fading in from the factory values
 };
 // The SAME physical detector feeds learning statistics and actual gain control.
 class GlueDetector {
@@ -188,6 +225,9 @@ inline double makeupAt(const std::array<double, 5> &values, double amount) noexc
 inline double makeupAt(const Calibration &c, double amount) noexcept {
     return makeupAt(c.makeupCurve, amount);
 }
+inline double depthAt(double depth, double amount) noexcept {
+    return depth * std::clamp((amount - .2) / .8, 0., 1.);
+}
 class Engine {
     double sr = 48000;
     unsigned frameSamples = 4800, frameCount = 0, controlCount = 0, revision = ~0u, session = 0;
@@ -196,7 +236,10 @@ class Engine {
     std::array<std::array<SVF, spectrumBands>, 2> analysis{};
     std::array<std::array<ToneFilter, eqBands>, 2> eqFilters{};
     std::array<Smooth, eqBands> eqSmooth{};
-    std::array<Smooth, 5> makeupSmooth{};
+    std::array<Smooth, 5> makeupSmooth{}, trimSmooth{};
+    Smooth depth;
+    PeakProtect protect;
+    double frameLimit = 0;
     std::array<double, eqBands> appliedEq{};
     std::array<double, 6> recentGroups{-10, -6, -6, -10, -17, -24};
     Smooth enhance, dynamics, output, bypass, threshold;
@@ -234,6 +277,11 @@ class Engine {
         }
         for (std::size_t j = 0; j < 5; ++j)
             makeupSmooth[j].prepare(sr, 1000, current.makeupCurve[j]);
+        for (std::size_t j = 0; j < 5; ++j)
+            trimSmooth[j].prepare(sr, 500, current.trimCurve[j]);
+        depth.prepare(sr, 1000, current.depth);
+        protect.prepare(sr);
+        frameLimit = 0;
         detector.prepare(sr);
         glue.prepare(sr);
         enhance.prepare(sr, 60, e);
@@ -264,6 +312,20 @@ class Engine {
                     eqSmooth[b].set(current.eq[b]);
                 for (std::size_t j = 0; j < 5; ++j)
                     makeupSmooth[j].set(current.makeupCurve[j]);
+                for (std::size_t j = 0; j < 5; ++j)
+                    trimSmooth[j].set(current.trimCurve[j]);
+                depth.set(current.depth);
+                if (t.immediate) {
+                    threshold.settle();
+                    depth.settle();
+                    for (auto &s : eqSmooth)
+                        s.settle();
+                    for (auto &s : makeupSmooth)
+                        s.settle();
+                    for (auto &s : trimSmooth)
+                        s.settle();
+                    controlCount = 31; // take the restored EQ over with the first sample
+                }
             }
             if (t.session != session || t.learning != learning) {
                 session = t.session;
@@ -299,7 +361,7 @@ class Engine {
             feature.detectorPower += power;
             feature.detectorPeak = std::max(feature.detectorPeak, power);
             double e = enhance.next(), d = dynamics.next(), o = output.next(), by = bypass.next(),
-                   th = threshold.next();
+                   th = threshold.next() - depthAt(depth.next(), d);
             // Fixed pre-EQ sidechain: learning and compression see the same raw input.
             // ENHANCE cannot change the measured GR or the learned detector distribution.
             std::array<double, eqBands> eqValues{};
@@ -324,14 +386,24 @@ class Engine {
             std::array<double, 5> makeupValues{};
             for (std::size_t j = 0; j < 5; ++j)
                 makeupValues[j] = makeupSmooth[j].next();
-            double comp = glue.tickPower(power, th, glueAmount(d)) * gain(makeupAt(makeupValues, d));
+            std::array<double, 5> trimValues{};
+            for (std::size_t j = 0; j < 5; ++j)
+                trimValues[j] = trimSmooth[j].next();
+            double comp = glue.tickPower(power, th, glueAmount(d)) *
+                          gain(makeupAt(makeupValues, d) + makeupAt(trimValues, e));
             blockGr += glue.gr() * (1 - by);
             frameGr = std::max(frameGr, glue.gr() * (1 - by));
             yl *= comp;
             yr *= comp;
             double og = gain(o);
-            yl = yl * og * (1 - by) + l * by;
-            yr = yr * og * (1 - by) + r * by;
+            yl *= og;
+            yr *= og;
+            // Fades in over the first percent of any control, so the neutral setting stays bit exact.
+            const double use = std::min(1., 25 * std::max({e, d, std::abs(o) / 24}));
+            const double limiter = 1 - use * (1 - protect.tick(std::max(std::abs(yl), std::abs(yr))));
+            frameLimit = std::max(frameLimit, use > 0 && by < 1 ? protect.reductionDb() : 0.);
+            yl = yl * limiter * (1 - by) + l * by;
+            yr = yr * limiter * (1 - by) + r * by;
             if ((e == 0 && d == 0 && o == 0) || by == 1) {
                 yl = l;
                 yr = r;
@@ -369,6 +441,8 @@ class Engine {
                 m.inputPeak = {float(inputPeak[0]), float(inputPeak[1])};
                 m.inputRms = float(10 * std::log10(std::max(feature.energy, 1e-24)));
                 m.gr = float(frameGr);
+                m.limit = float(frameLimit);
+                frameLimit = 0;
                 m.clipped = std::max(peak[0], peak[1]) >= 1;
                 m.threshold = float(th);
                 m.makeupDb = float(makeupAt(current, d));

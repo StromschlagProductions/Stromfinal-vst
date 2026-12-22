@@ -28,6 +28,10 @@ juce::AudioProcessorValueTreeState::ParameterLayout layout() {
     p.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID{"sf_dynamics", 1}, "Dynamics",
                                                       juce::NormalisableRange<float>(0, 100, 0.01f), 50,
                                                       percent));
+    juce::StringArray styles;
+    for (int s = 0; s < stromfinal::styleCount; ++s)
+        styles.add(stromfinal::styleName(s));
+    p.add(std::make_unique<juce::AudioParameterChoice>(juce::ParameterID{"sf_style", 2}, "Style", styles, 0));
     return p;
 }
 } // namespace
@@ -40,6 +44,7 @@ StromfinalProcessor::StromfinalProcessor()
     dynamics = parameters.getRawParameterValue("sf_dynamics");
     output = parameters.getRawParameterValue("sf_output");
     bypass = parameters.getRawParameterValue("sf_bypass");
+    style = parameters.getRawParameterValue("sf_style");
     setLatencySamples(0);
     startThread();
 }
@@ -50,6 +55,7 @@ void StromfinalProcessor::prepareToPlay(double sr, int) {
     engine.prepare(sr, enhance->load() * 0.01, dynamics->load() * 0.01, output->load(),
                    bypass->load() > 0.5f);
     setLatencySamples(0);
+    serviceAnalysis(); // hand a restored profile over before the first block, not 20 ms later
 }
 bool StromfinalProcessor::isBusesLayoutSupported(const BusesLayout &l) const {
     auto o = l.getMainOutputChannelSet();
@@ -85,6 +91,10 @@ void StromfinalProcessor::serviceAnalysis() {
     {
         const juce::ScopedLock lock(analysisLock);
         const auto previousRevision = revision;
+        if (learner.restyle(stromfinal::Style(std::clamp(chosenStyle(), 0, stromfinal::styleCount - 1)))) {
+            ++revision;
+            pending = true;
+        }
         int c = requested.exchange(0);
         if (allowBootstrap && !c) {
             allowBootstrap = false;
@@ -128,9 +138,13 @@ void StromfinalProcessor::serviceAnalysis() {
             t.revision = revision;
             t.session = learner.session;
             t.learning = learner.isActive();
+            t.immediate = immediate;
             if (engine.targets.push(t))
-                pending = false;
+                pending = immediate = false;
         }
+        shownStyle.store(learner.calibration.learned && !learner.calibration.legacy
+                             ? int(stromfinal::Learner::resolved(learner.style, learner.calibration))
+                             : 0);
         status.store(int(learner.status));
         progress.store(float(learner.progress()));
         changed = previousRevision != revision;
@@ -144,14 +158,20 @@ stromfinal::Calibration StromfinalProcessor::calibration() const {
 }
 void StromfinalProcessor::getStateInformation(juce::MemoryBlock &b) {
     auto state = parameters.copyState();
-    state.setProperty("schema", 4, nullptr);
+    state.setProperty("schema", 5, nullptr);
     // Read-only diagnostics for native VST3 integration reports; ignored on restore.
     state.setProperty("diagnosticLearnStatus", int(learnStatus()), nullptr);
     state.setProperty("diagnosticLearnProgress", learnProgress(), nullptr);
     state.setProperty("uiW", editorWidth(), nullptr);
     auto c = calibration();
     juce::ValueTree data("CALIBRATION");
-    data.setProperty("architecture", stromfinal::Calibration::architecture, nullptr);
+    data.setProperty("architecture", c.legacy ? 4 : stromfinal::Calibration::architecture, nullptr);
+    data.setProperty("depth", c.depth, nullptr);
+    data.setProperty("detectedStyle", c.detectedStyle, nullptr);
+    for (int j = 0; j < 5; ++j)
+        data.setProperty("trim" + juce::String(j), c.trimCurve[std::size_t(j)], nullptr);
+    for (int j = 0; j < int(stromfinal::eqBands); ++j)
+        data.setProperty("found" + juce::String(j), c.deviation[std::size_t(j)], nullptr);
     data.setProperty("needsRelearn", c.needsRelearn, nullptr);
     data.setProperty("learned", c.learned, nullptr);
     data.setProperty("automatic", c.automatic, nullptr);
@@ -192,25 +212,26 @@ void StromfinalProcessor::setStateInformation(const void *bytes, int count) {
     if (!xml || !xml->hasTagName("STROMFINAL_STATE"))
         return;
     const int schema = xml->getIntAttribute("schema", 0);
-    if (schema != 1 && schema != 2 && schema != 3 && schema != 4)
+    if (schema < 1 || schema > 5)
         return;
     auto state = juce::ValueTree::fromXml(*xml);
-    std::array<bool, 5> found{};
-    constexpr std::array<const char *, 5> ids{"sf_enhance", "sf_warmth", "sf_output", "sf_bypass",
-                                              "sf_dynamics"};
+    std::array<bool, 6> found{};
+    constexpr std::array<const char *, 6> ids{"sf_enhance", "sf_warmth",   "sf_output",
+                                              "sf_bypass",  "sf_dynamics", "sf_style"};
     for (auto child : state) {
         if (child.hasType("CALIBRATION"))
             continue;
         auto id = child["id"].toString();
         bool known = false;
-        for (std::size_t j = 0; j < 5; ++j)
+        for (std::size_t j = 0; j < ids.size(); ++j)
             if (id == ids[j]) {
                 known = true;
                 double v = stateNumber(child["value"]);
                 if (found[j] || !std::isfinite(v))
                     return;
                 if (((j < 2 || j == 4) && (v < 0 || v > 100)) || (j == 2 && (v < -24 || v > 24)) ||
-                    (j == 3 && (v != 0 && v != 1)))
+                    (j == 3 && (v != 0 && v != 1)) ||
+                    (j == 5 && (v < 0 || v >= stromfinal::styleCount || v != std::floor(v))))
                     return;
                 found[j] = true;
             }
@@ -218,8 +239,16 @@ void StromfinalProcessor::setStateInformation(const void *bytes, int count) {
             return;
     }
     for (std::size_t j = 0; j < found.size(); ++j)
-        if (!found[j] && !(schema < 4 && j == 4))
+        if (!found[j] && !(schema < 4 && j == 4) && !(schema < 5 && j == 5))
             return;
+    if (schema < 5) {
+        if (found[5])
+            return;
+        juce::ValueTree styleState("PARAM");
+        styleState.setProperty("id", "sf_style", nullptr);
+        styleState.setProperty("value", 0., nullptr);
+        state.addChild(styleState, -1, nullptr);
+    }
     if (schema < 4) {
         if (found[4])
             return; // A legacy state must not smuggle in a reinterpreted compressor macro.
@@ -238,7 +267,8 @@ void StromfinalProcessor::setStateInformation(const void *bytes, int count) {
         // Keep IDs and macros, explicitly invalidate obsolete calibration rather than reinterpret it.
         c.needsRelearn = true;
     } else {
-        if (int(data.getProperty("architecture", 0)) != stromfinal::Calibration::architecture)
+        const int architecture = int(data.getProperty("architecture", 0));
+        if (architecture != 4 && !(schema >= 5 && architecture == stromfinal::Calibration::architecture))
             return;
         const double needsRelearn = stateNumber(data["needsRelearn"]);
         if (needsRelearn != 0 && needsRelearn != 1)
@@ -278,14 +308,40 @@ void StromfinalProcessor::setStateInformation(const void *bytes, int count) {
         c.correlation = number("correlation");
         c.sideRatio = number("sideRatio");
         c.validSeconds = number("seconds");
+        if (architecture == 4) {
+            // Learned by v1.0: keep that EQ and compression exactly, until the user learns again.
+            c.legacy = c.learned;
+            c.depth = 0;
+            c.trimCurve = {};
+            c.deviation = {};
+        } else {
+            c.depth = number("depth");
+            const double detected = number("detectedStyle");
+            if (!(detected >= 0 && detected <= 5))
+                return;
+            c.detectedStyle = int(detected);
+            for (int j = 0; j < 5; ++j)
+                c.trimCurve[std::size_t(j)] = number("trim" + juce::String(j));
+            for (int j = 0; j < int(stromfinal::eqBands); ++j)
+                c.deviation[std::size_t(j)] = number("found" + juce::String(j));
+        }
     }
     if (!c.valid())
         return;
     {
         const juce::ScopedLock lock(analysisLock);
-        allowBootstrap = false;
-        learner.cancel();
+        // Saved before anything was learned: analyse as in a new instance instead of never.
+        const bool unlearned = !c.learned && !c.needsRelearn;
+        allowBootstrap = unlearned;
+        if (unlearned)
+            c = {};
         learner.calibration = c;
+        learner.cancel();
+        learner.style = stromfinal::Style(0);
+        for (auto child : state)
+            if (child["id"].toString() == "sf_style")
+                learner.style = stromfinal::Style(int(stateNumber(child["value"])));
+        immediate = true;
         learner.status = c.needsRelearn ? stromfinal::LearnStatus::relearn
                                         : (c.learned ? stromfinal::LearnStatus::calibrated
                                                      : stromfinal::LearnStatus::ready);
@@ -294,6 +350,7 @@ void StromfinalProcessor::setStateInformation(const void *bytes, int count) {
     }
     parameters.replaceState(state);
     uiWidth.store(std::clamp(int(state.getProperty("uiW", 660)), 240, 1320));
+    serviceAnalysis();
 }
 juce::AudioProcessor *JUCE_CALLTYPE createPluginFilter() {
     return new StromfinalProcessor();

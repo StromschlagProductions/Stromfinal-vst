@@ -92,7 +92,7 @@ juce::AudioProcessorParameter *parameter(juce::AudioPluginInstance &p, const cha
 }
 void macros(juce::AudioPluginInstance &p, double e, double w) {
     parameter(p, "Enhance")->setValueNotifyingHost(float(e));
-    auto name = (p.getPluginDescription().version.startsWith("0.4") || p.getPluginDescription().version.startsWith("1.0")) ? "Dynamics" : "Warmth";
+    auto name = (p.getPluginDescription().version.startsWith("0.4") || p.getPluginDescription().version.startsWith("1.")) ? "Dynamics" : "Warmth";
     parameter(p, name)->setValueNotifyingHost(float(w));
     parameter(p, "Output")->setValueNotifyingHost(0.5f);
     parameter(p, "Bypass")->setValueNotifyingHost(0);
@@ -277,7 +277,14 @@ int auditMain(int argc, char **argv) {
                     double difference = fixture::matchedDifference(dense, output);
                     csv << desc.version << "," << level << "," << threshold << "," << work << "," << e * 100
                         << "," << w * 100 << "," << difference << "\n";
-                    if (!legacy && percent == 100) {
+                    double outputPeak = 0;
+                    for (double v : output.left)
+                        outputPeak = std::max(outputPeak, std::abs(v));
+                    // The peak protection is level dependent by design; compare invariance below its knee.
+                    const bool guarded =
+                        desc.version.startsWith("1.1") &&
+                        outputPeak > .99 * stromfinal::gain(stromfinal::PeakProtect::kneeDb);
+                    if (!legacy && percent == 100 && !guarded) {
                         require(std::isfinite(difference), "Actual VST3 macro output is invalid");
                         double &first = mode == 0 ? firstEnhance : firstWarmth;
                         if (first == -999)

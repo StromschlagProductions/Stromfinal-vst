@@ -59,6 +59,10 @@ struct Smooth {
             step = (v - value) / length;
         }
     }
+    void settle() noexcept {
+        value = target;
+        left = 0;
+    }
     double next() noexcept {
         if (left > 0) {
             value += step;
